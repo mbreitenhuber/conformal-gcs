@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design choices of the pipeline - conformal-gcs</title>
+<meta name="description" content="Simulation results for motion planning among uncertain moving agents.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css?v=104b9141">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">conformal-gcs</a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="open_loop.html">Open loop</a>
+      <a href="closed_loop.html">Closed loop</a>
+      <a href="design_choices.html" aria-current="page">Design choices</a>
+    </nav>
+  </div>
+  
+<nav class="subnav" aria-label="Sections">
+  <div class="header-inner sub">
+  <a href="#fork_pipeline">Fork dataset</a><a href="#propagation">Propagation between anchors</a><a href="#partition">Partition</a><a href="#cell_merging">Cell merging</a><a href="#rounding">Rounding strategies</a>
+  </div>
+</nav>
+
+</header>
+<main id="main" class="wrap">
+
+<h1>Design choices of the pipeline</h1>
+<p class="lead">The variants compared in the thesis subsection &#34;Design choices of the pipeline&#34;, all on the fork dataset: an obstacle that drives forward and then takes one of three branches. Every view can be rotated; &#34;Open 3D view&#34; shows it full screen.</p>
+
+<section id="fork_pipeline" class="design">
+  <h2>The pipeline on the fork dataset</h2>
+  
+  
+  <div class="media single">
+    
+    
+    <figure class="view3d">
+      <iframe loading="lazy" src="assets/fork_pipeline/view1.html?v=8fd01a43" title="3D view: The pipeline on the fork dataset, Click the steps above the plot"></iframe>
+      <figcaption>Click the steps above the plot · <a href="assets/fork_pipeline/view1.html?v=8fd01a43" target="_blank" rel="noopener" aria-label="Open 3D view Click the steps above the plot in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure>
+    
+    
+  </div>
+  
+  <table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Miscoverage delta</th><td>0.1</td></tr><tr><th scope="row">Facet normals per polytope</th><td>4</td></tr><tr><th scope="row">Propagation</th><td>forward</td></tr><tr><th scope="row">Rounding</th><td>dijkstra-flow</td></tr><tr><th scope="row">Script</th><td>examples/toy_example/make_fork_pipeline_3d.py</td></tr>
+  </table>
+  <hr>
+</section>
+
+<section id="propagation" class="design">
+  <h2>Propagation between anchors</h2>
+  
+  
+  <div class="media multi">
+    
+    
+    <figure class="view3d">
+      <iframe loading="lazy" src="assets/propagation/view1.html?v=79127561" title="3D view: Propagation between anchors, Two-sided propagation"></iframe>
+      <figcaption>Two-sided propagation · <a href="assets/propagation/view1.html?v=79127561" target="_blank" rel="noopener" aria-label="Open 3D view Two-sided propagation in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure>
+    
+    
+    <figure class="view3d">
+      <iframe loading="lazy" src="assets/propagation/view2.html?v=7bf9935a" title="3D view: Propagation between anchors, Forward propagation"></iframe>
+      <figcaption>Forward propagation · <a href="assets/propagation/view2.html?v=7bf9935a" target="_blank" rel="noopener" aria-label="Open 3D view Forward propagation in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure>
+    
+    
+  </div>
+  
+  <table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Two-sided: slabs / hyperplanes</th><td>40 / 400</td></tr><tr><th scope="row">Forward: slabs / hyperplanes</th><td>14 / 84</td></tr><tr><th scope="row">Empirical coverage (both)</th><td>0.900 on 600 test trajectories</td></tr><tr><th scope="row">Script</th><td>examples/toy_example/compare_guarantee_options.py</td></tr>
+  </table>
+  <hr>
+</section>
+
+<section id="partition" class="design">
+  <h2>Partition per interval vs. whole horizon</h2>
+  
+  
+  <div class="media multi">
+    
+    
+    <figure class="view3d">
+      <iframe loading="lazy" src="assets/partition/view1.html?v=8e74ef99" title="3D view: Partition per interval vs. whole horizon, Whole horizon (budget 2000)"></iframe>
+      <figcaption>Whole horizon (budget 2000) · <a href="assets/partition/view1.html?v=8e74ef99" target="_blank" rel="noopener" aria-label="Open 3D view Whole horizon (budget 2000) in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure>
+    
+    
+    <figure class="view3d">
+      <iframe loading="lazy" src="assets/partition/view2.html?v=14c238e8" title="3D view: Partition per interval vs. whole horizon, Per interval"></iframe>
+      <figcaption>Per interval · <a href="assets/partition/view2.html?v=14c238e8" target="_blank" rel="noopener" aria-label="Open 3D view Per interval in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure>
+    
+    
+  </div>
+  
+  <table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Whole horizon: goal cells reachable</th><td>0/15 up to budget 1000, 2/15 at 2000</td></tr><tr><th scope="row">Per interval: cells / edges</th><td>24 / 122</td></tr><tr><th scope="row">Per interval: goal cells reachable</th><td>15/15</td></tr><tr><th scope="row">Script</th><td>examples/toy_example/compare_interval_partitioning.py</td></tr>
+  </table>
+  <hr>
+</section>
+
+<section id="cell_merging" class="design">
+  <h2>Cell merging</h2>
+  
+  
+  <div class="media multi">
+    
+    
+    <figure class="view3d">
+      <iframe loading="lazy" src="assets/cell_merging/view1.html?v=effaac59" title="3D view: Cell merging, Level 0 (no merging)"></iframe>
+      <figcaption>Level 0 (no merging) · <a href="assets/cell_merging/view1.html?v=effaac59" target="_blank" rel="noopener" aria-label="Open 3D view Level 0 (no merging) in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure>
+    
+    
+    <figure class="view3d">
+      <iframe loading="lazy" src="assets/cell_merging/view2.html?v=66d0da1d" title="3D view: Cell merging, Level 1"></iframe>
+      <figcaption>Level 1 · <a href="assets/cell_merging/view2.html?v=66d0da1d" target="_blank" rel="noopener" aria-label="Open 3D view Level 1 in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure>
+    
+    
+    <figure class="view3d">
+      <iframe loading="lazy" src="assets/cell_merging/view3.html?v=66587e47" title="3D view: Cell merging, Level 2"></iframe>
+      <figcaption>Level 2 · <a href="assets/cell_merging/view3.html?v=66587e47" target="_blank" rel="noopener" aria-label="Open 3D view Level 2 in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure>
+    
+    <table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Free cells (level 0 / 1 / 2)</th><td>81 / 41 / 24</td></tr><tr><th scope="row">Edges (level 0 / 1 / 2)</th><td>434 / 220 / 122</td></tr><tr><th scope="row">Script</th><td>examples/toy_example/compare_partition_merging.py</td></tr>
+  </table>
+  </div>
+  
+  
+  <hr>
+</section>
+
+<section id="rounding" class="design">
+  <h2>Rounding strategies</h2>
+  
+  
+  <div class="media multi">
+    
+    
+    <figure class="view3d">
+      <iframe loading="lazy" src="assets/rounding/view1.html?v=2eae13fe" title="3D view: Rounding strategies, Randomized rounding (Drake)"></iframe>
+      <figcaption>Randomized rounding (Drake) · <a href="assets/rounding/view1.html?v=2eae13fe" target="_blank" rel="noopener" aria-label="Open 3D view Randomized rounding (Drake) in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure>
+    
+    
+    <figure class="view3d">
+      <iframe loading="lazy" src="assets/rounding/view2.html?v=76c20650" title="3D view: Rounding strategies, dijkstra"></iframe>
+      <figcaption>dijkstra · <a href="assets/rounding/view2.html?v=76c20650" target="_blank" rel="noopener" aria-label="Open 3D view dijkstra in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure>
+    
+    
+    <figure class="view3d">
+      <iframe loading="lazy" src="assets/rounding/view3.html?v=aa74a387" title="3D view: Rounding strategies, dijkstra-flow (default)"></iframe>
+      <figcaption>dijkstra-flow (default) · <a href="assets/rounding/view3.html?v=aa74a387" target="_blank" rel="noopener" aria-label="Open 3D view dijkstra-flow (default) in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure>
+    
+    
+    <figure class="view3d">
+      <iframe loading="lazy" src="assets/rounding/view4.html?v=edb05a47" title="3D view: Rounding strategies, dijkstra-turning"></iframe>
+      <figcaption>dijkstra-turning · <a href="assets/rounding/view4.html?v=edb05a47" target="_blank" rel="noopener" aria-label="Open 3D view dijkstra-turning in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure>
+    
+    
+  </div>
+  
+  <table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Planning time (randomized / dijkstra / -flow / -turning)</th><td>13.7 / 7.9 / 7.0 / 7.9 s</td></tr><tr><th scope="row">Path length (same order)</th><td>23.02 / 22.94 / 22.94 / 24.01 m</td></tr><tr><th scope="row">Straight-line distance</th><td>22.63 m</td></tr><tr><th scope="row">Script</th><td>examples/toy_example/compare_fork_option3_rounding.py</td></tr>
+  </table>
+  <hr>
+</section>
+
+
+</main>
+<footer class="wrap"><p>Generated from the conformal-gcs repository.</p></footer>
+<script src="assets/nav.js?v=2f8d9725" defer></script>
+</body>
+</html>

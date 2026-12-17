@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open-loop examples - conformal-gcs</title>
+<meta name="description" content="Simulation results for motion planning among uncertain moving agents.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css?v=104b9141">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">conformal-gcs</a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="open_loop.html" aria-current="page">Open loop</a>
+      <a href="closed_loop.html">Closed loop</a>
+      <a href="design_choices.html">Design choices</a>
+    </nav>
+  </div>
+  
+<nav class="subnav" aria-label="Examples">
+  <div class="header-inner sub">
+  <a href="#key_door">Key and door</a><a href="#uncertain_key_room">Uncertain key</a><a href="#two_keys_joint">Two keys and two doors</a><a href="#path-coverage-sweep">Path coverage sweep</a>
+  </div>
+</nav>
+
+</header>
+<main id="main" class="wrap">
+
+<h1>Open-loop examples</h1>
+<p class="lead">Plan once at t = 0 against the full prediction, then execute without replanning.</p>
+
+<section id="key_door">
+  <h3>Key and door</h3>
+  
+  <div class="fit-box">
+    
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/key_door/slider.html?v=444bac1c" title="Time slider: Key and door"></iframe>
+    <figcaption><a href="assets/key_door/slider.html?v=444bac1c" target="_blank" rel="noopener" aria-label="Open time slider of Key and door in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  
+    <div class="detail"><figure class="view3d">
+      <iframe loading="lazy" src="assets/key_door/view3d.html?v=d0c6b0b0" title="3D view: Key and door"></iframe>
+      <figcaption><a href="assets/key_door/view3d.html?v=d0c6b0b0" target="_blank" rel="noopener" aria-label="Open 3D view of Key and door in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure><table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Robot speed limits</th><td>12 and 3</td></tr><tr><th scope="row">Speed 12</th><td>key and door, goal after 1.90 s, path length 22.82 m</td></tr><tr><th scope="row">Speed 3</th><td>key on the way, around the door, goal after 7.87 s, path length 23.61 m</td></tr><tr><th scope="row">Obstacles</th><td>2, drifting with speed bound 0.4</td></tr><tr><th scope="row">Joint empirical coverage</th><td>0.880 (target 0.9)</td></tr><tr><th scope="row">Script</th><td>examples/toy_example/run_key_door.py</td></tr>
+  </table></div>
+  </div>
+  
+  
+  
+  <ul class="legend">
+    <li><span class="swatch" aria-hidden="true" style="background:#0072B2"></span>Robot (solid: executed, dashed: plan)</li><li><span class="swatch" aria-hidden="true" style="background:#000000"></span>Start</li><li><span class="swatch" aria-hidden="true" style="background:#E69F00"></span>Goal</li><li><span class="swatch gradient" aria-hidden="true" style="background:linear-gradient(to right, #D55E00, #B5467F, #7A3E9D, #3B2A85)"></span>Obstacle (true position) and prediction tube, early to late</li><li><span class="swatch" aria-hidden="true" style="background:#8C8C8C"></span>Wall</li><li><span class="swatch" aria-hidden="true" style="background:#56B4E9"></span>Door, closed (outline only once the key is picked up)</li><li><span class="swatch gradient" aria-hidden="true" style="background:linear-gradient(to right, #F0E442, #009E73, #0B3C49)"></span>Key: guaranteed-reachable region, early to late</li>
+  </ul>
+  
+  <hr>
+</section>
+
+<section id="uncertain_key_room">
+  <h3>Uncertain key</h3>
+  
+  <div class="fit-box">
+    
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/uncertain_key_room/slider.html?v=0eca50d0" title="Time slider: Uncertain key"></iframe>
+    <figcaption><a href="assets/uncertain_key_room/slider.html?v=0eca50d0" target="_blank" rel="noopener" aria-label="Open time slider of Uncertain key in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  
+    <div class="detail"><figure class="view3d">
+      <iframe loading="lazy" src="assets/uncertain_key_room/view3d.html?v=1e4e1f71" title="3D view: Uncertain key"></iframe>
+      <figcaption><a href="assets/uncertain_key_room/view3d.html?v=1e4e1f71" target="_blank" rel="noopener" aria-label="Open 3D view of Uncertain key in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure><table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Robot speed limits</th><td>5 and 0.5</td></tr><tr><th scope="row">Speed 5</th><td>goal after 4.68 s, path length 23.40 m</td></tr><tr><th scope="row">Speed 0.5</th><td>no trajectory (key out of reach within 15 s)</td></tr><tr><th scope="row">Key drift speed bound</th><td>0.14</td></tr><tr><th scope="row">Script</th><td>examples/toy_example/run_uncertain_key_room.py</td></tr>
+  </table></div>
+  </div>
+  
+  
+  
+  <ul class="legend">
+    <li><span class="swatch" aria-hidden="true" style="background:#0072B2"></span>Robot (solid: executed, dashed: plan)</li><li><span class="swatch" aria-hidden="true" style="background:#000000"></span>Start</li><li><span class="swatch" aria-hidden="true" style="background:#E69F00"></span>Goal</li><li><span class="swatch gradient" aria-hidden="true" style="background:linear-gradient(to right, #D55E00, #B5467F, #7A3E9D, #3B2A85)"></span>Obstacle (true position) and prediction tube, early to late</li><li><span class="swatch" aria-hidden="true" style="background:#8C8C8C"></span>Wall</li><li><span class="swatch" aria-hidden="true" style="background:#56B4E9"></span>Door, closed (outline only once the key is picked up)</li><li><span class="swatch gradient" aria-hidden="true" style="background:linear-gradient(to right, #F0E442, #009E73, #0B3C49)"></span>Key: guaranteed-reachable region, early to late</li>
+  </ul>
+  
+  <hr>
+</section>
+
+<section id="two_keys_joint">
+  <h3>Two keys and two doors</h3>
+  
+  <div class="fit-box">
+    
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/two_keys_joint/slider.html?v=d771fa31" title="Time slider: Two keys and two doors"></iframe>
+    <figcaption><a href="assets/two_keys_joint/slider.html?v=d771fa31" target="_blank" rel="noopener" aria-label="Open time slider of Two keys and two doors in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  
+    <div class="detail"><figure class="view3d">
+      <iframe loading="lazy" src="assets/two_keys_joint/view3d.html?v=a0830e46" title="3D view: Two keys and two doors"></iframe>
+      <figcaption><a href="assets/two_keys_joint/view3d.html?v=a0830e46" target="_blank" rel="noopener" aria-label="Open 3D view of Two keys and two doors in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure><table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Robot speed limits</th><td>5 and 2.05</td></tr><tr><th scope="row">Speed 5</th><td>goal after 5.74 s, path length 28.68 m</td></tr><tr><th scope="row">Speed 2.05</th><td>goal after 18.89 s, path length 31.42 m</td></tr><tr><th scope="row">Key drift speed bounds</th><td>K1: 0.01, K2: 0.165</td></tr><tr><th scope="row">Joint empirical coverage</th><td>0.910 (target 0.9)</td></tr><tr><th scope="row">Script</th><td>examples/toy_example/run_two_key_two_door_room_joint.py</td></tr>
+  </table></div>
+  </div>
+  
+  
+  
+  <ul class="legend">
+    <li><span class="swatch" aria-hidden="true" style="background:#0072B2"></span>Robot (solid: executed, dashed: plan)</li><li><span class="swatch" aria-hidden="true" style="background:#000000"></span>Start</li><li><span class="swatch" aria-hidden="true" style="background:#E69F00"></span>Goal</li><li><span class="swatch gradient" aria-hidden="true" style="background:linear-gradient(to right, #D55E00, #B5467F, #7A3E9D, #3B2A85)"></span>Obstacle (true position) and prediction tube, early to late</li><li><span class="swatch" aria-hidden="true" style="background:#8C8C8C"></span>Wall</li><li><span class="swatch" aria-hidden="true" style="background:#56B4E9"></span>Door, closed (outline only once the key is picked up)</li><li><span class="swatch gradient" aria-hidden="true" style="background:linear-gradient(to right, #F0E442, #009E73, #0B3C49)"></span>Key: guaranteed-reachable region, early to late</li>
+  </ul>
+  
+  <hr>
+</section>
+
+<h2 class="group" id="path-coverage-sweep">Path coverage sweep</h2>
+<section id="path_coverage_k1">
+  <h3>1 obstacle</h3>
+  
+  <div class="row3">
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/path_coverage_k1/slider.html?v=dc39d7ce" title="Time slider: 1 obstacle"></iframe>
+    <figcaption><a href="assets/path_coverage_k1/slider.html?v=dc39d7ce" target="_blank" rel="noopener" aria-label="Open time slider of 1 obstacle in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  <div class="stack"><figure class="view3d">
+      <iframe loading="lazy" src="assets/path_coverage_k1/view3d.html?v=f8cdfebb" title="3D view: 1 obstacle"></iframe>
+      <figcaption><a href="assets/path_coverage_k1/view3d.html?v=f8cdfebb" target="_blank" rel="noopener" aria-label="Open 3D view of 1 obstacle in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure><table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Obstacles (n_O)</th><td>1</td></tr><tr><th scope="row">Calibration</th><td>joint</td></tr><tr><th scope="row">Plan</th><td>goal after 3.91 s, path length 22.8 m</td></tr><tr><th scope="row">Path coverage of this plan</th><td>100 %</td></tr><tr><th scope="row">Script</th><td>examples/toy_example/run_path_coverage_visualization.py</td></tr>
+  </table></div></div>
+  
+  
+  
+  <ul class="legend">
+    <li><span class="swatch" aria-hidden="true" style="background:#0072B2"></span>Robot trajectory</li><li><span class="swatch" aria-hidden="true" style="background:#000000"></span>Start</li><li><span class="swatch" aria-hidden="true" style="background:#E69F00"></span>Goal</li><li><span class="swatch gradient" aria-hidden="true" style="background:linear-gradient(to right, #D55E00, #B5467F, #7A3E9D, #3B2A85)"></span>Obstacle (true position) and prediction tube, early to late</li>
+  </ul>
+  
+  <hr>
+</section>
+
+<section id="path_coverage_k2">
+  <h3>2 obstacles</h3>
+  
+  <div class="row3">
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/path_coverage_k2/slider.html?v=27fcb0ab" title="Time slider: 2 obstacles"></iframe>
+    <figcaption><a href="assets/path_coverage_k2/slider.html?v=27fcb0ab" target="_blank" rel="noopener" aria-label="Open time slider of 2 obstacles in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  <div class="stack"><figure class="view3d">
+      <iframe loading="lazy" src="assets/path_coverage_k2/view3d.html?v=35ee429f" title="3D view: 2 obstacles"></iframe>
+      <figcaption><a href="assets/path_coverage_k2/view3d.html?v=35ee429f" target="_blank" rel="noopener" aria-label="Open 3D view of 2 obstacles in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure><table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Obstacles (n_O)</th><td>2</td></tr><tr><th scope="row">Calibration</th><td>joint</td></tr><tr><th scope="row">Plan</th><td>goal after 3.69 s, path length 24.0 m</td></tr><tr><th scope="row">Path coverage of this plan</th><td>100 %</td></tr><tr><th scope="row">Script</th><td>examples/toy_example/run_path_coverage_visualization.py</td></tr>
+  </table></div></div>
+  
+  
+  
+  <ul class="legend">
+    <li><span class="swatch" aria-hidden="true" style="background:#0072B2"></span>Robot trajectory</li><li><span class="swatch" aria-hidden="true" style="background:#000000"></span>Start</li><li><span class="swatch" aria-hidden="true" style="background:#E69F00"></span>Goal</li><li><span class="swatch gradient" aria-hidden="true" style="background:linear-gradient(to right, #D55E00, #B5467F, #7A3E9D, #3B2A85)"></span>Obstacle (true position) and prediction tube, early to late</li>
+  </ul>
+  
+  <hr>
+</section>
+
+<section id="path_coverage_k4">
+  <h3>4 obstacles</h3>
+  
+  <div class="row3">
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/path_coverage_k4/slider.html?v=9db6e3be" title="Time slider: 4 obstacles"></iframe>
+    <figcaption><a href="assets/path_coverage_k4/slider.html?v=9db6e3be" target="_blank" rel="noopener" aria-label="Open time slider of 4 obstacles in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  <div class="stack"><figure class="view3d">
+      <iframe loading="lazy" src="assets/path_coverage_k4/view3d.html?v=b467055d" title="3D view: 4 obstacles"></iframe>
+      <figcaption><a href="assets/path_coverage_k4/view3d.html?v=b467055d" target="_blank" rel="noopener" aria-label="Open 3D view of 4 obstacles in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure><table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Obstacles (n_O)</th><td>4</td></tr><tr><th scope="row">Calibration</th><td>joint</td></tr><tr><th scope="row">Plan</th><td>goal after 4.36 s, path length 24.2 m</td></tr><tr><th scope="row">Path coverage of this plan</th><td>100 %</td></tr><tr><th scope="row">Script</th><td>examples/toy_example/run_path_coverage_visualization.py</td></tr>
+  </table></div></div>
+  
+  
+  
+  <ul class="legend">
+    <li><span class="swatch" aria-hidden="true" style="background:#0072B2"></span>Robot trajectory</li><li><span class="swatch" aria-hidden="true" style="background:#000000"></span>Start</li><li><span class="swatch" aria-hidden="true" style="background:#E69F00"></span>Goal</li><li><span class="swatch gradient" aria-hidden="true" style="background:linear-gradient(to right, #D55E00, #B5467F, #7A3E9D, #3B2A85)"></span>Obstacle (true position) and prediction tube, early to late</li>
+  </ul>
+  
+  <hr>
+</section>
+
+<section id="path_coverage_k8">
+  <h3>8 obstacles</h3>
+  
+  <div class="row3">
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/path_coverage_k8/slider.html?v=f9a6470c" title="Time slider: 8 obstacles"></iframe>
+    <figcaption><a href="assets/path_coverage_k8/slider.html?v=f9a6470c" target="_blank" rel="noopener" aria-label="Open time slider of 8 obstacles in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  <div class="stack"><figure class="view3d">
+      <iframe loading="lazy" src="assets/path_coverage_k8/view3d.html?v=730e999b" title="3D view: 8 obstacles"></iframe>
+      <figcaption><a href="assets/path_coverage_k8/view3d.html?v=730e999b" target="_blank" rel="noopener" aria-label="Open 3D view of 8 obstacles in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure><table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Obstacles (n_O)</th><td>8</td></tr><tr><th scope="row">Calibration</th><td>joint</td></tr><tr><th scope="row">Trial</th><td>1 (trial 0 has no joint plan at n_O = 8)</td></tr><tr><th scope="row">Plan</th><td>goal after 4.80 s, path length 24.0 m</td></tr><tr><th scope="row">Path coverage of this plan</th><td>100 %</td></tr><tr><th scope="row">Script</th><td>examples/toy_example/run_path_coverage_visualization.py</td></tr>
+  </table></div></div>
+  
+  
+  
+  <ul class="legend">
+    <li><span class="swatch" aria-hidden="true" style="background:#0072B2"></span>Robot trajectory</li><li><span class="swatch" aria-hidden="true" style="background:#000000"></span>Start</li><li><span class="swatch" aria-hidden="true" style="background:#E69F00"></span>Goal</li><li><span class="swatch gradient" aria-hidden="true" style="background:linear-gradient(to right, #D55E00, #B5467F, #7A3E9D, #3B2A85)"></span>Obstacle (true position) and prediction tube, early to late</li>
+  </ul>
+  
+  <hr>
+</section>
+
+
+</main>
+<footer class="wrap"><p>Generated from the conformal-gcs repository.</p></footer>
+<script src="assets/nav.js?v=2f8d9725" defer></script>
+</body>
+</html>

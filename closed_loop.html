@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closed-loop examples - conformal-gcs</title>
+<meta name="description" content="Simulation results for motion planning among uncertain moving agents.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css?v=104b9141">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">conformal-gcs</a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="open_loop.html">Open loop</a>
+      <a href="closed_loop.html" aria-current="page">Closed loop</a>
+      <a href="design_choices.html">Design choices</a>
+    </nav>
+  </div>
+  
+<nav class="subnav" aria-label="Examples">
+  <div class="header-inner sub">
+  <a href="#obstacle">Obstacle turning up or down</a><a href="#key_door_cl">Key and door</a><a href="#key_carried_deferred">Key carried by a forking agent</a><a href="#two_keys">Two keys and two doors</a><a href="#key_and_rover">Key and rover</a><a href="#frozen_robot">Frozen robot</a><a href="#path-coverage-sweep">Path coverage sweep</a>
+  </div>
+</nav>
+
+</header>
+<main id="main" class="wrap">
+
+<h1>Closed-loop examples</h1>
+<p class="lead">Replan at every step as the agents reveal their branch. In the thesis examples each time slider shows the open loop (left) and the closed loop (right) on the same test scene; the path-coverage sweep shows the closed loop only.</p>
+
+<section id="obstacle" class="centered">
+  <h3>Obstacle turning up or down</h3>
+  
+  
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/obstacle/slider.html?v=e609b123" title="Time slider: Obstacle turning up or down, Scene 0: the rover turns down"></iframe>
+    <figcaption>Scene 0: the rover turns down · <a href="assets/obstacle/slider.html?v=e609b123" target="_blank" rel="noopener" aria-label="Open time slider of Obstacle turning up or down, Scene 0: the rover turns down in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/obstacle/slider2.html?v=8d921e44" title="Time slider: Obstacle turning up or down, Scene 1: the rover turns up"></iframe>
+    <figcaption>Scene 1: the rover turns up · <a href="assets/obstacle/slider2.html?v=8d921e44" target="_blank" rel="noopener" aria-label="Open time slider of Obstacle turning up or down, Scene 1: the rover turns up in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  
+  <table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Robot speed limit</th><td>2.5</td></tr><tr><th scope="row">Horizon</th><td>16 s</td></tr><tr><th scope="row">Open loop reached the target</th><td>0 / 20 scenes</td></tr><tr><th scope="row">Closed loop reached the target</th><td>20 / 20 (first plan at the second step)</td></tr><tr><th scope="row">Closed loop</th><td>arrival 8.7 s, path length 19.0 (mean)</td></tr>
+  </table>
+  
+  
+  
+  <hr>
+</section>
+
+<section id="key_door_cl" class="centered">
+  <h3>Key and door</h3>
+  
+  
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/key_door_cl/slider.html?v=74e91482" title="Time slider: Key and door, Scene 0: the key turns right"></iframe>
+    <figcaption>Scene 0: the key turns right · <a href="assets/key_door_cl/slider.html?v=74e91482" target="_blank" rel="noopener" aria-label="Open time slider of Key and door, Scene 0: the key turns right in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/key_door_cl/slider2.html?v=17c64711" title="Time slider: Key and door, Scene 1: the key turns left"></iframe>
+    <figcaption>Scene 1: the key turns left · <a href="assets/key_door_cl/slider2.html?v=17c64711" target="_blank" rel="noopener" aria-label="Open time slider of Key and door, Scene 1: the key turns left in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  
+  <table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Robot speed limit</th><td>5</td></tr><tr><th scope="row">Horizon</th><td>10 s</td></tr><tr><th scope="row">Both loops reached the target</th><td>20 / 20 scenes</td></tr><tr><th scope="row">Open loop</th><td>arrival 7.59 s, path length 37.96 (around the wall)</td></tr><tr><th scope="row">Closed loop</th><td>arrival 3.66 s, path length 18.29 (through the door)</td></tr>
+  </table>
+  
+  
+  
+  <hr>
+</section>
+
+<section id="key_carried_deferred" class="centered">
+  <h3>Key carried by a forking agent</h3>
+  
+  
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/key_carried_deferred/slider.html?v=82353f7b" title="Time slider: Key carried by a forking agent, Scene 0: the key turns down"></iframe>
+    <figcaption>Scene 0: the key turns down · <a href="assets/key_carried_deferred/slider.html?v=82353f7b" target="_blank" rel="noopener" aria-label="Open time slider of Key carried by a forking agent, Scene 0: the key turns down in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/key_carried_deferred/slider2.html?v=b941e1d4" title="Time slider: Key carried by a forking agent, Scene 2: the key turns up"></iframe>
+    <figcaption>Scene 2: the key turns up · <a href="assets/key_carried_deferred/slider2.html?v=b941e1d4" target="_blank" rel="noopener" aria-label="Open time slider of Key carried by a forking agent, Scene 2: the key turns up in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  
+  <table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Robot speed limit</th><td>6.5</td></tr><tr><th scope="row">Open loop reached the target</th><td>0 / 20 scenes</td></tr><tr><th scope="row">Closed loop reached the target</th><td>20 / 20 (first plan at the third step)</td></tr><tr><th scope="row">Closed loop arrival</th><td>down 6.1 s, straight 6.7 s, up 7.0 s (mean per branch)</td></tr>
+  </table>
+  
+  
+  
+  <hr>
+</section>
+
+<section id="two_keys" class="centered">
+  <h3>Two keys and two doors</h3>
+  
+  
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/two_keys/slider.html?v=736efa9b" title="Time slider: Two keys and two doors, Scene 0"></iframe>
+    <figcaption>Scene 0 · <a href="assets/two_keys/slider.html?v=736efa9b" target="_blank" rel="noopener" aria-label="Open time slider of Two keys and two doors, Scene 0 in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/two_keys/slider2.html?v=2fe3df6c" title="Time slider: Two keys and two doors, Scene 1"></iframe>
+    <figcaption>Scene 1 · <a href="assets/two_keys/slider2.html?v=2fe3df6c" target="_blank" rel="noopener" aria-label="Open time slider of Two keys and two doors, Scene 1 in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  
+  <table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Robot speed limit</th><td>6.5</td></tr><tr><th scope="row">Both loops reached the target</th><td>20 / 20 scenes, no door passed before its key</td></tr><tr><th scope="row">Open loop</th><td>arrival 4.44 s, path length 28.34</td></tr><tr><th scope="row">Closed loop</th><td>arrival 4.33 s, path length 27.65 (mean)</td></tr>
+  </table>
+  
+  
+  
+  <hr>
+</section>
+
+<section id="key_and_rover" class="centered">
+  <h3>Key and rover</h3>
+  
+  
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/key_and_rover/slider.html?v=731f5c97" title="Time slider: Key and rover, Scene 0"></iframe>
+    <figcaption>Scene 0 · <a href="assets/key_and_rover/slider.html?v=731f5c97" target="_blank" rel="noopener" aria-label="Open time slider of Key and rover, Scene 0 in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/key_and_rover/slider2.html?v=156156f1" title="Time slider: Key and rover, Scene 1"></iframe>
+    <figcaption>Scene 1 · <a href="assets/key_and_rover/slider2.html?v=156156f1" target="_blank" rel="noopener" aria-label="Open time slider of Key and rover, Scene 1 in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  
+  <table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Robot speed limit</th><td>5</td></tr><tr><th scope="row">Horizon</th><td>12 s</td></tr><tr><th scope="row">Open loop reached the target</th><td>0 / 20 scenes</td></tr><tr><th scope="row">Closed loop reached the target</th><td>20 / 20 (first plan at the second to fourth step)</td></tr><tr><th scope="row">Closed loop, with the key</th><td>9 scenes: arrival 11.1 s, path length 17.3 to 24.0</td></tr><tr><th scope="row">Closed loop, around the wall</th><td>11 scenes: arrival 8.9 to 11.5 s, path length 39.2 to 40.9</td></tr>
+  </table>
+  
+  
+  
+  <hr>
+</section>
+
+<section id="frozen_robot" class="centered">
+  <h3>Frozen robot</h3>
+  
+  <div class="pair">
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/frozen_robot/slider.html?v=b61dae88" title="Time slider: Frozen robot, Scene 0: the rover turns down, the key goes left"></iframe>
+    <figcaption>Scene 0: the rover turns down, the key goes left · <a href="assets/frozen_robot/slider.html?v=b61dae88" target="_blank" rel="noopener" aria-label="Open time slider of Frozen robot, Scene 0: the rover turns down, the key goes left in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/frozen_robot/slider2.html?v=7b98488c" title="Time slider: Frozen robot, Scene 1: the rover turns up, the key goes right"></iframe>
+    <figcaption>Scene 1: the rover turns up, the key goes right · <a href="assets/frozen_robot/slider2.html?v=7b98488c" target="_blank" rel="noopener" aria-label="Open time slider of Frozen robot, Scene 1: the rover turns up, the key goes right in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  </div>
+  <table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Robot speed limit</th><td>2.5</td></tr><tr><th scope="row">Horizon</th><td>23 s</td></tr><tr><th scope="row">Closed loop reached the target</th><td>0 / 6 scenes (no plan at any of the 10 steps)</td></tr><tr><th scope="row">Joint coverage P(E_CL), 400 test scenes</th><td>0.91 (target 0.90)</td></tr>
+  </table>
+  
+  
+  
+  <hr>
+</section>
+
+<h2 class="group" id="path-coverage-sweep">Path coverage sweep</h2>
+<section id="path_coverage_cl_k1">
+  <h3>1 obstacle</h3>
+  
+  <div class="side">
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/path_coverage_cl_k1/slider.html?v=f28b9c72" title="Time slider: 1 obstacle"></iframe>
+    <figcaption><a href="assets/path_coverage_cl_k1/slider.html?v=f28b9c72" target="_blank" rel="noopener" aria-label="Open time slider of 1 obstacle in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  <table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Obstacles (n_O)</th><td>1</td></tr><tr><th scope="row">Calibration</th><td>joint</td></tr><tr><th scope="row">Closed loop</th><td>arrival 4.14 s, path length 16.4</td></tr><tr><th scope="row">Sweep, joint: collision-free / with a plan</th><td>50 / 50 (of 50 scenes)</td></tr><tr><th scope="row">Script</th><td>examples/recursive/run_path_coverage_cl.py --viz</td></tr>
+  </table></div>
+  
+  
+  
+  <hr>
+</section>
+
+<section id="path_coverage_cl_k2">
+  <h3>2 obstacles</h3>
+  
+  <div class="side">
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/path_coverage_cl_k2/slider.html?v=dc861455" title="Time slider: 2 obstacles"></iframe>
+    <figcaption><a href="assets/path_coverage_cl_k2/slider.html?v=dc861455" target="_blank" rel="noopener" aria-label="Open time slider of 2 obstacles in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  <table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Obstacles (n_O)</th><td>2</td></tr><tr><th scope="row">Calibration</th><td>joint</td></tr><tr><th scope="row">Closed loop</th><td>arrival 5.11 s, path length 16.6</td></tr><tr><th scope="row">Sweep, joint: collision-free / with a plan</th><td>50 / 50 (of 50 scenes)</td></tr><tr><th scope="row">Script</th><td>examples/recursive/run_path_coverage_cl.py --viz</td></tr>
+  </table></div>
+  
+  
+  
+  <hr>
+</section>
+
+<section id="path_coverage_cl_k4">
+  <h3>4 obstacles</h3>
+  
+  <div class="side">
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/path_coverage_cl_k4/slider.html?v=c5968b9d" title="Time slider: 4 obstacles"></iframe>
+    <figcaption><a href="assets/path_coverage_cl_k4/slider.html?v=c5968b9d" target="_blank" rel="noopener" aria-label="Open time slider of 4 obstacles in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  <table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Obstacles (n_O)</th><td>4</td></tr><tr><th scope="row">Calibration</th><td>joint</td></tr><tr><th scope="row">Closed loop</th><td>arrival 5.16 s, path length 18.5</td></tr><tr><th scope="row">Sweep, joint: collision-free / with a plan</th><td>45 / 45 (of 50 scenes; one trial had no plan)</td></tr><tr><th scope="row">Script</th><td>examples/recursive/run_path_coverage_cl.py --viz</td></tr>
+  </table></div>
+  
+  
+  
+  <hr>
+</section>
+
+<section id="path_coverage_cl_k8">
+  <h3>8 obstacles</h3>
+  
+  <div class="side">
+  
+  <figure class="slider">
+    <iframe loading="lazy" src="assets/path_coverage_cl_k8/slider.html?v=b2592a21" title="Time slider: 8 obstacles"></iframe>
+    <figcaption><a href="assets/path_coverage_cl_k8/slider.html?v=b2592a21" target="_blank" rel="noopener" aria-label="Open time slider of 8 obstacles in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  <table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    <tr><th scope="row">Obstacles (n_O)</th><td>8</td></tr><tr><th scope="row">Calibration</th><td>joint</td></tr><tr><th scope="row">Closed loop</th><td>no plan (goal inside two tubes at t = 6 s)</td></tr><tr><th scope="row">Sweep, every calibration: scenes with a plan</th><td>0 / 50</td></tr><tr><th scope="row">Script</th><td>examples/recursive/run_path_coverage_cl.py --viz</td></tr>
+  </table></div>
+  
+  
+  
+  <hr>
+</section>
+
+
+</main>
+<footer class="wrap"><p>Generated from the conformal-gcs repository.</p></footer>
+<script src="assets/nav.js?v=2f8d9725" defer></script>
+</body>
+</html>
