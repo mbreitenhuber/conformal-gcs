@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+outputs/*.mp4
+outputs/*.html
+!outputs/.gitkeep
+.ipynb_checkpoints/
+.claude/
+
+# Regenerated via `python -m examples.toy_example.generate_datasets` --
+# see examples/toy_example/datasets.py
+examples/toy_example/datasets/*.pkl
+
+# Website overnight runner logs
+site/overnight/logs/
+
+site/.cache/
+
+# SLURM logs land in the repo root; the ones behind the thesis results are kept in logs/
+/slurm-*.out
+
+# Notes, design docs and Claude Code files stay local
+*.md
+!/README.md
+site/overnight/

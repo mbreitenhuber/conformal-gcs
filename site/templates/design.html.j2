@@ -1,0 +1,39 @@
+{% extends "base.html.j2" %}
+{# Design-choices page (docs/design/002-design-choices-page.md): sections of 1-4 3D views, no videos, no thumbnails. #}
+{% block title %}{{ des.title }} - {{ site.title }}{% endblock %}
+{% block subnav %}
+<nav class="subnav" aria-label="Sections">
+  <div class="header-inner sub">
+  {% for sec in des.sections %}<a href="#{{ sec.id }}">{{ sec._nav }}</a>{% endfor %}
+  </div>
+</nav>
+{% endblock %}
+{% macro table(params) %}<table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    {% for p in params %}<tr><th scope="row">{{ p.label }}</th><td>{{ p.value }}</td></tr>{% endfor %}
+  </table>{% endmacro %}
+{% block content %}
+<h1>{{ des.title }}</h1>
+<p class="lead">{{ des.intro }}</p>
+{% for sec in des.sections %}
+<section id="{{ sec.id }}" class="design">
+  <h2>{{ sec.title }}</h2>
+  {# an odd number of views (3) leaves the last cell of the two-column grid empty: the table goes there #}
+  {% set table_in_grid = sec.views|length > 1 and sec.views|length is odd and sec.params %}
+  <div class="media {{ 'single' if sec.views|length == 1 else 'multi' }}">
+    {% for v in sec.views %}
+    {% set src = "assets/" ~ sec.id ~ "/" ~ v._name ~ "?v=" ~ v._hash %}
+    <figure class="view3d">
+      <iframe loading="lazy" src="{{ src }}" title="3D view: {{ sec.title }}, {{ v.caption }}"></iframe>
+      <figcaption>{{ v.caption }} · <a href="{{ src }}" target="_blank" rel="noopener" aria-label="Open 3D view {{ v.caption }} in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure>
+    {% endfor %}
+    {% if table_in_grid %}{{ table(sec.params) }}{% endif %}
+  </div>
+  {% for para in sec.paragraphs %}<p>{{ para }}</p>{% endfor %}
+  {% if sec.params and not table_in_grid %}{{ table(sec.params) }}{% endif %}
+  <hr>
+</section>
+{% endfor %}
+{% endblock %}
+{% block scripts %}<script src="assets/nav.js?v={{ v.js }}" defer></script>{% endblock %}

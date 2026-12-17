@@ -1,0 +1,5 @@
+Many modules are hidden in this stack. Use "module --show_hidden spider SOFTWARE" if you are not able to find the required software
+K=1 (50 trials): naive 0.898, joint 0.898, bonferroni 0.898, bonferroni_kp 0.954  [target 0.900]  saturated (bonferroni, bonferroni_kp): (0, 0)
+K=2 (50 trials): naive 0.809, joint 0.899, bonferroni 0.901, bonferroni_kp 0.938  [target 0.900]  saturated (bonferroni, bonferroni_kp): (0, 0)
+K=4 (50 trials): naive 0.658, joint 0.899, bonferroni 0.903, bonferroni_kp 0.938  [target 0.900]  saturated (bonferroni, bonferroni_kp): (0, 0)
+K=8 (50 trials): naive 0.430, joint 0.898, bonferroni 0.907, bonferroni_kp 0.937  [target 0.900]  saturated (bonferroni, bonferroni_kp): (0, 0)

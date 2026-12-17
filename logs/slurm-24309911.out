@@ -1,0 +1,283 @@
+Many modules are hidden in this stack. Use "module --show_hidden spider SOFTWARE" if you are not able to find the required software
+Building the fork dataset's Option 3 tube (forward-only propagation)...
+Total Weight Sum: 0.004781501866337149
+Total Weight Sum: 0.14422287458606056
+Total Weight Sum: 0.5721833205908643
+Total Weight Sum: 0.9418250166902319
+Total Weight Sum: 0.9800499077074528
+    tube: 14 slabs, 84 hyperplane rows, horizon [0, 4.80]
+    coarse grid: [0.96, 1.92, 2.88, 3.84, 4.8]
+
+==============================================================================
+=== max_solutions = 250
+==============================================================================
+
+--- _build_flat
+Restricted license - for non-production use only - expires 2027-11-29
+    [AugmentedGCSPlanner] injected free cell for point (2.0, 2.0, 0.0): vertex 58, 1 adjacency edges to existing cells
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 0.32): vertex 60, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 60 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 38 of its own rows active) differs by 2 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.0, 0.0, 1.0, 0.96)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 0.64): vertex 62, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 62 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 38 of its own rows active) differs by 2 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.0, 0.0, 1.0, 0.96)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 0.96): vertex 64, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 64 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 38 of its own rows active) differs by 2 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.0, 0.0, 1.0, 0.96)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 1.28): vertex 66, 1 adjacency edges to existing cells
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 1.92): vertex 69, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 69 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 38 of its own rows active) differs by 2 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 5.636895252959502)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 2.2399999999999998): vertex 71, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 71 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 38 of its own rows active) differs by 2 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 5.636895252959502)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 2.88): vertex 74, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 74 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 38 of its own rows active) differs by 3 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 5.636895252959502), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 3.1999999999999997): vertex 76, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 76 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 38 of its own rows active) differs by 3 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 5.636895252959502), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 3.5199999999999996): vertex 78, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 78 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 38 of its own rows active) differs by 5 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 5.636895252959502), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443), (0.9063077870366498, -0.4226182617406996, -1.84, 2.760901755843979), (0.9063077870366499, -0.42261826174069944, -1.84, 2.3876652589730236)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 3.84): vertex 80, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 80 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 38 of its own rows active) differs by 9 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 5.636895252959502), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443), (0.9063077870366498, -0.4226182617406996, -1.84, 2.760901755843979), (0.9063077870366499, -0.42261826174069944, -1.84, 2.3876652589730236), (0.9063077870366498, -0.4226182617406996, -1.84, 1.8836017545328092), (0.9063077870366499, -0.42261826174069944, -1.84, 2.127883495319173), (0.9063077870366498, -0.4226182617406996, -1.84, 1.857589931803033), (0.9063077870366498, -0.4226182617406996, -1.84, 1.6533557905832472)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 4.16): vertex 82, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 82 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 38 of its own rows active) differs by 10 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 5.636895252959502), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443), (0.9063077870366498, -0.4226182617406996, -1.84, 2.760901755843979), (0.9063077870366499, -0.42261826174069944, -1.84, 2.3876652589730236), (0.9063077870366498, -0.4226182617406996, -1.84, 1.8836017545328092), (0.9063077870366499, -0.42261826174069944, -1.84, 2.127883495319173), (0.9063077870366498, -0.4226182617406996, -1.84, 1.857589931803033), (0.0, 0.0, 1.0, 3.84), (0.9063077870366498, -0.4226182617406996, -1.84, 1.6533557905832472)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 4.4799999999999995): vertex 84, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 84 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 38 of its own rows active) differs by 11 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 5.636895252959502), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443), (0.9063077870366498, -0.4226182617406996, -1.84, 2.760901755843979), (0.9063077870366499, -0.42261826174069944, -1.84, 2.3876652589730236), (0.9063077870366498, -0.4226182617406996, -1.84, 1.8836017545328092), (0.9063077870366499, -0.42261826174069944, -1.84, 2.127883495319173), (0.9063077870366498, -0.4226182617406996, -1.84, 1.857589931803033), (0.0, 0.0, 1.0, 3.84), (0.9063077870366499, -0.42261826174069944, -1.84, 0.6208706194867262), (0.9063077870366498, -0.4226182617406996, -1.84, 1.6533557905832472)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 4.8): vertex 86, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 86 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 38 of its own rows active) differs by 12 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 5.636895252959502), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443), (0.9063077870366498, -0.4226182617406996, -1.84, 2.760901755843979), (0.9063077870366499, -0.42261826174069944, -1.84, 2.3876652589730236), (0.9063077870366498, -0.4226182617406996, -1.84, 1.8836017545328092), (0.9063077870366499, -0.42261826174069944, -1.84, 2.127883495319173), (0.9063077870366498, -0.4226182617406996, -1.84, 1.857589931803033), (0.0, 0.0, 1.0, 3.84), (0.9063077870366498, -0.4226182617406996, -1.84, -0.060874304315446603), (0.9063077870366499, -0.42261826174069944, -1.84, 0.6208706194867262), (0.9063077870366498, -0.4226182617406996, -1.84, 1.6533557905832472)]
+    raw cells=250, free cells=58, edges=344, total=3.3s
+
+--- _build_per_interval
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] enumerate_cells: 2 obstacle slabs, 12 hyperplanes, method='gurobi', max_solutions=250
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] enumerate_cells finished in 0.0s, 9 cells found
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] merge_leaves (level 2): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] enumerate_cells: 2 obstacle slabs, 12 hyperplanes, method='gurobi', max_solutions=250
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] enumerate_cells finished in 0.0s, 15 cells found
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] merge_leaves (level 2): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [boundary t=0.96] stitched 8 adjacent free-cell pair(s) across intervals 0|1
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] enumerate_cells: 4 obstacle slabs, 24 hyperplanes, method='gurobi', max_solutions=250
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] enumerate_cells finished in 0.0s, 27 cells found
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] merge_leaves (level 2): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [boundary t=1.92] stitched 8 adjacent free-cell pair(s) across intervals 1|2
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] enumerate_cells: 3 obstacle slabs, 18 hyperplanes, method='gurobi', max_solutions=250
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] enumerate_cells finished in 0.0s, 21 cells found
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] merge_leaves (level 2): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [boundary t=2.88] stitched 8 adjacent free-cell pair(s) across intervals 2|3
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] enumerate_cells: 3 obstacle slabs, 18 hyperplanes, method='gurobi', max_solutions=250
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] enumerate_cells finished in 0.0s, 40 cells found
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] merge_leaves (level 2): 8 free cells remain
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] leaves_to_gcs: 8 vertices, 18 edges
+    [AugmentedGCSPlanner] [boundary t=3.84] stitched 12 adjacent free-cell pair(s) across intervals 3|4
+    [AugmentedGCSPlanner] partition_by_interval: 5 interval(s), 24 total free cells, 122 total edges (incl. stitching)
+    raw cells=24, free cells=24, edges=122, total=0.4s
+==============================================================================
+=== max_solutions = 500
+==============================================================================
+
+--- _build_flat
+    [AugmentedGCSPlanner] injected free cell for point (2.0, 2.0, 0.0): vertex 81, 1 adjacency edges to existing cells
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 0.32): vertex 83, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 83 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 40 of its own rows active) differs by 4 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.0, 0.0, 1.0, 0.96), (-0.9063077870366499, 0.4226182617406995, -1.84, -9.685120185719809), (-0.9063077870366499, 0.4226182617406995, -1.84, -10.126967560833702)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 0.64): vertex 85, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 85 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 40 of its own rows active) differs by 3 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.0, 0.0, 1.0, 0.96), (-0.9063077870366499, 0.4226182617406995, -1.84, -10.126967560833702)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 0.96): vertex 87, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 87 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 40 of its own rows active) differs by 2 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.0, 0.0, 1.0, 0.96)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 1.28): vertex 89, 1 adjacency edges to existing cells
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 1.92): vertex 92, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 92 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 40 of its own rows active) differs by 2 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 5.636895252959502)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 2.2399999999999998): vertex 94, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 94 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 40 of its own rows active) differs by 2 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 5.636895252959502)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 2.88): vertex 97, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 97 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 40 of its own rows active) differs by 3 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 5.636895252959502), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 3.1999999999999997): vertex 99, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 99 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 40 of its own rows active) differs by 3 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 5.636895252959502), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 3.5199999999999996): vertex 101, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 101 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 40 of its own rows active) differs by 5 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 5.636895252959502), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443), (0.9063077870366498, -0.4226182617406996, -1.84, 2.760901755843979), (0.9063077870366499, -0.42261826174069944, -1.84, 2.3876652589730236)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 3.84): vertex 103, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 103 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 40 of its own rows active) differs by 9 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 5.636895252959502), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443), (0.9063077870366498, -0.4226182617406996, -1.84, 2.760901755843979), (0.9063077870366499, -0.42261826174069944, -1.84, 2.3876652589730236), (0.9063077870366498, -0.4226182617406996, -1.84, 1.8836017545328092), (0.9063077870366499, -0.42261826174069944, -1.84, 2.127883495319173), (0.9063077870366498, -0.4226182617406996, -1.84, 1.857589931803033), (0.9063077870366498, -0.4226182617406996, -1.84, 1.6533557905832472)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 4.16): vertex 105, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 105 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 40 of its own rows active) differs by 10 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 5.636895252959502), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443), (0.9063077870366498, -0.4226182617406996, -1.84, 2.760901755843979), (0.9063077870366499, -0.42261826174069944, -1.84, 2.3876652589730236), (0.9063077870366498, -0.4226182617406996, -1.84, 1.8836017545328092), (0.9063077870366499, -0.42261826174069944, -1.84, 2.127883495319173), (0.9063077870366498, -0.4226182617406996, -1.84, 1.857589931803033), (0.0, 0.0, 1.0, 3.84), (0.9063077870366498, -0.4226182617406996, -1.84, 1.6533557905832472)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 4.4799999999999995): vertex 107, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 107 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 40 of its own rows active) differs by 11 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 5.636895252959502), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443), (0.9063077870366498, -0.4226182617406996, -1.84, 2.760901755843979), (0.9063077870366499, -0.42261826174069944, -1.84, 2.3876652589730236), (0.9063077870366498, -0.4226182617406996, -1.84, 1.8836017545328092), (0.9063077870366499, -0.42261826174069944, -1.84, 2.127883495319173), (0.9063077870366498, -0.4226182617406996, -1.84, 1.857589931803033), (0.0, 0.0, 1.0, 3.84), (0.9063077870366499, -0.42261826174069944, -1.84, 0.6208706194867262), (0.9063077870366498, -0.4226182617406996, -1.84, 1.6533557905832472)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 4.8): vertex 109, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 109 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 40 of its own rows active) differs by 12 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 5.636895252959502), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443), (0.9063077870366498, -0.4226182617406996, -1.84, 2.760901755843979), (0.9063077870366499, -0.42261826174069944, -1.84, 2.3876652589730236), (0.9063077870366498, -0.4226182617406996, -1.84, 1.8836017545328092), (0.9063077870366499, -0.42261826174069944, -1.84, 2.127883495319173), (0.9063077870366498, -0.4226182617406996, -1.84, 1.857589931803033), (0.0, 0.0, 1.0, 3.84), (0.9063077870366498, -0.4226182617406996, -1.84, -0.060874304315446603), (0.9063077870366499, -0.42261826174069944, -1.84, 0.6208706194867262), (0.9063077870366498, -0.4226182617406996, -1.84, 1.6533557905832472)]
+    raw cells=500, free cells=81, edges=470, total=3.4s
+
+--- _build_per_interval
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] enumerate_cells: 2 obstacle slabs, 12 hyperplanes, method='gurobi', max_solutions=500
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] enumerate_cells finished in 0.0s, 9 cells found
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] merge_leaves (level 2): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] enumerate_cells: 2 obstacle slabs, 12 hyperplanes, method='gurobi', max_solutions=500
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] enumerate_cells finished in 0.0s, 15 cells found
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] merge_leaves (level 2): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [boundary t=0.96] stitched 8 adjacent free-cell pair(s) across intervals 0|1
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] enumerate_cells: 4 obstacle slabs, 24 hyperplanes, method='gurobi', max_solutions=500
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] enumerate_cells finished in 0.0s, 27 cells found
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] merge_leaves (level 2): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [boundary t=1.92] stitched 8 adjacent free-cell pair(s) across intervals 1|2
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] enumerate_cells: 3 obstacle slabs, 18 hyperplanes, method='gurobi', max_solutions=500
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] enumerate_cells finished in 0.0s, 21 cells found
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] merge_leaves (level 2): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [boundary t=2.88] stitched 8 adjacent free-cell pair(s) across intervals 2|3
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] enumerate_cells: 3 obstacle slabs, 18 hyperplanes, method='gurobi', max_solutions=500
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] enumerate_cells finished in 0.0s, 40 cells found
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] merge_leaves (level 2): 8 free cells remain
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] leaves_to_gcs: 8 vertices, 18 edges
+    [AugmentedGCSPlanner] [boundary t=3.84] stitched 12 adjacent free-cell pair(s) across intervals 3|4
+    [AugmentedGCSPlanner] partition_by_interval: 5 interval(s), 24 total free cells, 122 total edges (incl. stitching)
+    raw cells=24, free cells=24, edges=122, total=0.4s
+==============================================================================
+=== max_solutions = 1000
+==============================================================================
+
+--- _build_flat
+    [AugmentedGCSPlanner] injected free cell for point (2.0, 2.0, 0.0): vertex 130, 1 adjacency edges to existing cells
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 0.32): vertex 132, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 132 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 55, 45 of its own rows active) differs by 4 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (-0.42261826174069955, -0.9063077870366499, -1.84, -18.9683019023073), (-0.42261826174069955, -0.9063077870366499, -1.84, -21.878419061294327), (-0.42261826174069955, -0.9063077870366499, -1.84, -24.113836495965444)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 0.64): vertex 134, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 134 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 43 of its own rows active) differs by 5 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.0, 0.0, 1.0, 0.96), (-0.42261826174069955, -0.9063077870366499, -1.84, -24.113836495965444), (-0.9063077870366499, 0.4226182617406995, -1.84, -10.126967560833702), (-0.42261826174069955, -0.9063077870366499, -1.84, -24.764071443292426)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 0.96): vertex 136, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 136 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 43 of its own rows active) differs by 4 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.0, 0.0, 1.0, 0.96), (-0.42261826174069955, -0.9063077870366499, -1.84, -24.113836495965444), (-0.42261826174069955, -0.9063077870366499, -1.84, -24.764071443292426)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 1.28): vertex 138, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 138 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 43 of its own rows active) differs by 3 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (-0.42261826174069955, -0.9063077870366499, -1.84, -24.113836495965444), (-0.42261826174069955, -0.9063077870366499, -1.84, -24.764071443292426)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 1.92): vertex 141, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 141 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 46, 42 of its own rows active) differs by 3 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.0, 0.0, 1.0, 1.92), (-0.9063077870366499, 0.4226182617406995, -1.84, -12.36432159103374)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 2.2399999999999998): vertex 143, 1 adjacency edges to existing cells
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 2.88): vertex 146, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 146 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 46, 42 of its own rows active) differs by 2 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 3.1999999999999997): vertex 148, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 148 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 46, 42 of its own rows active) differs by 2 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 3.5199999999999996): vertex 150, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 150 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 46, 42 of its own rows active) differs by 4 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443), (0.9063077870366498, -0.4226182617406996, -1.84, 2.760901755843979), (0.9063077870366499, -0.42261826174069944, -1.84, 2.3876652589730236)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 3.84): vertex 152, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 152 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 46, 42 of its own rows active) differs by 8 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443), (0.9063077870366498, -0.4226182617406996, -1.84, 2.760901755843979), (0.9063077870366499, -0.42261826174069944, -1.84, 2.3876652589730236), (0.9063077870366498, -0.4226182617406996, -1.84, 1.8836017545328092), (0.9063077870366499, -0.42261826174069944, -1.84, 2.127883495319173), (0.9063077870366498, -0.4226182617406996, -1.84, 1.857589931803033), (0.9063077870366498, -0.4226182617406996, -1.84, 1.6533557905832472)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 4.16): vertex 154, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 154 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 82, 43 of its own rows active) differs by 8 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443), (0.9063077870366498, -0.4226182617406996, -1.84, 2.760901755843979), (0.9063077870366499, -0.42261826174069944, -1.84, 2.3876652589730236), (0.9063077870366498, -0.4226182617406996, -1.84, 1.8836017545328092), (0.9063077870366499, -0.42261826174069944, -1.84, 2.127883495319173), (0.9063077870366498, -0.4226182617406996, -1.84, 1.857589931803033), (0.9063077870366498, -0.4226182617406996, -1.84, 1.6533557905832472)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 4.4799999999999995): vertex 156, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 156 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 82, 43 of its own rows active) differs by 9 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443), (0.9063077870366498, -0.4226182617406996, -1.84, 2.760901755843979), (0.9063077870366499, -0.42261826174069944, -1.84, 2.3876652589730236), (0.9063077870366498, -0.4226182617406996, -1.84, 1.8836017545328092), (0.9063077870366499, -0.42261826174069944, -1.84, 2.127883495319173), (0.9063077870366498, -0.4226182617406996, -1.84, 1.857589931803033), (0.9063077870366499, -0.42261826174069944, -1.84, 0.6208706194867262), (0.9063077870366498, -0.4226182617406996, -1.84, 1.6533557905832472)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 4.8): vertex 158, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 158 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 82, 43 of its own rows active) differs by 10 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443), (0.9063077870366498, -0.4226182617406996, -1.84, 2.760901755843979), (0.9063077870366499, -0.42261826174069944, -1.84, 2.3876652589730236), (0.9063077870366498, -0.4226182617406996, -1.84, 1.8836017545328092), (0.9063077870366499, -0.42261826174069944, -1.84, 2.127883495319173), (0.9063077870366498, -0.4226182617406996, -1.84, 1.857589931803033), (0.9063077870366498, -0.4226182617406996, -1.84, -0.060874304315446603), (0.9063077870366499, -0.42261826174069944, -1.84, 0.6208706194867262), (0.9063077870366498, -0.4226182617406996, -1.84, 1.6533557905832472)]
+    raw cells=1000, free cells=130, edges=842, total=9.3s
+
+--- _build_per_interval
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] enumerate_cells: 2 obstacle slabs, 12 hyperplanes, method='gurobi', max_solutions=1000
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] enumerate_cells finished in 0.0s, 9 cells found
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] merge_leaves (level 2): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] enumerate_cells: 2 obstacle slabs, 12 hyperplanes, method='gurobi', max_solutions=1000
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] enumerate_cells finished in 0.0s, 15 cells found
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] merge_leaves (level 2): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [boundary t=0.96] stitched 8 adjacent free-cell pair(s) across intervals 0|1
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] enumerate_cells: 4 obstacle slabs, 24 hyperplanes, method='gurobi', max_solutions=1000
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] enumerate_cells finished in 0.0s, 27 cells found
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] merge_leaves (level 2): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [boundary t=1.92] stitched 8 adjacent free-cell pair(s) across intervals 1|2
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] enumerate_cells: 3 obstacle slabs, 18 hyperplanes, method='gurobi', max_solutions=1000
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] enumerate_cells finished in 0.0s, 21 cells found
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] merge_leaves (level 2): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [boundary t=2.88] stitched 8 adjacent free-cell pair(s) across intervals 2|3
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] enumerate_cells: 3 obstacle slabs, 18 hyperplanes, method='gurobi', max_solutions=1000
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] enumerate_cells finished in 0.0s, 40 cells found
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] merge_leaves (level 2): 8 free cells remain
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] leaves_to_gcs: 8 vertices, 18 edges
+    [AugmentedGCSPlanner] [boundary t=3.84] stitched 12 adjacent free-cell pair(s) across intervals 3|4
+    [AugmentedGCSPlanner] partition_by_interval: 5 interval(s), 24 total free cells, 122 total edges (incl. stitching)
+    raw cells=24, free cells=24, edges=122, total=0.4s
+==============================================================================
+=== max_solutions = 2000
+==============================================================================
+
+--- _build_flat
+    wrote ~/conformal-gcs/outputs/compare_interval_partitioning/free_space_flat_maxsol2000.png
+    wrote ~/conformal-gcs/outputs/compare_interval_partitioning/free_space_flat_maxsol2000.pdf
+    wrote ~/conformal-gcs/outputs/compare_interval_partitioning/free_space_flat_maxsol2000.html (281 free cell mesh(es) drawn)
+    [AugmentedGCSPlanner] injected free cell for point (2.0, 2.0, 0.0): vertex 281, 2 adjacency edges to existing cells
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 0.32): vertex 283, 1 adjacency edges to existing cells
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 0.64): vertex 285, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 285 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 265, 48 of its own rows active) differs by 2 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.0, 0.0, 1.0, 0.96), (-0.9063077870366499, 0.4226182617406995, -1.84, -9.685120185719809)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 0.96): vertex 287, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 287 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 265, 48 of its own rows active) differs by 3 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.0, 0.0, 1.0, 0.96), (-0.9063077870366499, 0.4226182617406995, -1.84, -9.685120185719809), (-0.9063077870366499, 0.4226182617406995, -1.84, -10.126967560833702)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 1.28): vertex 289, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 289 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 265, 48 of its own rows active) differs by 2 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(-0.9063077870366499, 0.4226182617406995, -1.84, -9.685120185719809), (-0.9063077870366499, 0.4226182617406995, -1.84, -10.126967560833702)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 1.92): vertex 292, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 292 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 42 of its own rows active) differs by 3 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.0, 0.0, 1.0, 1.92), (-0.9063077870366499, 0.4226182617406995, -1.84, -12.36432159103374)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 2.2399999999999998): vertex 294, 1 adjacency edges to existing cells
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 2.88): vertex 297, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 297 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 42 of its own rows active) differs by 2 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 3.1999999999999997): vertex 299, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 299 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 45, 42 of its own rows active) differs by 2 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.9063077870366498, -0.4226182617406996, -1.84, 3.9032452373143443)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 3.5199999999999996): vertex 301, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 301 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 217, 44 of its own rows active) differs by 3 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.42261826174069944, 0.9063077870366499, -1.84, 13.903209135012283), (0.42261826174069944, 0.9063077870366499, -1.84, 13.969063151282771)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 3.84): vertex 303, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 303 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 240, 44 of its own rows active) differs by 3 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.42261826174069944, 0.9063077870366499, -1.84, 13.903209135012283), (0.42261826174069944, 0.9063077870366499, -1.84, 13.969063151282771)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 4.16): vertex 305, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 305 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 147, 43 of its own rows active) differs by 3 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.42261826174069944, 0.9063077870366499, -1.84, 13.903209135012283), (0.42261826174069944, 0.9063077870366499, -1.84, 13.969063151282771)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 4.4799999999999995): vertex 307, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 307 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 147, 43 of its own rows active) differs by 3 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.42261826174069944, 0.9063077870366499, -1.84, 13.903209135012283), (0.42261826174069944, 0.9063077870366499, -1.84, 13.969063151282771)]
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 18.0, 4.8): vertex 309, 0 adjacency edges to existing cells
+    [AugmentedGCSPlanner] WARNING: injected vertex 309 has NO edges to the rest of the graph -- it will be unreachable even though it's geometrically free. Closest existing free cell (column 241, 46 of its own rows active) differs by 3 row(s) (need 1 for adjacency, or 0 WITH active rows > 0 for containment): disagreeing [ax, ay, at, c] rows = [(0.42261826174069944, 0.9063077870366499, -1.84, 14.089260487773494), (0.42261826174069944, 0.9063077870366499, -1.84, 13.903209135012283), (0.42261826174069944, 0.9063077870366499, -1.84, 13.969063151282771)]
+    raw cells=2000, free cells=281, edges=1954, total=32.4s
+
+--- _build_per_interval
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] enumerate_cells: 2 obstacle slabs, 12 hyperplanes, method='gurobi', max_solutions=2000
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] enumerate_cells finished in 0.0s, 9 cells found
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] merge_leaves (level 2): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] enumerate_cells: 2 obstacle slabs, 12 hyperplanes, method='gurobi', max_solutions=2000
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] enumerate_cells finished in 0.0s, 15 cells found
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] merge_leaves (level 2): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [boundary t=0.96] stitched 8 adjacent free-cell pair(s) across intervals 0|1
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] enumerate_cells: 4 obstacle slabs, 24 hyperplanes, method='gurobi', max_solutions=2000
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] enumerate_cells finished in 0.0s, 27 cells found
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] merge_leaves (level 2): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [boundary t=1.92] stitched 8 adjacent free-cell pair(s) across intervals 1|2
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] enumerate_cells: 3 obstacle slabs, 18 hyperplanes, method='gurobi', max_solutions=2000
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] enumerate_cells finished in 0.0s, 21 cells found
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] merge_leaves (level 2): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [boundary t=2.88] stitched 8 adjacent free-cell pair(s) across intervals 2|3
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] enumerate_cells: 3 obstacle slabs, 18 hyperplanes, method='gurobi', max_solutions=2000
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] enumerate_cells finished in 0.0s, 40 cells found
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] merge_leaves (level 2): 8 free cells remain
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] leaves_to_gcs: 8 vertices, 18 edges
+    [AugmentedGCSPlanner] [boundary t=3.84] stitched 12 adjacent free-cell pair(s) across intervals 3|4
+    [AugmentedGCSPlanner] partition_by_interval: 5 interval(s), 24 total free cells, 122 total edges (incl. stitching)
+    wrote ~/conformal-gcs/outputs/compare_interval_partitioning/free_space_per_interval_maxsol2000.png
+    wrote ~/conformal-gcs/outputs/compare_interval_partitioning/free_space_per_interval_maxsol2000.pdf
+    wrote ~/conformal-gcs/outputs/compare_interval_partitioning/free_space_per_interval_maxsol2000.html (24 free cell mesh(es) drawn)
+    raw cells=24, free cells=24, edges=122, total=0.4s
+
+
+==============================================================================
+SUMMARY
+==============================================================================
+ budget       variant  hplanes    raw   free   edges  trunc    build  start?  goal nat   reach
+----------------------------------------------------------------------------------------------
+    250          flat       84    250     58     344   True     3.3s   False    0/15     0/15 
+    250  per-interval       16     24     24     122  False     0.4s    True   15/15    15/15 
+    500          flat       84    500     81     470   True     3.4s   False    0/15     0/15 
+    500  per-interval       16     24     24     122  False     0.4s    True   15/15    15/15 
+   1000          flat       84   1000    130     842   True     9.3s   False    0/15     0/15 
+   1000  per-interval       16     24     24     122  False     0.4s    True   15/15    15/15 
+   2000          flat       84   2000    281    1954   True    32.4s   False    0/15     2/15 
+   2000  per-interval       16     24     24     122  False     0.4s    True   15/15    15/15 
+
+free cells overlapping each coarse interval (intervals: ['0.96', '1.92', '2.88', '3.84', '4.80']):
+    budget=  250          flat: [54, 3, 2, 3, 1]
+    budget=  250  per-interval: [4, 4, 4, 4, 8]
+    budget=  500          flat: [54, 15, 8, 11, 4]
+    budget=  500  per-interval: [4, 4, 4, 4, 8]
+    budget= 1000          flat: [54, 45, 27, 19, 11]
+    budget= 1000  per-interval: [4, 4, 4, 4, 8]
+    budget= 2000          flat: [62, 54, 88, 67, 50]
+    budget= 2000  per-interval: [4, 4, 4, 4, 8]
+
+Column notes: 'hplanes' is hyperplanes active in ONE enumerate_cells call (whole horizon for flat, worst single interval for per-interval); 'trunc' is whether the raw cell count hit the budget (a truncated search is a BIASED sample); 'start?' is whether START's own cell was found naturally rather than spliced in; 'goal nat'/'reach' count goal-time candidates found naturally / discretely reachable from START.

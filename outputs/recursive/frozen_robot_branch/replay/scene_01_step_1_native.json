@@ -1,0 +1,10 @@
+{
+ "example": "frozen_robot_branch",
+ "scene": 1,
+ "step": 1,
+ "variant": "native",
+ "overrides": "{'rounding_strategy': None, 'max_rounded_paths': 100, 'max_rounding_trials': 1000}",
+ "door_forced_open": false,
+ "found": false,
+ "seconds": 2525.7
+}

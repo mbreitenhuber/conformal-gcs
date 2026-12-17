@@ -1,0 +1,132 @@
+Many modules are hidden in this stack. Use "module --show_hidden spider SOFTWARE" if you are not able to find the required software
+Total Weight Sum: 0.006894598335443795
+Total Weight Sum: 0.023716630861169295
+Total Weight Sum: 0.05182750081167314
+Total Weight Sum: 0.08764463958158795
+Total Weight Sum: 0.11918604704174109
+Total Weight Sum: 0.010817593366110117
+Total Weight Sum: 0.03276023522332922
+Total Weight Sum: 0.05697185297452977
+Total Weight Sum: 0.10210691628275356
+Total Weight Sum: 0.012521821157828931
+Total Weight Sum: 0.033205655071750974
+Total Weight Sum: 0.07594686871135564
+Total Weight Sum: 0.01823535721611231
+Total Weight Sum: 0.04657510300581878
+Total Weight Sum: 0.11119048603169938
+Total Weight Sum: 0.16191647151478064
+Total Weight Sum: 0.2008666907566489
+Total Weight Sum: 0.02855480409511349
+Total Weight Sum: 0.0778757341335539
+Total Weight Sum: 0.13399685148823653
+Total Weight Sum: 0.2017187754076237
+Total Weight Sum: 0.050275558290613524
+Total Weight Sum: 0.09732043699565868
+Total Weight Sum: 0.15284159744945264
+Total Weight Sum: 0.027129487270646967
+Total Weight Sum: 0.1129578570872447
+Total Weight Sum: 0.24072923049556608
+Total Weight Sum: 0.3083474757728147
+Total Weight Sum: 0.34850762853626377
+Total Weight Sum: 0.04798936687142202
+Total Weight Sum: 0.15478864910033938
+Total Weight Sum: 0.22505500077008997
+Total Weight Sum: 0.2728737572939712
+Total Weight Sum: 0.0625749319672409
+Total Weight Sum: 0.1786123479641604
+Total Weight Sum: 0.2234113216522562
+Total Weight Sum: 0.03693960914955917
+Total Weight Sum: 0.10803208308410865
+Total Weight Sum: 0.17557877473545946
+Total Weight Sum: 0.28536423339680994
+Total Weight Sum: 0.30607603227366764
+Total Weight Sum: 0.07384519628899586
+Total Weight Sum: 0.1417324620480285
+Total Weight Sum: 0.28242994575214564
+Total Weight Sum: 0.27842264382744275
+Total Weight Sum: 0.07780699896602554
+Total Weight Sum: 0.18749761236301168
+Total Weight Sum: 0.2603046773041715
+Total Weight Sum: 0.054182669374480213
+Total Weight Sum: 0.1604507382446049
+Total Weight Sum: 0.24876900324536047
+Total Weight Sum: 0.34400721568148607
+Total Weight Sum: 0.4048526078584668
+Total Weight Sum: 0.0761459869916553
+Total Weight Sum: 0.22227892425046764
+Total Weight Sum: 0.3650197835320571
+Total Weight Sum: 0.4523408495278225
+Total Weight Sum: 0.1510307961003966
+Total Weight Sum: 0.33233706598043644
+Total Weight Sum: 0.42281723673301164
+Total Weight Sum: 0.06262494327816333
+Total Weight Sum: 0.23235338349811233
+Total Weight Sum: 0.4456495607488574
+Total Weight Sum: 0.5607381912055333
+Total Weight Sum: 0.654357640461971
+Total Weight Sum: 0.13970409335553158
+Total Weight Sum: 0.29147578021018955
+Total Weight Sum: 0.47034810324380283
+Total Weight Sum: 0.5777915435746084
+Total Weight Sum: 0.15565591250223804
+Total Weight Sum: 0.3394847662575854
+Total Weight Sum: 0.44950366055445923
+Total Weight Sum: 0.12801469468165624
+Total Weight Sum: 0.41445519842239653
+Total Weight Sum: 0.5356145967827097
+Total Weight Sum: 0.6158350612315978
+Total Weight Sum: 0.7046496046347267
+Total Weight Sum: 0.23124241100899748
+Total Weight Sum: 0.3456503952416371
+Total Weight Sum: 0.5184091211280066
+Total Weight Sum: 0.655068567920663
+Total Weight Sum: 0.206438558130437
+Total Weight Sum: 0.3577101051066835
+Total Weight Sum: 0.5437846401585521
+Total Weight Sum: 0.16164472705111185
+Total Weight Sum: 0.49915031212444555
+Total Weight Sum: 0.693741164221881
+Total Weight Sum: 0.7789593893308014
+Total Weight Sum: 0.8530197432133668
+Total Weight Sum: 0.3479799190767661
+Total Weight Sum: 0.5167478676535395
+Total Weight Sum: 0.6748644993776112
+Total Weight Sum: 0.7807216706116353
+Total Weight Sum: 0.3203334943834698
+Total Weight Sum: 0.5057996936740795
+Total Weight Sum: 0.727205875193576
+    [AugmentedGCSPlanner] feasibility floor: straight-line distance 16.00 needs >= 4.00s at speed_limit=4.0 (horizon 6.00s, 33.3% slack even before any detour)
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,1.00]] enumerate_cells: 8 obstacle slabs, 48 hyperplanes, method='gurobi', max_solutions=4000
+Restricted license - for non-production use only - expires 2027-11-29
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,1.00]] enumerate_cells finished in 0.1s, 140 cells found
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,1.00]] merge_leaves (level 2): 18 free cells remain
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,1.00]] leaves_to_gcs: 18 vertices, 64 edges
+    [AugmentedGCSPlanner] [interval 1: t=[1.00,2.00]] enumerate_cells: 8 obstacle slabs, 48 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 1: t=[1.00,2.00]] enumerate_cells finished in 0.1s, 799 cells found
+    [AugmentedGCSPlanner] [interval 1: t=[1.00,2.00]] merge_leaves (level 2): 68 free cells remain
+    [AugmentedGCSPlanner] [interval 1: t=[1.00,2.00]] leaves_to_gcs: 68 vertices, 350 edges
+    [AugmentedGCSPlanner] [boundary t=1.00] stitched 38 adjacent free-cell pair(s) across intervals 0|1
+    [AugmentedGCSPlanner] [interval 2: t=[2.00,3.00]] enumerate_cells: 8 obstacle slabs, 48 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 2: t=[2.00,3.00]] enumerate_cells finished in 0.0s, 510 cells found
+    [AugmentedGCSPlanner] [interval 2: t=[2.00,3.00]] merge_leaves (level 2): 43 free cells remain
+    [AugmentedGCSPlanner] [interval 2: t=[2.00,3.00]] leaves_to_gcs: 43 vertices, 248 edges
+    [AugmentedGCSPlanner] [boundary t=2.00] stitched 51 adjacent free-cell pair(s) across intervals 1|2
+    [AugmentedGCSPlanner] [interval 3: t=[3.00,4.00]] enumerate_cells: 8 obstacle slabs, 48 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 3: t=[3.00,4.00]] enumerate_cells finished in 0.1s, 697 cells found
+    [AugmentedGCSPlanner] [interval 3: t=[3.00,4.00]] merge_leaves (level 2): 57 free cells remain
+    [AugmentedGCSPlanner] [interval 3: t=[3.00,4.00]] leaves_to_gcs: 57 vertices, 280 edges
+    [AugmentedGCSPlanner] [boundary t=3.00] stitched 52 adjacent free-cell pair(s) across intervals 2|3
+    [AugmentedGCSPlanner] [interval 4: t=[4.00,5.00]] enumerate_cells: 9 obstacle slabs, 54 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 4: t=[4.00,5.00]] enumerate_cells finished in 0.1s, 954 cells found
+    [AugmentedGCSPlanner] [interval 4: t=[4.00,5.00]] merge_leaves (level 2): 72 free cells remain
+    [AugmentedGCSPlanner] [interval 4: t=[4.00,5.00]] leaves_to_gcs: 72 vertices, 436 edges
+    [AugmentedGCSPlanner] [boundary t=4.00] stitched 55 adjacent free-cell pair(s) across intervals 3|4
+    [AugmentedGCSPlanner] [interval 5: t=[5.00,6.00]] enumerate_cells: 10 obstacle slabs, 60 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 5: t=[5.00,6.00]] enumerate_cells finished in 0.1s, 735 cells found
+    [AugmentedGCSPlanner] [interval 5: t=[5.00,6.00]] merge_leaves (level 2): 61 free cells remain
+    [AugmentedGCSPlanner] [interval 5: t=[5.00,6.00]] leaves_to_gcs: 61 vertices, 314 edges
+    [AugmentedGCSPlanner] [boundary t=5.00] stitched 53 adjacent free-cell pair(s) across intervals 4|5
+    [AugmentedGCSPlanner] partition_by_interval: 6 interval(s), 319 total free cells, 2190 total edges (incl. stitching)
+    [AugmentedGCSPlanner] start is in cell 12, pinned as point-vertex 319
+      [recursive] P_s unsolved at tau=0.00: RuntimeError: The goal (18.0, 10.0) is inside 2 obstacle slab(s) at the end of the horizon (t = 6; e.g. mode='run5_0', interval=5): with a fixed final tim
+  K=8 joint: returned False, collision False, reached False, arrival inf, wrote K8_joint_filmstrip.png, K8_joint_filmstrip.pdf, K8_joint_cube.png, K8_joint_cube.pdf, K8_joint_cube.html, K8_joint_slider.html

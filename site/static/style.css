@@ -1,0 +1,121 @@
+/* Tokens and base rules taken from portfolio.css (see docs/design/style-reference.md). */
+/* FONTS-BEGIN */
+@font-face{ font-family:'Klarheit'; src:url('fonts/ESKlarheitGrotesk-Rg.ttf') format('truetype'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face{ font-family:'Klarheit'; src:url('fonts/ESKlarheitGrotesk-It.ttf') format('truetype'); font-weight:400; font-style:italic; font-display:swap; }
+@font-face{ font-family:'Klarheit'; src:url('fonts/ESKlarheitGrotesk-Xbd.ttf') format('truetype'); font-weight:800; font-style:normal; font-display:swap; }
+/* FONTS-END */
+:root{
+  --paper:#FAFAF8; --ink:#121316; --steel:#6E7278; --line:#E2E3DE;
+  --accent:#2B4C6F; --accent-bright:#4A7FA8; --card-bg:#FFFFFF;
+  --header-h:118px;
+  --font:'Klarheit', system-ui, sans-serif;
+}
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+body{ background:var(--paper); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+h1,h2,h3{ font-weight:800; letter-spacing:-0.015em; line-height:1.03; }
+h1{ font-size:2.2rem; margin:36px 0 14px; }
+h2{ font-size:1.6rem; margin:0 0 18px; }
+a{ color:var(--accent); text-decoration:none; }
+a:hover{ color:var(--accent-bright); }
+a:focus-visible, iframe:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+p a, figcaption a{ text-decoration:underline; }
+.skip{ position:absolute; left:-9999px; top:0; background:var(--paper); padding:8px 12px; z-index:100; }
+.skip:focus{ left:8px; top:8px; }
+.visually-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+img{ display:block; max-width:100%; }
+p{ margin:0 0 14px; max-width:75ch; }
+.lead{ font-size:1.1rem; color:var(--steel); margin-bottom:24px; }
+.wrap{ max-width:1240px; margin:0 auto; padding:0 32px; }
+@media (max-width:640px){ .wrap{ padding:0 20px; } .header-inner{ padding-left:20px; padding-right:20px; } }
+
+header{ position:sticky; top:0; z-index:50; background:rgba(250,250,248,0.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+.header-inner{ display:flex; align-items:center; justify-content:space-between; padding:14px 32px; max-width:1240px; margin:0 auto; flex-wrap:wrap; gap:10px; }
+.header-inner.sub{ justify-content:flex-start; flex-wrap:nowrap; overflow-x:auto; white-space:nowrap; gap:8px 24px; padding-top:6px; padding-bottom:10px; border-top:1px solid var(--line); font-size:0.85rem; }
+.brand{ color:var(--ink); font-weight:800; text-transform:uppercase; letter-spacing:0.04em; }
+.mainnav{ display:flex; gap:30px; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.06em; }
+.mainnav a, .subnav a{ color:var(--steel); border-bottom:1px solid transparent; padding-bottom:2px; }
+.mainnav a:hover, .subnav a:hover, .mainnav a[aria-current="page"]{ color:var(--ink); border-color:var(--ink); }
+.subnav a.active{ color:var(--accent); border-color:var(--accent); }
+/* Groups on a category page (docs/design/003-open-loop-sections.md) */
+.subnav-group{ color:var(--ink); font-weight:800; text-transform:uppercase; letter-spacing:0.04em; font-size:0.75rem; }
+.subnav-group:not(:first-child){ margin-left:12px; }
+h2.group{ font-size:1.6rem; margin:32px 0 10px; }
+section h3{ font-size:1.3rem; margin:0 0 16px; }
+
+/* --header-h is overwritten by nav.js with the real header height; 118px is the no-JS fallback. */
+html{ scroll-padding-top:var(--header-h); }
+section{ scroll-margin-top:var(--header-h); padding-top:8px; }
+.media{ display:grid; gap:20px; grid-template-columns:1fr; margin-bottom:20px; }
+.media.single{ max-width:900px; margin-left:auto; margin-right:auto; }
+/* design-choices page (002): 2-4 3D views of one comparison, two per row from 760 px */
+@media (min-width:760px){ .media.multi{ grid-template-columns:1fr 1fr; } }
+.media figure{ min-width:0; }
+iframe{ width:100%; border:1px solid var(--line); background:var(--card-bg); display:block; }
+iframe{ aspect-ratio:1 / 1; max-height:80vh; }
+figcaption{ font-size:0.85rem; color:var(--steel); margin-top:6px; }
+/* 3D views: square, at most as tall as the screen below the sticky header (004, change 2026-12-14) */
+/* 4cm smaller than the space it could fill (author, 2026-12-14), never below 280 px */
+figure.view3d{ width:100%; max-width:max(280px, min(100% - 4cm, 100vh - var(--header-h) - 3rem - 4cm)); margin-left:auto; margin-right:auto; }
+figure.view3d iframe{ max-height:none; }
+/* 3D view with the parameter table next to it (open loop), stacked below 900 px */
+/* slider over [3D view | table]: the box gets the slider's fitted width (nav.js), so the 3D view
+   starts at the slider's left edge and the table ends at its right edge (open loop) */
+.fit-box{ margin:0 auto 20px; }
+.fit-box figure.slider{ margin:0 0 20px; }
+.detail{ display:grid; grid-template-columns:1fr; gap:12px 28px; align-items:start; }
+@media (min-width:900px){ .detail{ grid-template-columns:minmax(0, 1fr) minmax(240px, 340px); } }
+.detail figure.view3d, .row3 figure.view3d{ margin:0; max-width:max(280px, calc(100vh - var(--header-h) - 3rem)); }
+.detail .params{ width:100%; margin:0; }
+/* path-coverage sweep: slider next to [3D view over table], the pair centred; stacked below 900 px */
+.row3{ display:grid; grid-template-columns:1fr; gap:12px 28px; align-items:start; max-width:1000px; margin:0 auto 20px; }
+@media (min-width:900px){ .row3{ grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); } }
+.row3 .stack{ min-width:0; }
+.row3 .stack figure.view3d{ margin:0 auto 14px; }
+.row3 .params{ margin:0 auto; }
+/* two sliders side by side (frozen robot); slider | table (closed-loop sweep); stacked below 900 px */
+.pair, .side{ display:grid; grid-template-columns:1fr; gap:12px 28px; align-items:start; margin:0 auto 20px; }
+.side{ max-width:900px; }
+@media (min-width:900px){
+  .pair{ grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); }
+  .side{ grid-template-columns:minmax(0, 1fr) minmax(240px, 320px); }
+}
+.pair figure.slider, .side figure.slider{ margin:0; min-width:0; }
+.side .params{ margin:0; width:100%; }
+.row3 figure.slider{ margin:0; min-width:0; }
+/* time sliders (004): height set by nav.js to the slider's own document; nav.js also narrows the
+   figure until the slider fits on the screen below the header (change 2026-12-14) */
+figure.slider{ margin:0 auto 20px; }
+figure.slider iframe{ aspect-ratio:auto; max-height:none; height:min(90vh, 760px); }
+
+.params{ border-collapse:collapse; margin:0 0 18px; font-size:0.9rem; }
+.params td{ overflow-wrap:anywhere; }
+.params th, .params td{ text-align:left; padding:4px 18px 4px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+.params th{ font-weight:400; color:var(--steel); }
+.legend{ list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:6px 20px; font-size:0.85rem; margin-bottom:20px; }
+.legend li{ display:flex; align-items:center; gap:6px; }
+.swatch{ display:inline-block; width:14px; height:14px; border:1px solid rgba(0,0,0,0.25); border-radius:2px; }
+section.centered .params{ margin-left:auto; margin-right:auto; }
+/* design-choices page: every table centred; in the free cell of a 3-view grid, centred in that cell */
+section.design .params{ margin-left:auto; margin-right:auto; }
+.media.multi > .params{ align-self:center; }
+.swatch.gradient{ width:42px; }  /* colour by time: a box with the gradient */
+hr{ border:0; border-top:1px solid var(--line); margin:28px 0 20px; }
+
+.buttons{ display:flex; flex-wrap:wrap; gap:12px; }
+.button{ display:inline-block; padding:10px 20px; background:var(--accent); color:#fff; font-weight:800; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.05em; border-radius:3px; }
+.button:hover{ background:var(--accent-bright); color:#fff; }
+.thumbs{ list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:18px; margin:0 0 32px; }
+.landing-group{ margin-top:36px; }
+.landing-group h2{ margin-bottom:16px; }
+.landing-group h2 a.button{ font-size:0.95rem; }
+.thumbs a{ display:block; background:var(--card-bg); border:1px solid var(--line); color:var(--ink); }
+.thumbs img{ width:100%; height:auto; aspect-ratio:3 / 2; object-fit:contain; background:var(--paper); }
+.thumbs span{ display:block; padding:10px 12px; font-size:0.9rem; }
+/* every card the same size: the link fills its grid cell, the title always takes two lines */
+.thumbs li{ display:flex; }
+.thumbs a{ flex:1; display:flex; flex-direction:column; }
+.thumbs span{ line-height:1.4; min-height:calc(2 * 1.4em + 20px); }
+.citation{ margin:20px 0; }
+footer{ color:var(--steel); font-size:0.8rem; padding-top:20px; padding-bottom:40px; }

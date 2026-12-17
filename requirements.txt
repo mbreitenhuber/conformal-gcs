@@ -1,0 +1,24 @@
+# Python 3.12. Thesis runs: Drake 1.57.0, MOSEK 11.1.2, Gurobi 13.0.3.
+numpy>=1.26.1,<2.0          # conformal_region_designer requires numpy < 2
+scipy>=1.11
+scikit-learn>=1.3
+matplotlib>=3.8
+plotly>=5.18
+joblib>=1.3
+pillow>=10
+
+# Shape templates and conformal calibration
+conformal_region_designer @ git+https://github.com/nandantumu/conformal_region_designer.git
+
+# Spacetime GCS planner (pulls in drake, which ships the Mosek package; MOSEK needs a licence file)
+augmented-gcs @ git+https://github.com/TSummersLab/augmented-gcs.git@9f5f0ee8a9dc056f44b7b9df4c422be3e333cebf
+drake==1.57.0
+
+# Free-space cell enumeration (licence needed for larger problems)
+gurobipy>=13.0
+
+# Results website (site/build_site.py); MP4 videos need a system ffmpeg
+pyyaml>=6.0
+jinja2>=3.1
+
+pytest>=7.4

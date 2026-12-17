@@ -1,0 +1,20 @@
+{% extends "base.html.j2" %}
+{% block content %}
+<section class="intro">
+  <h1>{{ site.title }}</h1>
+  <p class="lead">{{ site.summary }}</p>
+</section>
+{% for gp, gtitle, cards in groups %}
+<section class="landing-group" id="{{ gp }}">
+  <h2><a class="button" href="{{ gp }}.html">{{ gtitle }}</a></h2>
+  <ul class="thumbs">
+  {% for anchor, ctitle, tid, thumb in cards %}
+    <li><a href="{{ gp }}.html#{{ anchor }}">{% if thumb %}<img loading="lazy" src="assets/{{ tid }}/thumb.png?v={{ thumb }}" alt="{{ ctitle }}">{% endif %}<span>{{ ctitle }}</span></a></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% if site.citation %}
+<section class="citation"><h2>Citation</h2><p>{{ site.citation }}</p></section>
+{% endif %}
+{% endblock %}

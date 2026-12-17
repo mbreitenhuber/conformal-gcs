@@ -1,0 +1,25 @@
+{
+ "example": "frozen_robot_branch",
+ "scene": 1,
+ "step": 1,
+ "variant": "static",
+ "overrides": "{}",
+ "simplified": [
+  "door open",
+  "no rover"
+ ],
+ "goal": [
+  18.0,
+  2.0
+ ],
+ "found": true,
+ "seconds": 2.9,
+ "through_key": false,
+ "inside_obstacle": true,
+ "end": [
+  18.0,
+  2.0
+ ],
+ "end_dist_to_goal": 0.0,
+ "path_length": 26.613654567107186
+}

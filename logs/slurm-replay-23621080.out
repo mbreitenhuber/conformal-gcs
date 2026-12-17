@@ -1,0 +1,36 @@
+Many modules are hidden in this stack. Use "module --show_hidden spider SOFTWARE" if you are not able to find the required software
+[replay] frozen_robot_branch scene 1 step 1 (tau=1, horizon 22 s): robot at [4.0, 1.5], classes [-1, 1], status in the run: fallback_previous, doors open [False]
+[replay] 47 obstacle slab(s), 25 key slab(s); planner kwargs of the run: {'max_rounded_paths': 100, 'rounding_strategy': 'dijkstra-flow', 'rounding_kwargs': {'k': 200}}
+
+[replay] === variant static_free_arrival: {'terminal': 'candidate_times'} + door open, no rover
+    [AugmentedGCSPlanner] feasibility floor: straight-line distance 14.01 needs >= 5.60s at speed_limit=2.5 (horizon 22.00s, 74.5% slack even before any detour)
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,22.00]] enumerate_cells: 5 obstacle slabs, 30 hyperplanes, method='gurobi', max_solutions=4000
+Restricted license - for non-production use only - expires 2027-11-29
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,22.00]] enumerate_cells finished in 0.1s, 30 cells found
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,22.00]] merge_leaves (level 2): 6 free cells remain
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,22.00]] leaves_to_gcs: 6 vertices, 10 edges
+    [AugmentedGCSPlanner] partition_by_interval: 1 interval(s), 6 total free cells, 10 total edges (incl. stitching)
+    [AugmentedGCSPlanner] start is in cell 1, pinned as point-vertex 6
+    [AugmentedGCSPlanner] skipping 3 goal-time candidate(s) below the unobstructed feasibility floor (5.60s): [1.47, 2.93, 4.4]
+    [AugmentedGCSPlanner] 12 goal-cell candidates ready (19 total vertices after injection)
+    [AugmentedGCSPlanner] building STBezierGCS (Drake GraphOfConvexSets)...
+    [AugmentedGCSPlanner] STBezierGCS built in 0.0s
+    [AugmentedGCSPlanner] solving: goal cell 7 (goal cell) at t=5.87...
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+    [AugmentedGCSPlanner] solve finished in 0.3s: success=False
+    [AugmentedGCSPlanner] solving: goal cell 8 (goal cell) at t=7.33...
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+    [AugmentedGCSPlanner] solve finished in 0.1s: success=False
+    [AugmentedGCSPlanner] solving: goal cell 9 (goal cell) at t=8.80...
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+    [AugmentedGCSPlanner] solve finished in 0.1s: success=False
+    [AugmentedGCSPlanner] solving: goal cell 10 (goal cell) at t=10.27...
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+    [AugmentedGCSPlanner] solve finished in 0.1s: success=False
+    [AugmentedGCSPlanner] solving: goal cell 11 (goal cell) at t=11.73...
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+    [STBezierGCS] rounding search: 1/1 candidates feasible, first feasible at rank 0, best cost=38.347
+    [AugmentedGCSPlanner] solve finished in 0.1s: success=True
+    [AugmentedGCSPlanner] SUCCESS via goal cell at t=11.73
+[replay] RESULT variant=static_free_arrival: FOUND (through key: False, inside obstacle: True, ends 0.00 from goal, length 26.6), 2 s

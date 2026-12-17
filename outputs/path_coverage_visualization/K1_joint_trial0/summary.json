@@ -1,0 +1,17 @@
+{
+  "k": 1,
+  "trial": 0,
+  "strategy": "joint",
+  "plan_source": "stored plan (experiment checkpoint)",
+  "plan_duration": 3.91,
+  "plan_length": 22.783,
+  "experiment_path_coverage": 1.0,
+  "shown_realization": {
+    "min_clearance_per_obstacle": [
+      3.071
+    ],
+    "collision": false,
+    "seed": 877000
+  },
+  "circumradius": 0.8
+}

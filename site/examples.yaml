@@ -1,0 +1,365 @@
+# The only hand-edited content file of the results site. No HTML in here.
+# Ids are permanent once published (thesis QR codes!). Paths are relative to the repo root.
+# All descriptions, params and legend colours are overnight DRAFTS (see docs/design/001-gallery-mvp.md).
+
+site:
+  title: conformal-gcs
+  summary: Simulation results for motion planning among uncertain moving agents.
+  citation: ""
+  base_url: https://mbreitenhuber.github.io/conformal-gcs/
+  fonts: portfolio
+
+open_loop:
+  title: Open-loop examples
+  intro: >-
+    Plan once at t = 0 against the full prediction, then execute without replanning.
+  examples:
+    - id: key_door
+      title: Key and door
+      slider: outputs/key_door/combined/toy_example_animation_slider.html
+      filmstrip: outputs/key_door/combined/toy_example_animation_filmstrip.png
+      view3d: outputs/key_door/combined/toy_example_spacetime.html
+      description: ""
+      params:
+        - {label: Robot speed limits, value: "12 and 3"}
+        - {label: "Speed 12", value: "key and door, goal after 1.90 s, path length 22.82 m"}
+        - {label: "Speed 3", value: "key on the way, around the door, goal after 7.87 s, path length 23.61 m"}
+        - {label: Obstacles, value: "2, drifting with speed bound 0.4"}
+        - {label: Joint empirical coverage, value: "0.880 (target 0.9)"}
+        - {label: Script, value: examples/toy_example/run_key_door.py}
+      legend: &ol_key_legend
+        - {color: "#0072B2", label: "Robot (solid: executed, dashed: plan)"}
+        - {color: "#000000", label: Start}
+        - {color: "#E69F00", label: Goal}
+        - {gradient: ["#D55E00", "#B5467F", "#7A3E9D", "#3B2A85"], label: "Obstacle (true position) and prediction tube, early to late"}
+        - {color: "#8C8C8C", label: Wall}
+        - {color: "#56B4E9", label: "Door, closed (outline only once the key is picked up)"}
+        - {gradient: ["#F0E442", "#009E73", "#0B3C49"], label: "Key: guaranteed-reachable region, early to late"}
+
+    - id: uncertain_key_room
+      title: Uncertain key
+      slider: outputs/uncertain_key_room/combined/toy_example_animation_slider.html
+      filmstrip: outputs/uncertain_key_room/combined/toy_example_animation_filmstrip.png
+      view3d: outputs/uncertain_key_room/combined/toy_example_spacetime.html
+      description: ""
+      params:
+        - {label: Robot speed limits, value: "5 and 0.5"}
+        - {label: "Speed 5", value: "goal after 4.68 s, path length 23.40 m"}
+        - {label: "Speed 0.5", value: "no trajectory (key out of reach within 15 s)"}
+        - {label: Key drift speed bound, value: "0.14"}
+        - {label: Script, value: examples/toy_example/run_uncertain_key_room.py}
+      legend: *ol_key_legend
+
+    - id: two_keys_joint
+      title: Two keys and two doors
+      slider: outputs/two_key_two_door_room_joint/combined/toy_example_animation_slider.html
+      filmstrip: outputs/two_key_two_door_room_joint/combined/toy_example_animation_filmstrip.png
+      view3d: outputs/two_key_two_door_room_joint/combined/toy_example_spacetime.html
+      description: ""
+      params:
+        - {label: Robot speed limits, value: "5 and 2.05"}
+        - {label: "Speed 5", value: "goal after 5.74 s, path length 28.68 m"}
+        - {label: "Speed 2.05", value: "goal after 18.89 s, path length 31.42 m"}
+        - {label: Key drift speed bounds, value: "K1: 0.01, K2: 0.165"}
+        - {label: Joint empirical coverage, value: "0.910 (target 0.9)"}
+        - {label: Script, value: examples/toy_example/run_two_key_two_door_room_joint.py}
+      legend: *ol_key_legend
+
+    - id: path_coverage_k1
+      layout: row
+      group: Path coverage sweep
+      group_collapsed: true
+      title: "1 obstacle"
+      slider: outputs/path_coverage_visualization/K1_joint_trial0/toy_example_animation_slider.html
+      filmstrip: outputs/path_coverage_visualization/K1_joint_trial0/toy_example_animation_filmstrip.png
+      view3d: outputs/path_coverage_visualization/K1_joint_trial0/toy_example_spacetime.html
+      description: ""
+      params:
+        - {label: Obstacles (n_O), value: "1"}
+        - {label: Calibration, value: joint}
+        - {label: Plan, value: "goal after 3.91 s, path length 22.8 m"}
+        - {label: Path coverage of this plan, value: "100 %"}
+        - {label: Script, value: examples/toy_example/run_path_coverage_visualization.py}
+      legend: &pc_legend
+        - {color: "#0072B2", label: Robot trajectory}
+        - {color: "#000000", label: Start}
+        - {color: "#E69F00", label: Goal}
+        - {gradient: ["#D55E00", "#B5467F", "#7A3E9D", "#3B2A85"], label: "Obstacle (true position) and prediction tube, early to late"}
+
+    - id: path_coverage_k2
+      layout: row
+      title: "2 obstacles"
+      slider: outputs/path_coverage_visualization/K2_joint_trial0/toy_example_animation_slider.html
+      filmstrip: outputs/path_coverage_visualization/K2_joint_trial0/toy_example_animation_filmstrip.png
+      view3d: outputs/path_coverage_visualization/K2_joint_trial0/toy_example_spacetime.html
+      description: ""
+      params:
+        - {label: Obstacles (n_O), value: "2"}
+        - {label: Calibration, value: joint}
+        - {label: Plan, value: "goal after 3.69 s, path length 24.0 m"}
+        - {label: Path coverage of this plan, value: "100 %"}
+        - {label: Script, value: examples/toy_example/run_path_coverage_visualization.py}
+      legend: *pc_legend
+
+    - id: path_coverage_k4
+      layout: row
+      title: "4 obstacles"
+      slider: outputs/path_coverage_visualization/K4_joint_trial0/toy_example_animation_slider.html
+      filmstrip: outputs/path_coverage_visualization/K4_joint_trial0/toy_example_animation_filmstrip.png
+      view3d: outputs/path_coverage_visualization/K4_joint_trial0/toy_example_spacetime.html
+      description: ""
+      params:
+        - {label: Obstacles (n_O), value: "4"}
+        - {label: Calibration, value: joint}
+        - {label: Plan, value: "goal after 4.36 s, path length 24.2 m"}
+        - {label: Path coverage of this plan, value: "100 %"}
+        - {label: Script, value: examples/toy_example/run_path_coverage_visualization.py}
+      legend: *pc_legend
+
+    - id: path_coverage_k8
+      layout: row
+      title: "8 obstacles"
+      slider: outputs/path_coverage_visualization/K8_joint_trial1/toy_example_animation_slider.html
+      filmstrip: outputs/path_coverage_visualization/K8_joint_trial1/toy_example_animation_filmstrip.png
+      view3d: outputs/path_coverage_visualization/K8_joint_trial1/toy_example_spacetime.html
+      description: ""
+      params:
+        - {label: Obstacles (n_O), value: "8"}
+        - {label: Calibration, value: joint}
+        - {label: Trial, value: "1 (trial 0 has no joint plan at n_O = 8)"}
+        - {label: Plan, value: "goal after 4.80 s, path length 24.0 m"}
+        - {label: Path coverage of this plan, value: "100 %"}
+        - {label: Script, value: examples/toy_example/run_path_coverage_visualization.py}
+      legend: *pc_legend
+
+closed_loop:
+  title: Closed-loop examples
+  intro: >-
+    Replan at every step as the agents reveal their branch. In the thesis examples each time
+    slider shows the open loop (left) and the closed loop (right) on the same test scene; the
+    path-coverage sweep shows the closed loop only.
+  examples:
+    - id: obstacle
+      center_details: true
+      title: Obstacle turning up or down
+      slider: outputs/recursive/obstacle/scene_00_down_slider.html
+      filmstrip: outputs/recursive/obstacle/scene_00_down_filmstrip.png
+      slider_caption: "Scene 0: the rover turns down"
+      slider2: outputs/recursive/obstacle/scene_01_top_slider.html
+      slider2_caption: "Scene 1: the rover turns up"
+      description: ""
+      params:
+        - {label: Robot speed limit, value: "2.5"}
+        - {label: Horizon, value: "16 s"}
+        - {label: Open loop reached the target, value: 0 / 20 scenes}
+        - {label: Closed loop reached the target, value: "20 / 20 (first plan at the second step)"}
+        - {label: Closed loop, value: "arrival 8.7 s, path length 19.0 (mean)"}
+
+    - id: key_door_cl
+      center_details: true
+      title: Key and door
+      slider: outputs/recursive/key_door/scene_00_right_slider.html
+      filmstrip: outputs/recursive/key_door/scene_00_right_filmstrip.png
+      slider_caption: "Scene 0: the key turns right"
+      slider2: outputs/recursive/key_door/scene_01_left_slider.html
+      slider2_caption: "Scene 1: the key turns left"
+      description: ""
+      params:
+        - {label: Robot speed limit, value: "5"}
+        - {label: Horizon, value: "10 s"}
+        - {label: Both loops reached the target, value: 20 / 20 scenes}
+        - {label: Open loop, value: "arrival 7.59 s, path length 37.96 (around the wall)"}
+        - {label: Closed loop, value: "arrival 3.66 s, path length 18.29 (through the door)"}
+
+    - id: key_carried_deferred
+      center_details: true
+      title: Key carried by a forking agent
+      slider: outputs/recursive/key_carried_deferred/scene_00_down_slider.html
+      filmstrip: outputs/recursive/key_carried_deferred/scene_00_down_filmstrip.png
+      slider_caption: "Scene 0: the key turns down"
+      slider2: outputs/recursive/key_carried_deferred/scene_02_up_slider.html
+      slider2_caption: "Scene 2: the key turns up"
+      description: ""
+      params:
+        - {label: Robot speed limit, value: "6.5"}
+        - {label: Open loop reached the target, value: 0 / 20 scenes}
+        - {label: Closed loop reached the target, value: "20 / 20 (first plan at the third step)"}
+        - {label: Closed loop arrival, value: "down 6.1 s, straight 6.7 s, up 7.0 s (mean per branch)"}
+
+    - id: two_keys
+      center_details: true
+      title: Two keys and two doors
+      slider: outputs/recursive/two_keys/scene_00_down_slider.html
+      filmstrip: outputs/recursive/two_keys/scene_00_down_filmstrip.png
+      slider_caption: "Scene 0"
+      slider2: outputs/recursive/two_keys/scene_01_straight_slider.html
+      slider2_caption: "Scene 1"
+      description: ""
+      params:
+        - {label: Robot speed limit, value: "6.5"}
+        - {label: Both loops reached the target, value: "20 / 20 scenes, no door passed before its key"}
+        - {label: Open loop, value: "arrival 4.44 s, path length 28.34"}
+        - {label: Closed loop, value: "arrival 4.33 s, path length 27.65 (mean)"}
+
+    - id: key_and_rover
+      center_details: true
+      title: Key and rover
+      slider: outputs/recursive/key_and_rover_sketch/scene_00_branch3_slider.html
+      filmstrip: outputs/recursive/key_and_rover_sketch/scene_00_branch3_filmstrip.png
+      slider_caption: "Scene 0"
+      slider2: outputs/recursive/key_and_rover_sketch/scene_01_straight_slider.html
+      slider2_caption: "Scene 1"
+      description: ""
+      params:
+        - {label: Robot speed limit, value: "5"}
+        - {label: Horizon, value: "12 s"}
+        - {label: Open loop reached the target, value: 0 / 20 scenes}
+        - {label: Closed loop reached the target, value: "20 / 20 (first plan at the second to fourth step)"}
+        - {label: "Closed loop, with the key", value: "9 scenes: arrival 11.1 s, path length 17.3 to 24.0"}
+        - {label: "Closed loop, around the wall", value: "11 scenes: arrival 8.9 to 11.5 s, path length 39.2 to 40.9"}
+
+    - id: frozen_robot
+      layout: pair
+      center_details: true
+      title: Frozen robot
+      slider: outputs/recursive/frozen_robot_branch/scene_00_down_slider.html
+      filmstrip: outputs/recursive/frozen_robot_branch/scene_00_down_filmstrip.png
+      slider_caption: "Scene 0: the rover turns down, the key goes left"
+      slider2: outputs/recursive/frozen_robot_branch/scene_01_top_slider.html
+      slider2_caption: "Scene 1: the rover turns up, the key goes right"
+      description: ""
+      params:
+        - {label: Robot speed limit, value: "2.5"}
+        - {label: Horizon, value: "23 s"}
+        - {label: Closed loop reached the target, value: "0 / 6 scenes (no plan at any of the 10 steps)"}
+        - {label: "Joint coverage P(E_CL), 400 test scenes", value: "0.91 (target 0.90)"}
+
+    - id: path_coverage_cl_k1
+      layout: side
+      group: Path coverage sweep
+      group_collapsed: true
+      title: "1 obstacle"
+      slider: outputs/recursive_path_coverage/viz/K1/K1_joint_slider.html
+      filmstrip: outputs/recursive_path_coverage/viz/K1/K1_joint_filmstrip.png
+      description: ""
+      params:
+        - {label: Obstacles (n_O), value: "1"}
+        - {label: Calibration, value: joint}
+        - {label: Closed loop, value: "arrival 4.14 s, path length 16.4"}
+        - {label: "Sweep, joint: collision-free / with a plan", value: "50 / 50 (of 50 scenes)"}
+        - {label: Script, value: "examples/recursive/run_path_coverage_cl.py --viz"}
+
+    - id: path_coverage_cl_k2
+      layout: side
+      title: "2 obstacles"
+      slider: outputs/recursive_path_coverage/viz/K2/K2_joint_slider.html
+      filmstrip: outputs/recursive_path_coverage/viz/K2/K2_joint_filmstrip.png
+      description: ""
+      params:
+        - {label: Obstacles (n_O), value: "2"}
+        - {label: Calibration, value: joint}
+        - {label: Closed loop, value: "arrival 5.11 s, path length 16.6"}
+        - {label: "Sweep, joint: collision-free / with a plan", value: "50 / 50 (of 50 scenes)"}
+        - {label: Script, value: "examples/recursive/run_path_coverage_cl.py --viz"}
+
+    - id: path_coverage_cl_k4
+      layout: side
+      title: "4 obstacles"
+      slider: outputs/recursive_path_coverage/viz/K4/K4_joint_slider.html
+      filmstrip: outputs/recursive_path_coverage/viz/K4/K4_joint_filmstrip.png
+      description: ""
+      params:
+        - {label: Obstacles (n_O), value: "4"}
+        - {label: Calibration, value: joint}
+        - {label: Closed loop, value: "arrival 5.16 s, path length 18.5"}
+        - {label: "Sweep, joint: collision-free / with a plan", value: "45 / 45 (of 50 scenes; one trial had no plan)"}
+        - {label: Script, value: "examples/recursive/run_path_coverage_cl.py --viz"}
+
+    - id: path_coverage_cl_k8
+      layout: side
+      title: "8 obstacles"
+      slider: outputs/recursive_path_coverage/viz/K8/K8_joint_slider.html
+      filmstrip: outputs/recursive_path_coverage/viz/K8/K8_joint_filmstrip.png
+      description: ""
+      params:
+        - {label: Obstacles (n_O), value: "8"}
+        - {label: Calibration, value: joint}
+        - {label: Closed loop, value: "no plan (goal inside two tubes at t = 6 s)"}
+        - {label: "Sweep, every calibration: scenes with a plan", value: "0 / 50"}
+        - {label: Script, value: "examples/recursive/run_path_coverage_cl.py --viz"}
+
+design_choices:
+  title: Design choices of the pipeline
+  intro: >-
+    The variants compared in the thesis subsection "Design choices of the pipeline", all on the
+    fork dataset: an obstacle that drives forward and then takes one of three branches. Every
+    view can be rotated; "Open 3D view" shows it full screen.
+  sections:
+    - id: fork_pipeline
+      title: The pipeline on the fork dataset
+      nav_title: Fork dataset
+      views:
+        - {file: outputs/fork_presentation/pipeline_steps_3d.html, caption: "Click the steps above the plot"}
+      thumb: outputs/fork_presentation/04_planned_trajectory.png
+      description: ""
+      params:
+        - {label: Miscoverage delta, value: "0.1"}
+        - {label: Facet normals per polytope, value: "4"}
+        - {label: Propagation, value: forward}
+        - {label: Rounding, value: dijkstra-flow}
+        - {label: Script, value: examples/toy_example/make_fork_pipeline_3d.py}
+
+    - id: propagation
+      title: Propagation between anchors
+      views:
+        - {file: outputs/compare_guarantee_options/option1/obstacle_prediction_3d.html, caption: Two-sided propagation}
+        - {file: outputs/compare_guarantee_options/option3/obstacle_prediction_3d.html, caption: Forward propagation}
+      thumb: outputs/compare_guarantee_options/option3/obstacle_prediction_3d.png
+      description: ""
+      params:
+        - {label: "Two-sided: slabs / hyperplanes", value: "40 / 400"}
+        - {label: "Forward: slabs / hyperplanes", value: "14 / 84"}
+        - {label: Empirical coverage (both), value: "0.900 on 600 test trajectories"}
+        - {label: Script, value: examples/toy_example/compare_guarantee_options.py}
+
+    - id: partition
+      title: Partition per interval vs. whole horizon
+      nav_title: Partition
+      views:
+        - {file: outputs/compare_interval_partitioning/free_space_flat_maxsol2000.html, caption: "Whole horizon (budget 2000)"}
+        - {file: outputs/compare_interval_partitioning/free_space_per_interval_maxsol2000.html, caption: Per interval}
+      thumb: outputs/compare_interval_partitioning/free_space_per_interval_maxsol2000.png
+      description: ""
+      params:
+        - {label: "Whole horizon: goal cells reachable", value: "0/15 up to budget 1000, 2/15 at 2000"}
+        - {label: "Per interval: cells / edges", value: "24 / 122"}
+        - {label: "Per interval: goal cells reachable", value: "15/15"}
+        - {label: Script, value: examples/toy_example/compare_interval_partitioning.py}
+
+    - id: cell_merging
+      title: Cell merging
+      views:
+        - {file: outputs/compare_partition_merging/free_space_partition_none.html, caption: Level 0 (no merging)}
+        - {file: outputs/compare_partition_merging/free_space_partition_level1.html, caption: Level 1}
+        - {file: outputs/compare_partition_merging/free_space_partition_level2.html, caption: Level 2}
+      thumb: outputs/compare_partition_merging/free_space_partition_level2.png
+      description: ""
+      params:
+        - {label: "Free cells (level 0 / 1 / 2)", value: "81 / 41 / 24"}
+        - {label: "Edges (level 0 / 1 / 2)", value: "434 / 220 / 122"}
+        - {label: Script, value: examples/toy_example/compare_partition_merging.py}
+
+    - id: rounding
+      title: Rounding strategies
+      views:
+        - {file: outputs/compare_fork_option3_rounding/none/planned_trajectory.html, caption: Randomized rounding (Drake)}
+        - {file: outputs/compare_fork_option3_rounding/dijkstra/planned_trajectory.html, caption: dijkstra}
+        - {file: outputs/compare_fork_option3_rounding/dijkstra_flow/planned_trajectory.html, caption: dijkstra-flow (default)}
+        - {file: outputs/compare_fork_option3_rounding/dijkstra_turning/planned_trajectory.html, caption: dijkstra-turning}
+      thumb: outputs/compare_fork_option3_rounding/dijkstra_flow/planned_trajectory.png
+      description: ""
+      params:
+        - {label: "Planning time (randomized / dijkstra / -flow / -turning)", value: "13.7 / 7.9 / 7.0 / 7.9 s"}
+        - {label: "Path length (same order)", value: "23.02 / 22.94 / 22.94 / 24.01 m"}
+        - {label: Straight-line distance, value: "22.63 m"}
+        - {label: Script, value: examples/toy_example/compare_fork_option3_rounding.py}

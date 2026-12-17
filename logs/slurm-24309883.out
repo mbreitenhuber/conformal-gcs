@@ -1,0 +1,107 @@
+Many modules are hidden in this stack. Use "module --show_hidden spider SOFTWARE" if you are not able to find the required software
+Total Weight Sum: 0.004781501866337149
+Total Weight Sum: 0.14422287458606056
+Total Weight Sum: 0.5721833205908643
+Total Weight Sum: 0.9418250166902319
+Total Weight Sum: 0.9800499077074528
+    tube: 14 slabs, 84 hyperplane rows
+    [none] build_partitioned_raw_gcs (merge_level=0)...
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] enumerate_cells: 2 obstacle slabs, 12 hyperplanes, method='gurobi', max_solutions=2000
+Restricted license - for non-production use only - expires 2027-11-29
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] enumerate_cells finished in 0.0s, 9 cells found
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] merge_leaves (level 0): 8 free cells remain
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] leaves_to_gcs: 8 vertices, 16 edges
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] enumerate_cells: 2 obstacle slabs, 12 hyperplanes, method='gurobi', max_solutions=2000
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] enumerate_cells finished in 0.0s, 15 cells found
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] merge_leaves (level 0): 12 free cells remain
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] leaves_to_gcs: 12 vertices, 24 edges
+    [AugmentedGCSPlanner] [boundary t=0.96] stitched 20 adjacent free-cell pair(s) across intervals 0|1
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] enumerate_cells: 4 obstacle slabs, 24 hyperplanes, method='gurobi', max_solutions=2000
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] enumerate_cells finished in 0.0s, 27 cells found
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] merge_leaves (level 0): 20 free cells remain
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] leaves_to_gcs: 20 vertices, 40 edges
+    [AugmentedGCSPlanner] [boundary t=1.92] stitched 32 adjacent free-cell pair(s) across intervals 1|2
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] enumerate_cells: 3 obstacle slabs, 18 hyperplanes, method='gurobi', max_solutions=2000
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] enumerate_cells finished in 0.0s, 21 cells found
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] merge_leaves (level 0): 16 free cells remain
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] leaves_to_gcs: 16 vertices, 32 edges
+    [AugmentedGCSPlanner] [boundary t=2.88] stitched 36 adjacent free-cell pair(s) across intervals 2|3
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] enumerate_cells: 3 obstacle slabs, 18 hyperplanes, method='gurobi', max_solutions=2000
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] enumerate_cells finished in 0.0s, 40 cells found
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] merge_leaves (level 0): 25 free cells remain
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] leaves_to_gcs: 25 vertices, 58 edges
+    [AugmentedGCSPlanner] [boundary t=3.84] stitched 44 adjacent free-cell pair(s) across intervals 3|4
+    [AugmentedGCSPlanner] partition_by_interval: 5 interval(s), 81 total free cells, 434 total edges (incl. stitching)
+    [none] done: 2.4s total, 81 free cells, 434 edges
+    [level1] build_partitioned_raw_gcs (merge_level=1)...
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] enumerate_cells: 2 obstacle slabs, 12 hyperplanes, method='gurobi', max_solutions=2000
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] enumerate_cells finished in 0.0s, 9 cells found
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] merge_leaves (level 1): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] enumerate_cells: 2 obstacle slabs, 12 hyperplanes, method='gurobi', max_solutions=2000
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] enumerate_cells finished in 0.0s, 15 cells found
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] merge_leaves (level 1): 6 free cells remain
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] leaves_to_gcs: 6 vertices, 12 edges
+    [AugmentedGCSPlanner] [boundary t=0.96] stitched 10 adjacent free-cell pair(s) across intervals 0|1
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] enumerate_cells: 4 obstacle slabs, 24 hyperplanes, method='gurobi', max_solutions=2000
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] enumerate_cells finished in 0.0s, 27 cells found
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] merge_leaves (level 1): 11 free cells remain
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] leaves_to_gcs: 11 vertices, 22 edges
+    [AugmentedGCSPlanner] [boundary t=1.92] stitched 17 adjacent free-cell pair(s) across intervals 1|2
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] enumerate_cells: 3 obstacle slabs, 18 hyperplanes, method='gurobi', max_solutions=2000
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] enumerate_cells finished in 0.0s, 21 cells found
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] merge_leaves (level 1): 9 free cells remain
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] leaves_to_gcs: 9 vertices, 18 edges
+    [AugmentedGCSPlanner] [boundary t=2.88] stitched 20 adjacent free-cell pair(s) across intervals 2|3
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] enumerate_cells: 3 obstacle slabs, 18 hyperplanes, method='gurobi', max_solutions=2000
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] enumerate_cells finished in 0.0s, 40 cells found
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] merge_leaves (level 1): 11 free cells remain
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] leaves_to_gcs: 11 vertices, 26 edges
+    [AugmentedGCSPlanner] [boundary t=3.84] stitched 20 adjacent free-cell pair(s) across intervals 3|4
+    [AugmentedGCSPlanner] partition_by_interval: 5 interval(s), 41 total free cells, 220 total edges (incl. stitching)
+    [level1] done: 0.5s total, 41 free cells, 220 edges
+    [level2] build_partitioned_raw_gcs (merge_level=2)...
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] enumerate_cells: 2 obstacle slabs, 12 hyperplanes, method='gurobi', max_solutions=2000
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] enumerate_cells finished in 0.0s, 9 cells found
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] merge_leaves (level 2): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,0.96]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] enumerate_cells: 2 obstacle slabs, 12 hyperplanes, method='gurobi', max_solutions=2000
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] enumerate_cells finished in 0.0s, 15 cells found
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] merge_leaves (level 2): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 1: t=[0.96,1.92]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [boundary t=0.96] stitched 8 adjacent free-cell pair(s) across intervals 0|1
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] enumerate_cells: 4 obstacle slabs, 24 hyperplanes, method='gurobi', max_solutions=2000
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] enumerate_cells finished in 0.0s, 27 cells found
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] merge_leaves (level 2): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 2: t=[1.92,2.88]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [boundary t=1.92] stitched 8 adjacent free-cell pair(s) across intervals 1|2
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] enumerate_cells: 3 obstacle slabs, 18 hyperplanes, method='gurobi', max_solutions=2000
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] enumerate_cells finished in 0.0s, 21 cells found
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] merge_leaves (level 2): 4 free cells remain
+    [AugmentedGCSPlanner] [interval 3: t=[2.88,3.84]] leaves_to_gcs: 4 vertices, 8 edges
+    [AugmentedGCSPlanner] [boundary t=2.88] stitched 8 adjacent free-cell pair(s) across intervals 2|3
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] enumerate_cells: 3 obstacle slabs, 18 hyperplanes, method='gurobi', max_solutions=2000
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] enumerate_cells finished in 0.0s, 40 cells found
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] merge_leaves (level 2): 8 free cells remain
+    [AugmentedGCSPlanner] [interval 4: t=[3.84,4.80]] leaves_to_gcs: 8 vertices, 18 edges
+    [AugmentedGCSPlanner] [boundary t=3.84] stitched 12 adjacent free-cell pair(s) across intervals 3|4
+    [AugmentedGCSPlanner] partition_by_interval: 5 interval(s), 24 total free cells, 122 total edges (incl. stitching)
+    [level2] done: 0.4s total, 24 free cells, 122 edges
+    wrote ~/conformal-gcs/outputs/compare_partition_merging/obstacle_prediction_3d.png
+    wrote ~/conformal-gcs/outputs/compare_partition_merging/obstacle_prediction_3d.pdf
+    wrote ~/conformal-gcs/outputs/compare_partition_merging/obstacle_prediction_3d.html
+    wrote ~/conformal-gcs/outputs/compare_partition_merging/free_space_partition_none.png
+    wrote ~/conformal-gcs/outputs/compare_partition_merging/free_space_partition_none.pdf
+    wrote ~/conformal-gcs/outputs/compare_partition_merging/free_space_partition_none.html (81 free cell mesh(es) drawn)
+    wrote ~/conformal-gcs/outputs/compare_partition_merging/free_space_partition_level1.png
+    wrote ~/conformal-gcs/outputs/compare_partition_merging/free_space_partition_level1.pdf
+    wrote ~/conformal-gcs/outputs/compare_partition_merging/free_space_partition_level1.html (41 free cell mesh(es) drawn)
+    wrote ~/conformal-gcs/outputs/compare_partition_merging/free_space_partition_level2.png
+    wrote ~/conformal-gcs/outputs/compare_partition_merging/free_space_partition_level2.pdf
+    wrote ~/conformal-gcs/outputs/compare_partition_merging/free_space_partition_level2.html (24 free cell mesh(es) drawn)
+
+option    total (s)  free cells   edges
+---------------------------------------
+none            2.4          81     434
+level1          0.5          41     220
+level2          0.4          24     122

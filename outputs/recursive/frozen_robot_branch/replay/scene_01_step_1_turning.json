@@ -1,0 +1,10 @@
+{
+ "example": "frozen_robot_branch",
+ "scene": 1,
+ "step": 1,
+ "variant": "turning",
+ "overrides": "{'rounding_strategy': 'dijkstra-turning', 'rounding_kwargs': {'k': 500}}",
+ "door_forced_open": false,
+ "found": false,
+ "seconds": 2968.0
+}

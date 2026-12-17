@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sketchpad-token" content="__TOKEN__">
+<title>Maze Sketchpad</title>
+<style>
+/* Layout: scenario tabs on top, the drawing stage left, an inspector / settings / export column right (stacked on phones). */
+/* Colours follow conformal_gcs/visualization/palette.py (Okabe-Ito, docs/color_scheme.png): neutral grays for the chrome,
+   robot blue / obstacle vermillion for the scene, and darker/lighter shades of vermillion (warn), orange (caution)
+   and bluish green (good) for the status messages (which also carry a symbol, so colour is never the only cue). */
+:root {
+  color-scheme: light;
+  --bg: #EFEFEF; --panel: #FFFFFF; --ink: #1A1A1A; --muted: #5E5E5E; --line: #D4D4D4;
+  --canvas: #FAFAFA; --grid: #E6E6E6; --grid-major: #C8C8C8; --wall: #8C8C8C;
+  --field: #F4F4F4; --on-ink: #FFFFFF; --warn: #B14E00; --caution: #7F5A00; --good: #00694D;
+  --robot: #0072B2; --obstacle: #D55E00;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121212; --panel: #1E1E1E; --ink: #EBEBEB; --muted: #A0A0A0; --line: #343434;
+    --canvas: #151515; --grid: #222222; --grid-major: #353535; --wall: #8C8C8C;
+    --field: #1B1B1B; --on-ink: #121212; --warn: #F28B4A; --caution: #E6B13C; --good: #3DCFA2; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121212; --panel: #1E1E1E; --ink: #EBEBEB; --muted: #A0A0A0; --line: #343434;
+  --canvas: #151515; --grid: #222222; --grid-major: #353535; --wall: #8C8C8C;
+  --field: #1B1B1B; --on-ink: #121212; --warn: #F28B4A; --caution: #E6B13C; --good: #3DCFA2; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--sans);
+  padding-block: 18px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.top { max-width: 1280px; margin: 0 auto 12px; }
+.top h1 { font-size: 22px; font-weight: 700; margin: 0 0 2px; letter-spacing: -0.01em; text-wrap: balance; }
+.top p { margin: 0; color: var(--muted); max-width: 75ch; }
+.tabs { max-width: 1280px; margin: 0 auto 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tab, .btn, .tool {
+  font: 500 13px var(--sans); color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 6px; padding: 6px 11px; cursor: pointer; min-height: 32px;
+}
+.tab[aria-selected="true"], .tool[aria-pressed="true"], .btn.primary { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.tab:hover, .btn:hover, .tool:hover { border-color: var(--muted); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.ghost { background: transparent; }
+.btn.danger { color: var(--warn); }
+:focus-visible { outline: 2px solid var(--robot); outline-offset: 2px; }
+.sp { flex: 1 1 8px; }
+.app { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; align-items: start; }
+@media (max-width: 900px) { .app { grid-template-columns: minmax(0, 1fr); } }
+.stage, .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.stage { padding: 10px; min-width: 0; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.tool kbd { font: 500 10px var(--mono); color: var(--muted); margin-left: 5px; }
+.tool[aria-pressed="true"] kbd { color: inherit; opacity: .7; }
+.cv-wrap { display: flex; justify-content: center; background: var(--field); border-radius: 6px; }
+#cv { display: block; width: 100%; max-height: 78vh; touch-action: none; user-select: none; }
+#cv.draw { cursor: crosshair; } #cv.erase { cursor: not-allowed; }
+.status { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; color: var(--muted); font-size: 12.5px; }
+.status b { font: 500 12.5px var(--mono); color: var(--ink); }
+.pbar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; }
+.pbar input[type=range] { flex: 1 1 180px; min-width: 120px; accent-color: var(--ink); }
+.pbar output { font: 500 13px var(--mono); min-width: 5.5ch; }
+.side { display: grid; gap: 12px; min-width: 0; }
+.card { padding: 12px 14px; min-width: 0; }
+.card h2 { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+.card h3 { font-size: 15px; margin: 0 0 8px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+.fld { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); min-width: 0; position: relative; }
+.fld.wide { grid-column: 1 / -1; }
+.fld input, .fld select, textarea {
+  font: 400 13px var(--mono); color: var(--ink); background: var(--canvas); border: 1px solid var(--line);
+  border-radius: 5px; padding: 5px 7px; min-height: 30px; width: 100%; min-width: 0;
+}
+.fld select { font-family: var(--sans); }
+.fld i { position: absolute; right: 8px; bottom: 6px; font: 400 11px var(--mono); color: var(--muted); pointer-events: none; font-style: normal; }
+.chk { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; margin: 8px 0 4px; grid-column: 1 / -1; }
+.chk input { margin-top: 3px; accent-color: var(--ink); }
+.note { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.rows { display: grid; gap: 6px; margin-top: 6px; }
+.mrow { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) 30px; gap: 6px; align-items: end; }
+.mrow .fld span { font-size: 11px; }
+.mrow .x { min-height: 30px; padding: 0; }
+.wprow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 30px; gap: 6px; align-items: end; }
+.wprow .x { min-height: 30px; padding: 0; }
+.wpbar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.wpnum { font: 600 .42px var(--mono); fill: var(--on-ink); pointer-events: none; text-anchor: middle; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.legend { display: grid; gap: 5px; font-size: 13px; margin-top: 6px; }
+.legend div { display: flex; align-items: center; gap: 8px; }
+.sw { width: 18px; height: 12px; border-radius: 2px; flex: none; }
+textarea { min-height: 200px; resize: vertical; font-size: 12px; line-height: 1.45; white-space: pre; overflow: auto; }
+.seg { display: flex; gap: 5px; margin: 8px 0 6px; flex-wrap: wrap; }
+.toast { font-size: 12px; color: var(--muted); min-height: 1.2em; }
+details > summary { cursor: pointer; font-size: 13px; color: var(--muted); margin-top: 10px; }
+.report { margin-top: 10px; font-size: 13px; display: grid; gap: 4px; }
+.report .err { color: var(--warn); } .report .warn { color: var(--caution); } .report .good { color: var(--good); }.report code, .note code, .cmd { font: 12px var(--mono); background: var(--canvas); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; word-break: break-all; }
+.cmd { display: block; padding: 6px 8px; margin-top: 4px; user-select: all; }
+.srv { font-size: 12.5px; color: var(--muted); }
+.srv b { color: var(--good); font-weight: 600; }
+
+/* drawing */
+.field { fill: var(--canvas); stroke: var(--grid-major); stroke-width: .06; }
+.gl { stroke: var(--grid); stroke-width: .03; } .gm { stroke: var(--grid-major); stroke-width: .05; }
+.tick { fill: var(--muted); font: .5px var(--mono); }
+.wall { fill: var(--wall); }
+.door { fill: #56B4E9; fill-opacity: .95; stroke: #3D85B2; stroke-width: .14; }
+.sel { stroke: var(--ink) !important; stroke-width: .13 !important; stroke-dasharray: .3 .2 !important; }
+.ghost { fill: var(--ink); fill-opacity: .18; stroke: var(--ink); stroke-width: .08; stroke-dasharray: .3 .2; pointer-events: none; }
+.pv { pointer-events: none; }
+.lbl { font: 600 .52px var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--canvas); stroke-width: .16px; stroke-linejoin: round; }
+.lbl.m { font: 500 .45px var(--mono); }
+.handle { fill: var(--panel); stroke: var(--ink); stroke-width: .09; cursor: grab; }
+.reach { fill: none; stroke: var(--robot); stroke-width: .08; stroke-dasharray: .45 .3; opacity: .75; pointer-events: none; }
+.agent-body { cursor: grab; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>Maze Sketchpad</h1>
+  <p>Draw the field, then say what is fixed and what is uncertain. Walls and locked doors are axis-aligned boxes. Save the sketch as an example: it becomes a JSON file plus a generated module that <code>run_recursive.py --example &lt;name&gt;</code> can run.</p>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Scenarios"></nav>
+
+<main class="app">
+  <section class="stage">
+    <div class="toolbar" id="toolbar" role="toolbar" aria-label="Tools"></div>
+    <div class="cv-wrap"><svg id="cv" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scenario drawing area"></svg></div>
+    <div class="status"><span>Pointer <b id="coord">–</b></span><span id="hint"></span></div>
+    <div class="pbar">
+      <label for="tslider">Preview time</label>
+      <input id="tslider" type="range" min="0" max="10" step="0.1" value="0">
+      <output id="tout" for="tslider">t = 0.0 s</output>
+      <label><input id="reach" type="checkbox" checked> robot reach ring</label>
+    </div>
+  </section>
+  <aside class="side">
+    <section class="card" id="inspector"></section>
+    <section class="card" id="settings"></section>
+    <section class="card" id="export"></section>
+  </aside>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var svg = $("#cv");
+  var R3 = function (v) { return Math.round(v * 1000) / 1000; };
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  /* colours = conformal_gcs/visualization/palette.py (one colour per object class, see docs/color_scheme.png):
+     every key is yellow (a darker shade for lines, yellow is too faint as a thin line), every door sky blue with a darker frame */
+  var KEY_COLOR = "#F0E442", KEY_EDGE = "#958D29", DOOR_COLOR = "#56B4E9", DOOR_EDGE = "#3D85B2";
+  var COL = { robot: "#0072B2", obstacle: "#D55E00", goal: "#E69F00" };
+  var DASH = ["", "0.55 0.3", "0.18 0.25", "0.8 0.25 0.18 0.25"];
+  var STORE = "maze-sketchpad-repo-v1";
+  var PLACEHOLDER = "__TO" + "KEN__";  // built at run time: the server replaces the literal in the meta tag only
+  var tokenMeta = document.querySelector('meta[name="sketchpad-token"]');
+  var TOKEN = tokenMeta ? tokenMeta.getAttribute("content") : PLACEHOLDER;
+
+  var TOOLS = [
+    ["select", "Select", "V"], ["wall", "Wall", "W"], ["door", "Locked door", "D"], ["robot", "Robot start", "R"],
+    ["goal", "Goal", "G"], ["obstacle", "Obstacle agent", "O"], ["key", "Key agent", "K"], ["erase", "Erase", "E"]
+  ];
+  var HINTS = {
+    select: "Click to select, drag to move. Drag the square handles to resize a box, or the round handle to turn an agent. While a path is being edited, click the empty field to add a waypoint (Shift: also over walls and doors), drag a numbered handle to move it, Alt+click removes it.",
+    wall: "Drag a box. Drag along one axis only (a line) and it gets the wall thickness from the settings.",
+    door: "Drag a box for a locked door, then pick the key that opens it in the inspector.",
+    robot: "Click to place the robot start.",
+    goal: "Click to place the goal.",
+    obstacle: "Click to place an obstacle agent (something to avoid).",
+    key: "Click to place a key agent (something to reach, it opens a door).",
+    erase: "Click a wall, door or agent to delete it."
+  };
+
+  var S, ui = { tool: "select", sel: null, pathEdit: null, t: 0, reach: true, exportAll: false, ghost: null, confirmDel: false, report: "", server: false, repo: null, pendingOverwrite: false };
+  var undoStack = [], redoStack = [], lastSnap = "", drag = null;
+
+  function nid() { return S.uid++; }
+  function sc() { return S.scenarios[S.active]; }
+  function slugify(t) {
+    var s = String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+    if (!s) return "";
+    if (!/^[a-z]/.test(s)) s = "x_" + s;
+    return s.slice(0, 41).replace(/_+$/, "");
+  }
+
+  /* ---------- data ---------- */
+  function blank(name) {
+    return { name: name, slug: "", description: "", advanced: {}, w: 20, h: 20, dt: 1, n_anchor: 10, n_replan: 5, speed_limit: 4.5, allow_deferred_start: false, closed_loop_only: false, robot: [2, 10], goal: [18, 10], walls: [], doors: [], agents: [] };
+  }
+  function newAgent(kind, p) {
+    var n = sc().agents.filter(function (a) { return a.kind === kind; }).length + 1;
+    var isKey = kind === "key";
+    return {
+      id: nid(), kind: kind, name: (isKey ? "key" : "agent") + (n > 1 ? " " + n : ""), start: p.slice(), start_to: null,
+      heading: 0, speed: 1.5, speed_max: null, speed_noise: isKey ? 0.08 : 0.1, heading_noise: 0.05, rho: isKey ? 1.0 : 0.8,
+      uncertain: true, t_branch: 1, approach: [],
+      modes: [{ name: "left", heading_offset_deg: 30, speed_factor: 1, waypoints: [] }, { name: "straight", heading_offset_deg: 0, speed_factor: 1, waypoints: [] }, { name: "right", heading_offset_deg: -30, speed_factor: 1, waypoints: [] }]
+    };
+  }
+  function example() {
+    var s = blank("Example bottleneck");
+    s.slug = "example_bottleneck"; s.robot = [2, 18]; s.goal = [18, 12]; s.n_anchor = 10;
+    s.walls.push({ id: nid(), x0: 11, y0: 2.5, x1: 12, y1: 9 }, { id: nid(), x0: 11, y0: 11, x1: 12, y1: 20 });
+    s.agents.push({
+      id: nid(), kind: "obstacle", name: "agent", start: [8.866, 6.99], start_to: null, heading: 48.814, speed: 1.5, speed_max: 1.8,
+      speed_noise: 0.1, heading_noise: 0.05, rho: 0.8, uncertain: true, t_branch: 0.5,
+      modes: [{ name: "enter", heading_offset_deg: 0, speed_factor: 1 }, { name: "turn", heading_offset_deg: 51.566, speed_factor: 1 }, { name: "stop", heading_offset_deg: 0, speed_factor: 0 }]
+    });
+    return s;
+  }
+  function fresh() { S = { scenarios: [], active: 0, uid: 100, snap: 0.5, thick: 1 }; S.scenarios.push(example()); }
+  function serialize() { return JSON.stringify(S); }
+  function persist() { try { localStorage.setItem(STORE, serialize()); } catch (e) { /* storage unavailable */ } }
+  function loadStore() {
+    try {
+      var raw = localStorage.getItem(STORE);
+      if (!raw) return false;
+      var o = JSON.parse(raw);
+      if (!o || !o.scenarios || !o.scenarios.length) return false;
+      S = o; S.active = clamp(S.active | 0, 0, S.scenarios.length - 1); S.snap = S.snap || 0.5; S.thick = S.thick || 1; S.uid = S.uid || 100;
+      return true;
+    } catch (e) { return false; }
+  }
+  function commit() {
+    var s = serialize();
+    if (s !== lastSnap) { undoStack.push(lastSnap); if (undoStack.length > 150) undoStack.shift(); redoStack = []; lastSnap = s; ui.report = ""; ui.pendingOverwrite = false; }
+    persist(); updateExport(); renderTabs(); renderToolbar(); renderInfo(); renderReport();
+  }
+  function restore(str) { S = JSON.parse(str); lastSnap = str; ui.sel = null; ui.pathEdit = null; persist(); renderAll(); }
+  function undo() { if (!undoStack.length) return; redoStack.push(lastSnap); restore(undoStack.pop()); }
+  function redo() { if (!redoStack.length) return; undoStack.push(lastSnap); restore(redoStack.pop()); }
+
+  /* ---------- helpers ---------- */
+  function snapV(v) { return R3(Math.round(v / S.snap) * S.snap); }
+  function snapP(w) { var s = sc(); return [clamp(snapV(w[0]), 0, s.w), clamp(snapV(w[1]), 0, s.h)]; }
+  function getObj(type, id) {
+    var s = sc();
+    if (type === "wall") return s.walls.find(function (o) { return o.id === id; });
+    if (type === "door") return s.doors.find(function (o) { return o.id === id; });
+    if (type === "agent") return s.agents.find(function (o) { return o.id === id; });
+    if (type === "robot" || type === "goal") return s;
+    return null;
+  }
+  function selObj() { return ui.sel ? getObj(ui.sel.type, ui.sel.id) : null; }
+  function keyAgents() { return sc().agents.filter(function (a) { return a.kind === "key"; }); }
+  function agentColor(a) { return a.kind === "key" ? KEY_COLOR : COL.obstacle; }   // fills: one colour per class
+  function agentLine(a) { return a.kind === "key" ? KEY_EDGE : COL.obstacle; }     // strokes and lines
+  // Footprint of an agent at (cx, cy), in SVG: an obstacle is a disc of radius rho, a key's pickup zone the axis-aligned
+  // SQUARE of half-width rho (the pipeline certifies a pickup in the L_inf norm: |robot - key|_inf <= rho).
+  function footprint(a, cx, cy, attrs) {
+    return a.kind === "key"
+      ? '<rect x="' + R3(cx - a.rho) + '" y="' + R3(cy - a.rho) + '" width="' + R3(2 * a.rho) + '" height="' + R3(2 * a.rho) + '" ' + attrs + "/>"
+      : '<circle cx="' + cx + '" cy="' + cy + '" r="' + a.rho + '" ' + attrs + "/>";
+  }
+  function keyNumber(a) { return keyAgents().findIndex(function (k) { return k.id === a.id; }) + 1; }  // K1, K2, ...
+  function doorColor(d) { return DOOR_COLOR; }
+  function norm(o) {
+    var a = Math.min(o.x0, o.x1), b = Math.max(o.x0, o.x1), c = Math.min(o.y0, o.y1), d = Math.max(o.y0, o.y1);
+    o.x0 = R3(a); o.x1 = R3(b); o.y0 = R3(c); o.y1 = R3(d);
+  }
+  function corners(o) { norm(o); return [[o.x0, o.y0], [o.x1, o.y0], [o.x1, o.y1], [o.x0, o.y1]]; }
+  function tip(a) {
+    var L = Math.max(1.8, a.rho + 1.0), th = a.heading * Math.PI / 180;
+    return [a.start[0] + L * Math.cos(th), a.start[1] + L * Math.sin(th)];
+  }
+  /* nominal (noise-free) motion, the same rule as dynamics.py: straight along the heading, or steering towards the
+     waypoints one after the other (the approach path before the branching time, the branch's path after it); past the
+     last waypoint the agent keeps its heading. */
+  function track(a, mi, T) {
+    var m = a.uncertain ? a.modes[mi] : { heading_offset_deg: 0, speed_factor: 1, waypoints: [] };
+    var x = a.start[0], y = a.start[1], th0 = a.heading * Math.PI / 180, pts = [[0, x, y]];
+    var appr = a.approach || [], tol = (a.speed_max || 1.2 * a.speed) * 0.1;
+    var n = Math.max(1, Math.round(T / 0.1)), k = 0, hold = th0, hBranch = th0, switched = false;
+    for (var i = 1; i <= n; i++) {
+      var t = i * 0.1, after = a.uncertain && t > a.t_branch + 1e-9;
+      if (after && !switched) { switched = true; k = 0; hBranch = hold; }
+      var wp = after ? (m.waypoints && m.waypoints.length ? m.waypoints : null) : (appr.length ? appr : null);
+      var th;
+      if (wp) {
+        while (k < wp.length && Math.hypot(wp[k][0] - x, wp[k][1] - y) < tol) k++;
+        th = k < wp.length ? Math.atan2(wp[k][1] - y, wp[k][0] - x) : hold;
+      } else if (after) th = (appr.length ? hBranch : th0) + m.heading_offset_deg * Math.PI / 180;
+      else th = appr.length ? hold : th0;
+      hold = th;
+      var sp = a.speed * (after ? m.speed_factor : 1);
+      x += sp * 0.1 * Math.cos(th); y += sp * 0.1 * Math.sin(th);
+      pts.push([t, x, y]);
+    }
+    return pts;
+  }
+  /* the waypoint list being edited (an agent's approach path, or one branch's path) */
+  function pathArr(a, target) {
+    if (target === "approach") { a.approach = a.approach || []; return a.approach; }
+    var m = a.modes[target]; if (!m) return null;
+    m.waypoints = m.waypoints || []; return m.waypoints;
+  }
+  function pathKey(target) { return target === "approach" ? "approach" : "modes." + target + ".waypoints"; }
+  function pathGet(a, target) { return (target === "approach" ? a.approach : (a.modes[target] || {}).waypoints) || []; }
+  function curPath() {
+    if (!ui.pathEdit) return null;
+    var a = getObj("agent", ui.pathEdit.id), tg = ui.pathEdit.target;
+    if (!a || (tg !== "approach" && (!a.uncertain || !a.modes[tg]))) return null;
+    return { a: a, arr: pathArr(a, tg) };
+  }
+  function pathLabel(a, target) { return target === "approach" ? (a.uncertain ? "Approach" : "Path") : a.modes[target].name; }
+  function approachEnd(a) {
+    var len = 0, c = a.start;
+    (a.approach || []).forEach(function (p) { len += Math.hypot(p[0] - c[0], p[1] - c[1]); c = p; });
+    return a.speed > 0 ? len / a.speed : 0;
+  }
+  function nTracks(a) { return a.uncertain ? a.modes.length : 1; }
+  function toWorld(e) {
+    var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    return [p.x, sc().h - p.y];
+  }
+
+  /* ---------- free path (no agents), a coarse grid estimate like the validator's ---------- */
+  function freePath(s, lockDoors) {
+    var res = 0.25, nx = Math.round(s.w / res) + 1, ny = Math.round(s.h / res) + 1, blocked = new Uint8Array(nx * ny);
+    function mark(o) {
+      norm(o);
+      for (var i = Math.max(0, Math.floor(o.x0 / res - 1e-9)); i <= Math.min(nx - 1, Math.ceil(o.x1 / res + 1e-9)); i++)
+        for (var j = Math.max(0, Math.floor(o.y0 / res - 1e-9)); j <= Math.min(ny - 1, Math.ceil(o.y1 / res + 1e-9)); j++) {
+          var x = i * res, y = j * res;
+          if (x >= o.x0 - 1e-9 && x <= o.x1 + 1e-9 && y >= o.y0 - 1e-9 && y <= o.y1 + 1e-9) blocked[i * ny + j] = 1;
+        }
+    }
+    s.walls.forEach(mark);
+    if (lockDoors) s.doors.forEach(mark);
+    var si = Math.min(nx - 1, Math.round(s.robot[0] / res)) * ny + Math.min(ny - 1, Math.round(s.robot[1] / res));
+    var gi = Math.min(nx - 1, Math.round(s.goal[0] / res)) * ny + Math.min(ny - 1, Math.round(s.goal[1] / res));
+    if (blocked[si] || blocked[gi]) return null;
+    var steps = [];
+    for (var dx = -2; dx <= 2; dx++) for (var dy = -2; dy <= 2; dy++) {
+      if ((dx || dy) && gcd(Math.abs(dx), Math.abs(dy)) === 1) steps.push([dx, dy, res * Math.hypot(dx, dy)]);
+    }
+    var dist = new Float64Array(nx * ny).fill(Infinity), heap = [[0, si]];
+    dist[si] = 0;
+    function push(it) { heap.push(it); var c = heap.length - 1; while (c > 0) { var p = (c - 1) >> 1; if (heap[p][0] <= heap[c][0]) break; var t = heap[p]; heap[p] = heap[c]; heap[c] = t; c = p; } }
+    function pop() {
+      var top = heap[0], last = heap.pop();
+      if (heap.length) { heap[0] = last; var c = 0; for (;;) { var l = 2 * c + 1, r = l + 1, m = c; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === c) break; var t = heap[m]; heap[m] = heap[c]; heap[c] = t; c = m; } }
+      return top;
+    }
+    while (heap.length) {
+      var it = pop(), d = it[0], u = it[1];
+      if (d > dist[u]) continue;
+      if (u === gi) return d;
+      var ui_ = Math.floor(u / ny), uj = u % ny;
+      for (var k = 0; k < steps.length; k++) {
+        var a = ui_ + steps[k][0], b = uj + steps[k][1];
+        if (a < 0 || b < 0 || a >= nx || b >= ny) continue;
+        var v = a * ny + b;
+        if (blocked[v]) continue;
+        var nd = d + steps[k][2];
+        if (nd < dist[v]) { dist[v] = nd; push([nd, v]); }
+      }
+    }
+    return null;
+  }
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+
+  /* ---------- canvas ---------- */
+  function renderCanvas() {
+    var s = sc(), W = s.w, H = s.h, fy = function (y) { return H - y; };
+    var T = s.n_anchor * s.dt;
+    svg.setAttribute("viewBox", (-1.7) + " " + (-0.7) + " " + (W + 2.4) + " " + (H + 2.2));
+    svg.setAttribute("class", ui.tool === "erase" ? "erase" : (ui.tool === "select" ? "" : "draw"));
+    var g = '<rect class="field" x="0" y="0" width="' + W + '" height="' + H + '"/>';
+    var i;
+    for (i = 0; i <= W; i++) g += '<line class="' + (i % 5 ? "gl" : "gm") + '" x1="' + i + '" y1="0" x2="' + i + '" y2="' + H + '"/>';
+    for (i = 0; i <= H; i++) g += '<line class="' + (i % 5 ? "gl" : "gm") + '" x1="0" y1="' + fy(i) + '" x2="' + W + '" y2="' + fy(i) + '"/>';
+    var step = Math.max(W, H) > 30 ? 5 : 2;
+    for (i = 0; i <= W; i += step) g += '<text class="tick" x="' + i + '" y="' + (H + 0.95) + '" text-anchor="middle">' + i + "</text>";
+    for (i = 0; i <= H; i += step) g += '<text class="tick" x="-0.35" y="' + (fy(i) + 0.18) + '" text-anchor="end">' + i + "</text>";
+
+    var isSel = function (t, id) { return ui.sel && ui.sel.type === t && ui.sel.id === id; };
+    function rectEl(o, cls, type, style) {
+      norm(o);
+      return '<rect data-type="' + type + '" data-id="' + o.id + '" class="' + cls + (isSel(type, o.id) ? " sel" : "") + '"' + (style ? ' style="' + style + '"' : "") +
+        ' x="' + o.x0 + '" y="' + fy(o.y1) + '" width="' + (o.x1 - o.x0) + '" height="' + (o.y1 - o.y0) + '"/>';
+    }
+    s.walls.forEach(function (o) { g += rectEl(o, "wall", "wall"); });
+    s.doors.forEach(function (o) {
+      g += rectEl(o, "door", "door");
+      var ka = o.key ? s.agents.find(function (a) { return a.id === o.key; }) : null, kn = ka ? ka.name : null;
+      // D1 opens with K1: the door carries the number of its key
+      g += '<text class="lbl pv" x="' + (o.x0 + o.x1) / 2 + '" y="' + (fy((o.y0 + o.y1) / 2) + 0.18) + '" text-anchor="middle">' + (ka ? "D" + keyNumber(ka) + " ← " + esc(kn) : "door (no key)") + "</text>";
+    });
+    if (ui.ghost) {
+      var q = ui.ghost, gx0 = Math.min(q.a[0], q.b[0]), gx1 = Math.max(q.a[0], q.b[0]), gy0 = Math.min(q.a[1], q.b[1]), gy1 = Math.max(q.a[1], q.b[1]);
+      g += '<rect class="ghost" x="' + gx0 + '" y="' + fy(gy1) + '" width="' + (gx1 - gx0) + '" height="' + (gy1 - gy0) + '"/>';
+    }
+
+    s.agents.forEach(function (a) {
+      var col = agentColor(a), lcol = agentLine(a), nt = nTracks(a);
+      for (var m = 0; m < nt; m++) {
+        var pts = track(a, m, T), pl = pts.map(function (p) { return p[1].toFixed(2) + "," + fy(p[2]).toFixed(2); }).join(" ");
+        for (var k = 0; k * 10 < pts.length; k++) {
+          var q2 = pts[k * 10];
+          g += footprint(a, R3(q2[1]), R3(fy(q2[2])), 'class="pv" fill="' + col + '" fill-opacity="0.07" stroke="' + lcol + '" stroke-opacity="0.25" stroke-width="0.04"');
+          g += '<circle class="pv" cx="' + q2[1].toFixed(2) + '" cy="' + fy(q2[2]).toFixed(2) + '" r="0.09" fill="' + lcol + '"/>';
+        }
+        g += '<polyline class="pv" points="' + pl + '" fill="none" stroke="' + lcol + '" stroke-width="0.12" stroke-dasharray="' + DASH[m % 4] + '" stroke-linecap="round"/>';
+        var e = pts[pts.length - 1];
+        if (a.uncertain) g += '<text class="lbl pv" x="' + (e[1] + 0.25).toFixed(2) + '" y="' + (fy(e[2]) + 0.15).toFixed(2) + '">' + esc(a.modes[m].name) + "</text>";
+        if (a.uncertain && m === 0) {
+          var bi = Math.round(a.t_branch / 0.1); if (pts[bi]) g += '<rect class="pv" x="' + (pts[bi][1] - 0.18).toFixed(2) + '" y="' + (fy(pts[bi][2]) - 0.18).toFixed(2) + '" width="0.36" height="0.36" fill="' + lcol + '" transform="rotate(45 ' + pts[bi][1].toFixed(2) + " " + fy(pts[bi][2]).toFixed(2) + ')"/>';
+        }
+        if (ui.t > 0) {
+          var ci = clamp(Math.round(ui.t / 0.1), 0, pts.length - 1), c = pts[ci];
+          g += footprint(a, R3(c[1]), R3(fy(c[2])), 'class="pv" fill="' + col + '" fill-opacity="0.38" stroke="' + lcol + '" stroke-width="0.1"');
+        }
+      }
+    });
+    s.agents.forEach(function (a) {  // waypoints of every path (the one being edited gets draggable handles further down)
+      var col = agentLine(a), targets = ["approach"];  // thin lines and handles: the line shade
+      if (a.uncertain) a.modes.forEach(function (m, mi) { targets.push(mi); });
+      targets.forEach(function (tg) {
+        var arr = tg === "approach" ? (a.approach || []) : (a.modes[tg].waypoints || []);
+        if (!arr.length) return;
+        var active = ui.pathEdit && ui.pathEdit.id === a.id && ui.pathEdit.target === tg;
+        g += '<polyline class="pv" points="' + arr.map(function (p) { return p[0] + "," + fy(p[1]); }).join(" ") + '" fill="none" stroke="' + col + '" stroke-width="' + (active ? 0.07 : 0.04) + '" stroke-dasharray="0.12 0.2" opacity="' + (active ? 0.9 : 0.5) + '"/>';
+        if (!active) arr.forEach(function (p) {
+          g += '<rect class="pv" x="' + (p[0] - 0.17) + '" y="' + (fy(p[1]) - 0.17) + '" width="0.34" height="0.34" fill="none" stroke="' + col + '" stroke-width="0.07"/>';
+        });
+      });
+    });
+    if (ui.reach && ui.t > 0) g += '<circle class="reach" cx="' + s.robot[0] + '" cy="' + fy(s.robot[1]) + '" r="' + R3(s.speed_limit * ui.t) + '"/>';
+
+    g += '<g data-type="robot" data-id="0" class="agent-body"><circle cx="' + s.robot[0] + '" cy="' + fy(s.robot[1]) + '" r="0.5" fill="' + COL.robot + '" stroke="' + (isSel("robot", 0) ? "var(--ink)" : "var(--canvas)") + '" stroke-width="0.12"/>' +
+      '<text class="lbl" x="' + s.robot[0] + '" y="' + (fy(s.robot[1]) - 0.75) + '" text-anchor="middle">start</text></g>';
+    g += '<g data-type="goal" data-id="0" class="agent-body"><circle cx="' + s.goal[0] + '" cy="' + fy(s.goal[1]) + '" r="0.5" fill="var(--canvas)" stroke="' + COL.goal + '" stroke-width="0.14"/>' +
+      '<path d="M' + (s.goal[0] - 0.28) + " " + fy(s.goal[1]) + "h0.56M" + s.goal[0] + " " + (fy(s.goal[1]) - 0.28) + 'v0.56" stroke="' + COL.goal + '" stroke-width="0.12"/>' +
+      (isSel("goal", 0) ? '<circle cx="' + s.goal[0] + '" cy="' + fy(s.goal[1]) + '" r="0.75" fill="none" stroke="var(--ink)" stroke-width="0.1" stroke-dasharray="0.3 0.2"/>' : "") +
+      '<text class="lbl" x="' + s.goal[0] + '" y="' + (fy(s.goal[1]) - 0.8) + '" text-anchor="middle">goal</text></g>';
+
+    s.agents.forEach(function (a) {
+      var col = agentColor(a), lcol = agentLine(a), sx = a.start[0], sy = fy(a.start[1]), on = isSel("agent", a.id);
+      g += '<g data-type="agent" data-id="' + a.id + '" class="agent-body">' + footprint(a, sx, sy, 'fill="' + col + '" fill-opacity="0.35" stroke="' + (on ? "var(--ink)" : lcol) + '" stroke-width="' + (on ? 0.14 : 0.1) + '"' + (on ? ' stroke-dasharray="0.3 0.2"' : ""));
+      g += a.kind === "key"
+        ? '<rect x="' + (sx - 0.22) + '" y="' + (sy - 0.22) + '" width="0.44" height="0.44" fill="' + col + '" stroke="#000" stroke-width="0.05" transform="rotate(45 ' + sx + " " + sy + ')"/>'
+        : '<circle cx="' + sx + '" cy="' + sy + '" r="0.22" fill="' + col + '"/>';
+      g += '<text class="lbl" x="' + sx + '" y="' + (sy - a.rho - 0.3) + '" text-anchor="middle">' + (a.kind === "key" ? "K" + keyNumber(a) + " " : "") + esc(a.name) + "</text></g>";
+      var tp = tip(a), th = a.heading * Math.PI / 180;
+      g += '<line class="pv" x1="' + sx + '" y1="' + sy + '" x2="' + tp[0] + '" y2="' + fy(tp[1]) + '" stroke="' + lcol + '" stroke-width="0.12"/>';
+      var dxs = Math.cos(th), dys = -Math.sin(th), bx = tp[0] - 0.55 * dxs, by = fy(tp[1]) - 0.55 * dys;
+      g += '<polygon class="pv" points="' + tp[0].toFixed(3) + "," + fy(tp[1]).toFixed(3) + " " + (bx - 0.25 * dys).toFixed(3) + "," + (by + 0.25 * dxs).toFixed(3) + " " + (bx + 0.25 * dys).toFixed(3) + "," + (by - 0.25 * dxs).toFixed(3) + '" fill="' + lcol + '"/>';
+      if (on) g += '<circle class="handle" data-handle="heading" data-type="agent" data-id="' + a.id + '" cx="' + tp[0] + '" cy="' + fy(tp[1]) + '" r="0.3"/>';
+    });
+
+    if (ui.sel && (ui.sel.type === "wall" || ui.sel.type === "door")) {
+      var o = selObj();
+      if (o) {
+        corners(o).forEach(function (c, ci2) {
+          g += '<rect class="handle" data-handle="c' + ci2 + '" data-type="' + ui.sel.type + '" data-id="' + o.id + '" x="' + (c[0] - 0.22) + '" y="' + (fy(c[1]) - 0.22) + '" width="0.44" height="0.44"/>';
+        });
+        g += '<text class="lbl m pv" x="' + (o.x0 + o.x1) / 2 + '" y="' + (fy(o.y1) - 0.3) + '" text-anchor="middle">x ' + o.x0 + ".." + o.x1 + "  y " + o.y0 + ".." + o.y1 + "</text>";
+      }
+    }
+    var cp = curPath();
+    if (cp) {
+      var pcol = agentLine(cp.a);
+      cp.arr.forEach(function (p, wi) {
+        g += '<circle class="handle" data-handle="wp" data-type="agent" data-id="' + cp.a.id + '" data-i="' + wi + '" cx="' + p[0] + '" cy="' + fy(p[1]) + '" r="0.34" style="fill:' + pcol + '"/>' +
+          '<text class="wpnum" x="' + p[0] + '" y="' + (fy(p[1]) + 0.15) + '">' + (wi + 1) + "</text>";
+      });
+    }
+    svg.innerHTML = g;
+    var sl = $("#tslider"); sl.max = T; $("#tout").textContent = "t = " + ui.t.toFixed(1) + " s";
+  }
+
+  /* ---------- toolbar, tabs ---------- */
+  function renderToolbar() {
+    var h = TOOLS.map(function (t) {
+      return '<button class="tool" type="button" data-tool="' + t[0] + '" aria-pressed="' + (ui.tool === t[0]) + '">' + t[1] + "<kbd>" + t[2] + "</kbd></button>";
+    }).join("");
+    h += '<span class="sp"></span><button class="btn ghost" type="button" data-act="undo"' + (undoStack.length ? "" : " disabled") + '>Undo</button><button class="btn ghost" type="button" data-act="redo"' + (redoStack.length ? "" : " disabled") + ">Redo</button>";
+    $("#toolbar").innerHTML = h;
+    $("#hint").textContent = HINTS[ui.tool];
+  }
+  function renderTabs() {
+    var h = S.scenarios.map(function (s, i) {
+      return '<button class="tab" type="button" role="tab" data-tab="' + i + '" aria-selected="' + (i === S.active) + '">' + esc(s.name) + "</button>";
+    }).join("");
+    h += '<span class="sp"></span><button class="btn" type="button" data-act="newsc">+ New scenario</button><button class="btn" type="button" data-act="dupsc">Duplicate</button>' +
+      '<button class="btn danger" type="button" data-act="delsc">' + (ui.confirmDel ? "Click again to delete" : "Delete") + "</button>";
+    $("#tabs").innerHTML = h;
+  }
+
+  /* ---------- inspector, settings ---------- */
+  function fld(label, k, v, o) {
+    o = o || {};
+    var t = o.type || "number", id = "f-" + (o.scope || "o") + "-" + k.replace(/\W/g, "_");
+    return '<label class="fld' + (o.wide ? " wide" : "") + '" for="' + id + '"><span>' + label + '</span><input id="' + id + '" type="' + t + '" data-k="' + k + '"' +
+      (o.scope ? ' data-scope="' + o.scope + '"' : "") + (o.kind ? ' data-kind="' + o.kind + '"' : "") + (o.struct ? ' data-struct="1"' : "") + ' value="' + esc(v === null || v === undefined ? "" : v) + '"' +
+      (o.ph ? ' placeholder="' + esc(o.ph) + '"' : "") + (t === "number" ? ' step="' + (o.step || "any") + '"' : "") + ">" + (o.unit ? "<i>" + o.unit + "</i>" : "") + "</label>";
+  }
+  function chk(label, k, v, o) {
+    o = o || {};
+    var id = "c-" + (o.scope || "o") + "-" + k.replace(/\W/g, "_");
+    return '<label class="chk" for="' + id + '"><input id="' + id + '" type="checkbox" data-k="' + k + '"' + (o.scope ? ' data-scope="' + o.scope + '"' : "") + (o.act ? ' data-act="' + o.act + '"' : o.scope ? "" : ' data-struct="1"') + (v ? " checked" : "") + "><span>" + label + "</span></label>";
+  }
+  function renderInspector() {
+    var el = $("#inspector"), s = sc(), o = selObj(), h = "";
+    if (!ui.sel || !o) {
+      h = "<h2>Inspector</h2><p class=\"note\" style=\"margin-top:0\">Nothing selected. Pick the Select tool and click something, or choose a tool and draw.</p>" +
+        '<div class="legend"><div><span class="sw" style="background:var(--wall)"></span>wall (axis-aligned box, impassable)</div>' +
+        '<div><span class="sw" style="background:' + DOOR_COLOR + ';border:2px solid ' + DOOR_EDGE + '"></span>locked door D1, D2, ... (D<i>n</i> opens with key K<i>n</i>)</div>' +
+        '<div><span class="dot" style="background:' + COL.obstacle + '"></span>obstacle agent: the robot must avoid it</div>' +
+        '<div><span class="dot" style="background:' + KEY_COLOR + ';border-radius:2px;transform:rotate(45deg)"></span>key agent K1, K2, ...: the robot must reach it</div>' +
+        '<div><span class="dot" style="background:' + COL.robot + '"></span>robot start (fixed)</div>' +
+        '<div><span class="dot" style="background:var(--canvas);border:2px solid ' + COL.goal + '"></span>goal (fixed)</div></div>' +
+        '<p class="note">Agents move in straight lines unless you give them waypoints: select an agent and use <b>Paths (waypoints)</b> in the inspector.</p>' +
+        '<p class="note">Shortcuts: V W D R G O K E to switch tools, Delete removes the selection, Ctrl+Z / Ctrl+Y undo and redo. Lines on agents: solid / dashed = the different branches, dots every second, the diamond is the branching time, the large discs show the footprint at the preview time.</p>';
+      el.innerHTML = h; return;
+    }
+    var t = ui.sel.type;
+    if (t === "wall" || t === "door") {
+      h += '<h2>Inspector</h2><h3>' + (t === "wall" ? '<span class="dot" style="background:var(--wall);border-radius:2px"></span>Wall' : '<span class="dot" style="background:' + doorColor(o) + ';border-radius:2px"></span>Locked door') + "</h3>";
+      h += '<div class="grid2">' + fld("x from", "x0", o.x0, { step: S.snap }) + fld("x to", "x1", o.x1, { step: S.snap }) + fld("y from", "y0", o.y0, { step: S.snap }) + fld("y to", "y1", o.y1, { step: S.snap }) + "</div>";
+      if (t === "door") {
+        var ks = keyAgents();
+        h += '<div class="grid2"><label class="fld wide" for="f-o-key"><span>Opened by</span><select id="f-o-key" data-k="key" data-kind="idnull" data-struct="1"><option value="">(no key yet)</option>' +
+          ks.map(function (k) { return '<option value="' + k.id + '"' + (o.key === k.id ? " selected" : "") + ">" + esc(k.name) + "</option>"; }).join("") + "</select></label></div>";
+        if (!ks.length) h += '<p class="note">Place a key agent first (tool K), then link it here.</p>';
+      }
+      h += '<div class="actions"><button class="btn danger" type="button" data-act="del">Delete</button></div>';
+    } else if (t === "robot" || t === "goal") {
+      h += "<h2>Inspector</h2><h3>" + (t === "robot" ? "Robot start" : "Goal") + "</h3>";
+      h += '<div class="grid2">' + fld("x", t + ".0", s[t][0], { step: S.snap }) + fld("y", t + ".1", s[t][1], { step: S.snap }) + "</div>";
+      h += '<p class="note">Fixed in every trial.' + (t === "robot" ? " The dashed ring in the preview is how far the robot can get at its speed limit." : "") + "</p>";
+    } else if (t === "agent") {
+      var a = o, col = agentColor(a);
+      h += '<h2>Inspector</h2><h3><span class="dot" style="background:' + col + (a.kind === "key" ? ";border-radius:2px;transform:rotate(45deg)" : "") + '"></span>' + (a.kind === "key" ? "Key agent" : "Obstacle agent") + "</h3>";
+      h += '<div class="grid2">' + fld("Name", "name", a.name, { type: "text" }) +
+        '<label class="fld" for="f-o-kind"><span>Kind</span><select id="f-o-kind" data-k="kind" data-struct="1"><option value="obstacle"' + (a.kind === "obstacle" ? " selected" : "") + '>obstacle (avoid)</option><option value="key"' + (a.kind === "key" ? " selected" : "") + ">key (reach)</option></select></label>" +
+        fld("Start x", "start.0", a.start[0], { step: S.snap }) + fld("Start y", "start.1", a.start[1], { step: S.snap }) +
+        fld("Heading", "heading", a.heading, { unit: "deg", step: 5 }) + fld("Speed", "speed", a.speed, { unit: "m/s", step: 0.1 }) +
+        fld("Speed bound", "speed_max", a.speed_max, { unit: "m/s", step: 0.1, kind: "optnum", ph: "auto 1.2x" }) +
+        (a.kind === "key" ? fld("Pickup zone half-width ρ (square)", "rho", a.rho, { step: 0.1 })
+                          : fld("Footprint radius ρ", "rho", a.rho, { step: 0.1 })) +
+        fld("Speed noise σ", "speed_noise", a.speed_noise, { step: 0.01 }) + fld("Heading noise σ", "heading_noise", a.heading_noise, { unit: "rad", step: 0.01 }) +
+        chk("Uncertain behaviour: at the branching time it takes one of several branches", "uncertain", a.uncertain);
+      h += "</div>";
+      if (a.uncertain) {
+        h += '<div class="grid2">' + fld("Branching time", "t_branch", a.t_branch, { unit: "s", step: 0.1 }) + "</div>";
+        h += '<div class="rows">' + a.modes.map(function (m, i) {
+          return '<div class="mrow">' + fld("Branch", "modes." + i + ".name", m.name, { type: "text" }) + fld("Turn (deg)", "modes." + i + ".heading_offset_deg", m.heading_offset_deg, { step: 5 }) +
+            fld("Speed ×", "modes." + i + ".speed_factor", m.speed_factor, { step: 0.1 }) + '<button class="btn x" type="button" data-act="rmmode" data-i="' + i + '" aria-label="Remove branch">×</button></div>';
+        }).join("") + "</div>";
+        h += '<div class="actions"><button class="btn" type="button" data-act="addmode">+ Branch</button></div>';
+        h += '<p class="note">Turn is relative to the heading, counter-clockwise positive (ignored for a branch that has waypoints). Speed × 0 means it stops. All branches are assumed equally likely.</p>';
+      } else {
+        h += '<p class="note">Fixed: it keeps its heading and speed (or follows its path), only the noise above is random.</p>';
+      }
+      h += pathSection(a);
+      if (a.kind === "key") {
+        var opens = s.doors.map(function (d, i) { return d.key === a.id ? "door " + (i + 1) : null; }).filter(Boolean);
+        h += '<p class="note">' + (opens.length ? "Opens " + opens.join(", ") + "." : "Opens no door yet. Select a door and choose this key.") + "</p>";
+      }
+      h += '<div class="actions"><button class="btn danger" type="button" data-act="del">Delete</button></div>';
+    }
+    el.innerHTML = h;
+  }
+  /* paths: by default an agent moves in a straight line; give it waypoints and it steers along them instead */
+  function pathSection(a) {
+    var targets = ["approach"], pe = ui.pathEdit && ui.pathEdit.id === a.id ? ui.pathEdit : null;
+    if (a.uncertain) a.modes.forEach(function (m, mi) { targets.push(mi); });
+    var h = '<h3 style="margin-top:14px">Paths (waypoints)</h3>' +
+      '<p class="note" style="margin-top:0">Instead of a straight line an agent can follow a path: it steers towards the waypoints one after the other at its own speed, so it can take a corridor round a corner. ' +
+      (a.uncertain ? "<b>Approach</b> is followed from the start until the branching time, each branch then follows its own path." : "The path is followed for the whole horizon.") +
+      " Past the last waypoint it keeps going in the direction it had.</p>";
+    h += '<div class="wpbar">' + targets.map(function (tg) {
+      var arr = pathGet(a, tg), on = pe && pe.target === tg;
+      return '<button class="btn' + (on ? " primary" : "") + '" type="button" data-act="editpath" data-t="' + tg + '">' + esc(pathLabel(a, tg)) + " (" + arr.length + ")</button>";
+    }).join("") + "</div>";
+    if (pe) {
+      var cp = curPath();
+      if (cp) {
+        h += '<p class="note"><b>Editing: ' + esc(pathLabel(a, pe.target)) + ".</b> Click the empty field to add a waypoint (Shift: also over a wall or door), drag the numbered handles to move them, Alt+click removes one.</p>";
+        h += '<div class="rows">' + cp.arr.map(function (p, i) {
+          var key = pathKey(pe.target) + "." + i;
+          return '<div class="wprow">' + fld("#" + (i + 1) + " x", key + ".0", p[0], { step: S.snap }) + fld("y", key + ".1", p[1], { step: S.snap }) +
+            '<button class="btn x" type="button" data-act="rmwp" data-i="' + i + '" aria-label="Remove waypoint">×</button></div>';
+        }).join("") + "</div>";
+        h += '<div class="actions"><button class="btn" type="button" data-act="donepath">Done</button><button class="btn danger" type="button" data-act="clearpath">Clear this path</button></div>';
+      }
+    }
+    if (a.uncertain && (a.approach || []).length) {
+      var te = R3(approachEnd(a));
+      h += '<p class="note">At its speed the agent reaches the end of the approach path after about <b>' + te + " s</b>. " +
+        (Math.abs(a.t_branch - te) > 0.1 ? 'Branching time is ' + a.t_branch + ' s: ' + (a.t_branch > te ? "it keeps going straight in between." : "it leaves the approach path early.") +
+          ' <button class="btn" type="button" data-act="tbend">Set branching time to ' + te + " s</button>" : "The branching time matches.") + "</p>";
+    }
+    return h;
+  }
+  function renderSettings() {
+    var s = sc(), el = $("#settings");
+    el.innerHTML = "<h2>Scenario settings</h2>" +
+      '<div class="grid2">' + fld("Display name", "name", s.name, { type: "text", scope: "sc", wide: true }) +
+      fld("Example name (module, <code>--example</code>)", "slug", s.slug || slugify(s.name), { type: "text", scope: "sc", wide: true }) +
+      fld("Description (optional)", "description", s.description, { type: "text", scope: "sc", wide: true }) +
+      fld("Field width", "w", s.w, { scope: "sc", step: 1 }) + fld("Field height", "h", s.h, { scope: "sc", step: 1 }) +
+      fld("Time step dt", "dt", s.dt, { scope: "sc", step: 0.1, unit: "s" }) + fld("Planning steps", "n_anchor", s.n_anchor, { scope: "sc", step: 1 }) +
+      fld("Replanning steps R", "n_replan", s.n_replan, { scope: "sc", step: 1 }) + fld("Robot speed limit", "speed_limit", s.speed_limit, { scope: "sc", step: 0.1, unit: "m/s" }) + "</div>" +
+      '<p class="note">Horizon T = <b id="tT">' + R3(s.n_anchor * s.dt) + "</b> s (planning steps × dt).</p>" +
+      '<div class="grid2">' +
+      chk("Allow deferred start (wait in place while no plan exists)", "allow_deferred_start", s.allow_deferred_start, { scope: "sc" }) +
+      chk("Closed loop only (skip the open loop: no calibration, no planning, no comparison)", "closed_loop_only", s.closed_loop_only, { scope: "sc" }) +
+      "</div>" +
+      '<p class="note">Deferred start: if the first plan is infeasible, the robot stands still (only where no uncertainty region can reach it) and replans each step until a plan exists. Closed loop only: for scenarios where the open loop is known to find nothing; results and figures then show the closed loop alone.</p>' +
+      '<p class="note" id="info"></p>' +
+      "<h2 style=\"margin-top:12px\">Editor</h2>" +
+      '<div class="grid2"><label class="fld" for="f-S-snap"><span>Snap to grid</span><select id="f-S-snap" data-k="snap" data-scope="S">' +
+      [0.25, 0.5, 1].map(function (v) { return '<option value="' + v + '"' + (S.snap === v ? " selected" : "") + ">" + v + "</option>"; }).join("") + "</select></label>" +
+      fld("Line thickness", "thick", S.thick, { scope: "S", step: 0.25 }) + "</div>" +
+      '<p class="note">Line thickness is used when you drag a wall or door along one axis only.</p>';
+    renderInfo();
+  }
+  function renderInfo() {
+    var el = $("#info"); if (!el) return;
+    var s = sc(), open = freePath(s, false), locked = s.doors.length ? freePath(s, true) : open, v = s.speed_limit || 1, T = s.n_anchor * s.dt, h;
+    if (open === null) h = '<span style="color:var(--warn)">The goal cannot be reached from the start: the walls close every route.</span>';
+    else {
+      h = "Without any agent the robot needs about <b>" + open.toFixed(1) + " m</b> (" + (open / v).toFixed(1) + " s at the speed limit)" + (s.doors.length ? " with every door open" : "") + ".";
+      if (open / v > T) h += ' <span style="color:var(--warn)">That is longer than the horizon.</span>';
+      else if (open / v > 0.7 * T) h += ' <span style="color:var(--caution)">Little room left in the horizon.</span>';
+      if (s.doors.length && locked !== null) h += ' <span style="color:var(--caution)">The goal is reachable with all doors locked, so the keys are not needed.</span>';
+    }
+    el.innerHTML = h;
+  }
+
+  /* ---------- export / server ---------- */
+  function exportSc(s) {
+    var nm = function (id) { var a = s.agents.find(function (x) { return x.id === id; }); return a ? a.name : null; };
+    var pt = function (p) { return [R3(p[0]), R3(p[1])]; };
+    var out = {
+      name: s.slug || slugify(s.name), scenario: s.name, description: s.description || undefined,
+      field: [s.w, s.h], dt: s.dt, n_anchor: s.n_anchor, horizon_T: R3(s.n_anchor * s.dt), n_replan: s.n_replan,
+      robot_speed_limit: s.speed_limit, robot_start: pt(s.robot), goal: pt(s.goal),
+      walls: s.walls.map(function (w) { norm(w); return { lo: [w.x0, w.y0], hi: [w.x1, w.y1] }; }),
+      doors: s.doors.map(function (d) { norm(d); return { lo: [d.x0, d.y0], hi: [d.x1, d.y1], opened_by: d.key ? nm(d.key) : null }; }),
+      agents: s.agents.map(function (a) {
+        var modes = a.uncertain ? a.modes : [{ name: "go", heading_offset_deg: 0, speed_factor: 1 }];
+        var ag = {
+          name: a.name, kind: a.kind, start: pt(a.start), start_varies_to: null,
+          heading_deg: R3(a.heading), heading_rad: R3(a.heading * Math.PI / 180), speed: a.speed, speed_max: a.speed_max || undefined,
+          speed_noise_std: a.speed_noise, heading_noise_std: a.heading_noise,
+          radius: a.rho, behaviour: a.uncertain ? "uncertain" : "fixed", t_branch: a.uncertain ? a.t_branch : null,
+          approach: (a.approach || []).length ? a.approach.map(pt) : undefined,
+          branches: modes.map(function (m) {
+            var b = { name: m.name, heading_offset_deg: m.heading_offset_deg, heading_offset_rad: R3(m.heading_offset_deg * Math.PI / 180), speed_factor: m.speed_factor };
+            if (a.uncertain && (m.waypoints || []).length) b.waypoints = m.waypoints.map(pt);
+            return b;
+          })
+        };
+        return ag;
+      })
+    };
+    if (s.advanced && Object.keys(s.advanced).length) out.advanced = s.advanced;
+    if (s.allow_deferred_start) out.allow_deferred_start = true;
+    if (s.closed_loop_only) out.closed_loop_only = true;
+    return JSON.parse(JSON.stringify(out));  // drops the undefined fields
+  }
+  function importSc(j) {
+    var s = blank(j.scenario || j.name || "Imported");
+    s.slug = j.name || ""; s.description = j.description || ""; s.advanced = j.advanced || {};
+    s.allow_deferred_start = j.allow_deferred_start === true; s.closed_loop_only = j.closed_loop_only === true;
+    s.w = (j.field || [20, 20])[0]; s.h = (j.field || [20, 20])[1]; s.dt = j.dt || 1; s.n_anchor = j.n_anchor || 10; s.n_replan = j.n_replan || 5;
+    s.speed_limit = j.robot_speed_limit || 4.5; s.robot = (j.robot_start || [2, 10]).slice(); s.goal = (j.goal || [18, 10]).slice();
+    (j.walls || []).forEach(function (w) { s.walls.push({ id: nid(), x0: w.lo[0], y0: w.lo[1], x1: w.hi[0], y1: w.hi[1] }); });
+    var byName = {};
+    (j.agents || []).forEach(function (a) {
+      var ag = {
+        id: nid(), kind: a.kind === "key" ? "key" : "obstacle", name: a.name || "agent", start: (a.start || [5, 5]).slice(), start_to: null,
+        heading: a.heading_deg != null ? a.heading_deg : (a.heading_rad != null ? R3(a.heading_rad * 180 / Math.PI) : 0), speed: a.speed != null ? a.speed : 1.5,
+        speed_max: a.speed_max || null, speed_noise: a.speed_noise_std != null ? a.speed_noise_std : 0.1,
+        heading_noise: a.heading_noise_std != null ? a.heading_noise_std : 0.05, rho: a.radius != null ? a.radius : 0.8,
+        uncertain: a.behaviour !== "fixed", t_branch: a.t_branch != null ? a.t_branch : 1,
+        approach: (a.approach || []).map(function (p) { return [p[0], p[1]]; }),
+        modes: (a.branches || []).map(function (m) {
+          return {
+            name: m.name, heading_offset_deg: m.heading_offset_deg != null ? m.heading_offset_deg : R3((m.heading_offset_rad || 0) * 180 / Math.PI),
+            speed_factor: m.speed_factor != null ? m.speed_factor : 1, waypoints: (m.waypoints || []).map(function (p) { return [p[0], p[1]]; })
+          };
+        })
+      };
+      if (!ag.modes.length) ag.modes = [{ name: "go", heading_offset_deg: 0, speed_factor: 1, waypoints: [] }];
+      s.agents.push(ag); byName[ag.name] = ag.id;
+    });
+    (j.doors || []).forEach(function (d) { s.doors.push({ id: nid(), x0: d.lo[0], y0: d.lo[1], x1: d.hi[0], y1: d.hi[1], key: d.opened_by && byName[d.opened_by] ? byName[d.opened_by] : null }); });
+    return s;
+  }
+  function currentText() {
+    var obj = ui.exportAll ? { scenarios: S.scenarios.map(exportSc) } : exportSc(sc());
+    return JSON.stringify(obj, null, 1);
+  }
+  function updateExport(force) {
+    var ta = $("#exp"); if (!ta) return;
+    if (!force && document.activeElement === ta) return;
+    ta.value = currentText();
+  }
+  function api(path, body) {
+    var opt = { headers: { "X-Sketchpad-Token": TOKEN } };
+    if (body) { opt.method = "POST"; opt.body = JSON.stringify(body); opt.headers["Content-Type"] = "application/json"; }
+    return fetch(path, opt).then(function (r) { return r.json().then(function (j) { return { status: r.status, json: j }; }); });
+  }
+  function renderExport() {
+    var srv = ui.server;
+    var h = "<h2>Save as example</h2>" +
+      (srv ? '<p class="srv"><b>Local server connected.</b> Saving writes <code>examples/recursive/sketches/&lt;name&gt;.json</code> and <code>examples/recursive/generated/&lt;name&gt;.py</code>.</p>'
+        : '<p class="srv">No local server. Download or copy the JSON, put it in <code>examples/recursive/sketches/</code> and run <code>python -m examples.recursive.sketchpad.generate examples/recursive/sketches/&lt;name&gt;.json</code>. Or start the editor with <code>python -m examples.recursive.sketchpad</code> to save with one click.</p>') +
+      '<div class="actions">' + (srv ? '<button class="btn primary" type="button" data-act="save">Save as example</button><button class="btn" type="button" data-act="check">Check</button>' : "") +
+      '<button class="btn" type="button" data-act="download">Download JSON</button><button class="btn" type="button" data-act="copy">Copy JSON</button></div>' +
+      '<div class="report" id="report" role="status"></div><div class="toast" id="toast" role="status"></div>';
+    if (srv) {
+      var r = ui.repo;
+      h += '<div class="grid2" style="margin-top:10px"><label class="fld wide" for="f-repo"><span>Open an existing sketch or template from the repo</span><select id="f-repo"><option value="">(choose)</option>' +
+        (r ? r.sketches.map(function (x) { return '<option value="sketches/' + x.name + '">' + esc(x.scenario) + " (" + x.name + ")</option>"; }).join("") +
+          r.templates.map(function (x) { return '<option value="templates/' + x.name + '">template: ' + esc(x.scenario) + "</option>"; }).join("") : "") +
+        '</select></label></div><div class="actions"><button class="btn" type="button" data-act="openrepo">Open as new scenario</button></div>';
+    }
+    h += '<details><summary>Show JSON</summary><div class="seg"><button class="tool" type="button" data-act="expone" aria-pressed="' + !ui.exportAll + '">This scenario</button><button class="tool" type="button" data-act="expall" aria-pressed="' + ui.exportAll + '">All scenarios</button></div>' +
+      '<textarea id="exp" spellcheck="false" aria-label="Scenario JSON"></textarea>' +
+      '<div class="actions"><button class="btn" type="button" data-act="load">Load pasted JSON as new scenario</button></div></details>';
+    $("#export").innerHTML = h;
+    updateExport(true);
+    renderReport();
+  }
+  function renderReport() {
+    var el = $("#report"); if (!el) return;
+    el.innerHTML = ui.report || "";
+  }
+  function showReport(rep, extra) {
+    var h = "";
+    (rep.errors || []).forEach(function (e) { h += '<div class="err">✖ ' + esc(e) + "</div>"; });
+    (rep.warnings || []).forEach(function (w) { h += '<div class="warn">⚠ ' + esc(w) + "</div>"; });
+    var i = rep.info || {};
+    if (i.free_path_doors_open) h += "<div>Free path (no agents): " + i.free_path_doors_open.length + " m, " + i.free_path_doors_open.time + " s at the speed limit.</div>";
+    if (rep.ok && !(rep.errors || []).length && !extra) h += '<div class="good">✔ The sketch is valid.</div>';
+    ui.report = h + (extra || "");
+    renderReport();
+  }
+  function toast(msg) { var t = $("#toast"); if (t) t.textContent = msg; }
+  function doSave(overwrite) {
+    var sketch = exportSc(sc());
+    api("/api/save", { sketch: sketch, overwrite: !!overwrite }).then(function (res) {
+      var j = res.json;
+      if (res.status === 200) {
+        showReport(j.report, '<div class="good">✔ Saved <code>' + esc(j.json) + "</code> and <code>" + esc(j.module) + "</code></div>" +
+          "<div>Check it without the planner, then run it on the cluster:</div>" +
+          '<span class="cmd">' + esc(j.local) + '</span><span class="cmd">' + esc(j.run) + "</span>");
+      } else if (res.status === 409) {
+        ui.report = '<div class="warn">⚠ A sketch named <code>' + esc(j.name) + '</code> already exists.</div><div class="actions"><button class="btn danger" type="button" data-act="overwrite">Overwrite it</button></div>';
+        renderReport();
+      } else showReport(j);
+    }).catch(function () { toast("The local server did not answer."); });
+  }
+
+  function renderAll() { renderTabs(); renderToolbar(); renderCanvas(); renderInspector(); renderSettings(); renderExport(); }
+
+  /* ---------- editing ---------- */
+  function setPath(root, path, v) {
+    var parts = path.split("."), o = root;
+    for (var i = 0; i < parts.length - 1; i++) o = o[parts[i]];
+    o[parts[parts.length - 1]] = v;
+  }
+  function removeSel() {
+    if (!ui.sel) return;
+    var s = sc(), t = ui.sel.type, id = ui.sel.id;
+    if (t === "wall") s.walls = s.walls.filter(function (o) { return o.id !== id; });
+    else if (t === "door") s.doors = s.doors.filter(function (o) { return o.id !== id; });
+    else if (t === "agent") { s.agents = s.agents.filter(function (o) { return o.id !== id; }); s.doors.forEach(function (d) { if (d.key === id) d.key = null; }); }
+    else return;
+    ui.sel = null; ui.pathEdit = null; renderAll(); commit();
+  }
+  function select(type, id) {
+    ui.sel = type ? { type: type, id: id } : null;
+    if (!ui.sel || ui.sel.type !== "agent" || !ui.pathEdit || ui.pathEdit.id !== id) ui.pathEdit = null;
+    renderCanvas(); renderInspector();
+  }
+
+  function onField(e) {
+    var el = e.target, k = el.dataset && el.dataset.k;
+    if (!k || el.dataset.act) return;
+    var root = el.dataset.scope === "sc" ? sc() : el.dataset.scope === "S" ? S : (ui.sel && (ui.sel.type === "robot" || ui.sel.type === "goal") ? sc() : selObj());
+    if (!root) return;
+    var v;
+    if (el.type === "checkbox") v = el.checked;
+    else if (el.dataset.kind === "optnum") { v = el.value === "" ? null : parseFloat(el.value); if (v !== null && !isFinite(v)) return; }
+    else if (el.type === "number") { v = parseFloat(el.value); if (!isFinite(v)) return; }
+    else if (el.dataset.kind === "idnull") v = el.value === "" ? null : parseInt(el.value, 10);
+    else v = el.value;
+    if (el.tagName === "SELECT" && el.dataset.scope === "S") v = parseFloat(v);
+    if (k === "slug") { if (e.type === "change") { v = slugify(v); el.value = v; } }
+    if (k === "kind" && v === "key" && selObj() && selObj().rho === 0.8) selObj().rho = 1.0;
+    setPath(root, k, v);
+    if ((k === "n_anchor" || k === "dt") && $("#tT")) $("#tT").textContent = R3(sc().n_anchor * sc().dt);
+    if (el.dataset.scope === "sc" && (k === "w" || k === "h")) { root[k] = clamp(Math.round(v), 2, 80); }
+    if (e.type === "change" && ui.sel && selObj() && (ui.sel.type === "wall" || ui.sel.type === "door")) norm(selObj());
+    renderCanvas();
+    if (k === "name") renderTabs();
+    if (e.type === "change") { if (el.dataset.struct) renderInspector(); commit(); }
+  }
+  document.addEventListener("input", onField);
+  document.addEventListener("change", function (e) {
+    var el = e.target;
+    if (el.id === "reach") { ui.reach = el.checked; renderCanvas(); return; }
+    onField(e);
+  });
+  $("#tslider").addEventListener("input", function (e) { ui.t = parseFloat(e.target.value); renderCanvas(); });
+
+  document.addEventListener("click", function (e) {
+    var tb = e.target.closest("[data-tool]");
+    if (tb) { ui.tool = tb.dataset.tool; if (ui.pathEdit) { ui.pathEdit = null; renderInspector(); } renderToolbar(); renderCanvas(); return; }
+    var tab = e.target.closest("[data-tab]");
+    if (tab) { S.active = +tab.dataset.tab; ui.sel = null; ui.confirmDel = false; ui.report = ""; renderAll(); persist(); return; }
+    var b = e.target.closest("[data-act]");
+    if (!b || b.type === "checkbox") return;
+    var act = b.dataset.act, s = sc(), a;
+    if (act !== "delsc" && ui.confirmDel) { ui.confirmDel = false; renderTabs(); }
+    if (act === "undo") undo();
+    else if (act === "redo") redo();
+    else if (act === "del") removeSel();
+    else if (act === "newsc") { S.scenarios.push(blank("Scenario " + (S.scenarios.length + 1))); S.active = S.scenarios.length - 1; ui.sel = null; renderAll(); commit(); }
+    else if (act === "dupsc") {
+      var c = JSON.parse(JSON.stringify(s)); c.name = s.name + " copy"; c.slug = "";
+      var map = {};
+      c.walls.forEach(function (o) { o.id = nid(); });
+      c.agents.forEach(function (o) { var n = nid(); map[o.id] = n; o.id = n; });
+      c.doors.forEach(function (o) { o.id = nid(); if (o.key) o.key = map[o.key] || null; });
+      S.scenarios.push(c); S.active = S.scenarios.length - 1; ui.sel = null; renderAll(); commit();
+    } else if (act === "delsc") {
+      if (S.scenarios.length < 2) { return; }
+      if (!ui.confirmDel) { ui.confirmDel = true; renderTabs(); return; }
+      ui.confirmDel = false; S.scenarios.splice(S.active, 1); S.active = Math.max(0, S.active - 1); ui.sel = null; renderAll(); commit();
+    } else if (act === "addmode") {
+      a = selObj(); if (a) { a.modes.push({ name: "branch" + (a.modes.length + 1), heading_offset_deg: 0, speed_factor: 1, waypoints: [] }); renderInspector(); renderCanvas(); commit(); }
+    } else if (act === "rmmode") {
+      a = selObj(); if (a && a.modes.length > 1) { a.modes.splice(+b.dataset.i, 1); ui.pathEdit = null; renderInspector(); renderCanvas(); commit(); }
+    } else if (act === "editpath") {
+      a = selObj();
+      if (a && a.kind) {
+        var tg = b.dataset.t === "approach" ? "approach" : +b.dataset.t;
+        ui.pathEdit = ui.pathEdit && ui.pathEdit.id === a.id && ui.pathEdit.target === tg ? null : { id: a.id, target: tg };
+        ui.tool = "select"; renderToolbar(); renderInspector(); renderCanvas();
+      }
+    } else if (act === "donepath") { ui.pathEdit = null; renderInspector(); renderCanvas(); }
+    else if (act === "rmwp") { var cpr = curPath(); if (cpr) { cpr.arr.splice(+b.dataset.i, 1); renderInspector(); renderCanvas(); commit(); } }
+    else if (act === "clearpath") { var cpc = curPath(); if (cpc) { cpc.arr.length = 0; renderInspector(); renderCanvas(); commit(); } }
+    else if (act === "tbend") { a = selObj(); if (a && a.kind) { a.t_branch = R3(approachEnd(a)); renderInspector(); renderCanvas(); commit(); } }
+    else if (act === "expone") { ui.exportAll = false; renderExport(); }
+    else if (act === "expall") { ui.exportAll = true; renderExport(); }
+    else if (act === "copy") {
+      var ta = $("#exp");
+      ta.value = currentText();
+      var fallback = function () { var d = $("#export").querySelector("details"); if (d) d.open = true; ta.focus(); ta.select(); try { document.execCommand("copy"); toast("Copied."); } catch (er) { toast("Press Ctrl+C to copy the selected text."); } };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(function () { toast("Copied to the clipboard."); }, fallback);
+      else fallback();
+    } else if (act === "download") {
+      var text = currentText(), name = (ui.exportAll ? "scenarios" : (s.slug || slugify(s.name) || "sketch")) + ".json";
+      var blob = new Blob([text], { type: "application/json" }), link = document.createElement("a");
+      link.href = URL.createObjectURL(blob); link.download = name; document.body.appendChild(link); link.click(); link.remove();
+      toast("Saved as " + name + " in your downloads. Put it in examples/recursive/sketches/ and run the generate command.");
+    } else if (act === "load") {
+      try {
+        var j = JSON.parse($("#exp").value), list = j.scenarios ? j.scenarios : [j];
+        list.forEach(function (x) { S.scenarios.push(importSc(x)); });
+        S.active = S.scenarios.length - 1; ui.sel = null; renderAll(); commit(); toast("Loaded " + list.length + " scenario(s).");
+      } catch (er) { toast("That is not valid scenario JSON: " + er.message); }
+    } else if (act === "check") {
+      api("/api/validate", { sketch: exportSc(s) }).then(function (res) { showReport(res.json); }).catch(function () { toast("The local server did not answer."); });
+    } else if (act === "save") doSave(false);
+    else if (act === "overwrite") doSave(true);
+    else if (act === "openrepo") {
+      var sel = $("#f-repo").value; if (!sel) return;
+      var parts = sel.split("/");
+      api("/api/sketch?kind=" + parts[0] + "&name=" + encodeURIComponent(parts[1])).then(function (res) {
+        if (res.status !== 200) { toast("Could not open that sketch."); return; }
+        S.scenarios.push(importSc(res.json)); S.active = S.scenarios.length - 1; ui.sel = null; renderAll(); commit();
+      }).catch(function () { toast("The local server did not answer."); });
+    }
+  });
+
+  /* ---------- pointer ---------- */
+  svg.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    var w = toWorld(e), p = snapP(w), s = sc();
+    var hEl = e.target.closest("[data-handle]"), tEl = e.target.closest("[data-type]");
+    try { svg.setPointerCapture(e.pointerId); } catch (er) { /* not supported */ }
+    if (hEl) {
+      var o = getObj(hEl.dataset.type, +hEl.dataset.id), hd = hEl.dataset.handle;
+      if (hd === "wp") {
+        var cph = curPath();
+        if (!cph) return;
+        if (e.altKey) { cph.arr.splice(+hEl.dataset.i, 1); renderInspector(); renderCanvas(); commit(); return; }
+        drag = { k: "wp", arr: cph.arr, i: +hEl.dataset.i };
+        return;
+      }
+      if (hd[0] === "c") { var cs = corners(o); drag = { k: "corner", o: o, opp: cs[(+hd[1] + 2) % 4] }; }
+      else drag = { k: hd, o: o };
+      return;
+    }
+    var tool = ui.tool;
+    if (tool === "select") {
+      if (ui.pathEdit && (!tEl || e.shiftKey)) {  // while a path is being edited the empty field adds waypoints
+        var cpa = curPath();
+        if (cpa) { cpa.arr.push(p.slice()); renderInspector(); renderCanvas(); commit(); return; }
+      }
+      if (!tEl) { select(null); return; }
+      var type = tEl.dataset.type, id = +tEl.dataset.id;
+      select(type, id);
+      if (type === "wall" || type === "door") { var ob = getObj(type, id); norm(ob); drag = { k: "moveRect", o: ob, w0: p, orig: { x0: ob.x0, y0: ob.y0, x1: ob.x1, y1: ob.y1 } }; }
+      else { var arr = type === "agent" ? getObj(type, id).start : s[type]; drag = { k: "movePt", arr: arr, off: [arr[0] - w[0], arr[1] - w[1]] }; }
+    } else if (tool === "wall" || tool === "door") {
+      drag = { k: "draw", type: tool, a: p, b: p }; ui.ghost = { a: p, b: p }; renderCanvas();
+    } else if (tool === "robot" || tool === "goal") {
+      s[tool] = p; select(tool, 0); drag = { k: "movePt", arr: s[tool], off: [0, 0] };
+    } else if (tool === "obstacle" || tool === "key") {
+      var ag = newAgent(tool, p); s.agents.push(ag); ui.tool = "select"; renderToolbar(); select("agent", ag.id); renderSettings(); commit();
+    } else if (tool === "erase") {
+      if (tEl && (tEl.dataset.type === "wall" || tEl.dataset.type === "door" || tEl.dataset.type === "agent")) { ui.sel = { type: tEl.dataset.type, id: +tEl.dataset.id }; removeSel(); }
+    }
+  });
+  svg.addEventListener("pointermove", function (e) {
+    var w = toWorld(e), s = sc();
+    $("#coord").textContent = "x " + w[0].toFixed(1) + "   y " + w[1].toFixed(1);
+    if (!drag) return;
+    var p = snapP(w);
+    if (drag.k === "draw") { drag.b = p; ui.ghost = { a: drag.a, b: p }; }
+    else if (drag.k === "movePt") {
+      drag.arr[0] = clamp(snapV(w[0] + drag.off[0]), 0, s.w); drag.arr[1] = clamp(snapV(w[1] + drag.off[1]), 0, s.h);
+    } else if (drag.k === "moveRect") {
+      var o = drag.o, ddx = p[0] - drag.w0[0], ddy = p[1] - drag.w0[1], g = drag.orig;
+      ddx = clamp(ddx, -g.x0, s.w - g.x1); ddy = clamp(ddy, -g.y0, s.h - g.y1);
+      o.x0 = R3(g.x0 + ddx); o.x1 = R3(g.x1 + ddx); o.y0 = R3(g.y0 + ddy); o.y1 = R3(g.y1 + ddy);
+    } else if (drag.k === "corner") {
+      var r = drag.o; r.x0 = drag.opp[0]; r.y0 = drag.opp[1]; r.x1 = p[0]; r.y1 = p[1];
+    } else if (drag.k === "wp") {
+      drag.arr[drag.i] = p.slice();
+    } else if (drag.k === "heading") {
+      var a = drag.o, deg = Math.atan2(w[1] - a.start[1], w[0] - a.start[0]) * 180 / Math.PI;
+      if (!e.shiftKey) deg = Math.round(deg / 5) * 5;
+      a.heading = R3(deg === -180 ? 180 : deg);
+    }
+    renderCanvas();
+  });
+  function endDrag() {
+    if (!drag) return;
+    var d = drag; drag = null;
+    if (d.k === "draw") {
+      var s = sc(), x0 = Math.min(d.a[0], d.b[0]), x1 = Math.max(d.a[0], d.b[0]), y0 = Math.min(d.a[1], d.b[1]), y1 = Math.max(d.a[1], d.b[1]);
+      var t = S.thick;
+      if (x1 === x0 && y1 === y0) { ui.ghost = null; renderCanvas(); return; }
+      if (x1 === x0) { if (x0 + t <= s.w) x1 = R3(x0 + t); else x0 = R3(x0 - t); }
+      if (y1 === y0) { if (y0 + t <= s.h) y1 = R3(y0 + t); else y0 = R3(y0 - t); }
+      var item = { id: nid(), x0: x0, y0: y0, x1: x1, y1: y1 };
+      if (d.type === "door") { item.key = (keyAgents()[0] || {}).id || null; s.doors.push(item); } else s.walls.push(item);
+      ui.ghost = null; ui.sel = { type: d.type, id: item.id };
+    }
+    if ((d.k === "corner" || d.k === "moveRect") && d.o) norm(d.o);
+    renderCanvas(); renderInspector(); commit();
+  }
+  svg.addEventListener("pointerup", endDrag);
+  svg.addEventListener("pointercancel", endDrag);
+
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") { e.preventDefault(); redo(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "Delete" || e.key === "Backspace") { if (ui.sel) { e.preventDefault(); removeSel(); } return; }
+    if (e.key === "Escape") { ui.tool = "select"; if (ui.pathEdit) { ui.pathEdit = null; renderInspector(); renderCanvas(); return; } select(null); renderToolbar(); return; }
+    var hit = TOOLS.find(function (t) { return t[2].toLowerCase() === e.key.toLowerCase(); });
+    if (hit) { ui.tool = hit[0]; renderToolbar(); renderCanvas(); }
+  });
+
+  /* ---------- start ---------- */
+  if (!loadStore()) fresh();
+  lastSnap = serialize();
+  renderAll();
+  if (TOKEN && TOKEN !== PLACEHOLDER && location.protocol !== "file:") {
+    api("/api/ping").then(function (res) {
+      if (res.status !== 200) return;
+      ui.server = true;
+      return api("/api/list").then(function (l) { ui.repo = l.json; renderExport(); });
+    }).catch(function () { /* no server: the page works without it */ });
+  }
+})();
+</script>
+</body>
+</html>

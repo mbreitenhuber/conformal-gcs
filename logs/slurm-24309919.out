@@ -1,0 +1,31 @@
+Many modules are hidden in this stack. Use "module --show_hidden spider SOFTWARE" if you are not able to find the required software
+Reference pipeline (unsimplified regions), ~100s...
+Total Weight Sum: 0.004781501866337149
+Total Weight Sum: 0.14422287458606056
+Total Weight Sum: 0.5721833205908643
+Total Weight Sum: 0.9418250166902319
+Total Weight Sum: 0.9800499077074528
+    12 regions, facet counts [4, 4, 4, 6, 6, 10, 11, 20, 21, 21, 21, 23]
+Consistency checks...
+    check OK: reference geometric scene coverage 0.9000 == pipeline's score-based empirical_coverage on the same 600 draws
+Total Weight Sum: 0.004781501866337149
+Total Weight Sum: 0.14422287458606056
+Total Weight Sum: 0.5721833205908643
+Total Weight Sum: 0.9418250166902319
+Total Weight Sum: 0.9800499077074528
+    check OK: m=4 tube rebuilt from reference shapes == run_fork_pipeline_option3(n_facets=4) (14 slabs, row for row)
+1. Region excess...
+2. Over-coverage...
+3. Tube volume...
+
+        m  area mean  area max  prot mean  prot max  unchanged  scene cov  rows   volume   excess
+-------------------------------------------------------------------------------------------------
+        3      1.956     2.187      0.562     1.052      0/12       1.000    70   164.63    51.1%
+        4      1.098     1.250      0.130     0.390      3/12       0.906    84   122.05    12.0%
+        6      1.102     1.317      0.094     0.251      5/12       0.906   106   110.94     1.8%
+        8      1.035     1.160      0.032     0.097      5/12       0.906   124   107.64    -1.2%
+       12      1.022     1.111      0.014     0.056      7/12       0.906   157   105.94    -2.8%
+       16      1.015     1.082      0.008     0.029      7/12       0.906   185   105.44    -3.2%
+reference      1.000     1.000      0.000     0.000                 0.896   220   108.97     0.0%
+
+wrote ~/conformal-gcs/outputs/compare_shape_simplification (results.json, simplification_vs_m.png, simplification_overlay.png) in 167s

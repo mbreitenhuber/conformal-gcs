@@ -1,0 +1,16 @@
+{
+ "example": "frozen_robot_branch",
+ "scene": 1,
+ "step": 1,
+ "variant": "rover_box",
+ "overrides": "{}",
+ "simplified": [
+  "rover as merged boxes"
+ ],
+ "goal": [
+  18.0,
+  2.0
+ ],
+ "found": false,
+ "seconds": 431.5
+}

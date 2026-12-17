@@ -1,0 +1,413 @@
+Many modules are hidden in this stack. Use "module --show_hidden spider SOFTWARE" if you are not able to find the required software
+[replay] frozen_robot_branch scene 1 step 1 (tau=1, horizon 22 s): robot at [4.0, 1.5], classes [-1, 1], status in the run: fallback_previous, doors open [False]
+[replay] 47 obstacle slab(s), 25 key slab(s); planner kwargs of the run: {'max_rounded_paths': 100, 'rounding_strategy': 'dijkstra-flow', 'rounding_kwargs': {'k': 200}}
+[replay] rover as boxes: 47 pieces -> 25 box slab(s), time cut at [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 23.0]
+
+[replay] === variant rover_box: planner as in the run + rover as merged boxes
+    [AugmentedGCSPlanner] (key-door) feasibility floor: straight-line distance 14.01 needs >= 5.60s at speed_limit=2.5
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,1.00]] enumerate_cells: 7 obstacle slabs, 42 hyperplanes, method='gurobi', max_solutions=4000
+Restricted license - for non-production use only - expires 2027-11-29
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,1.00]] enumerate_cells finished in 0.2s, 48 cells found
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,1.00]] merge_leaves (level 2): 10 free cells remain
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,1.00]] leaves_to_gcs: 10 vertices, 22 edges
+    [AugmentedGCSPlanner] [interval 1: t=[1.00,2.00]] enumerate_cells: 7 obstacle slabs, 42 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 1: t=[1.00,2.00]] enumerate_cells finished in 0.0s, 56 cells found
+    [AugmentedGCSPlanner] [interval 1: t=[1.00,2.00]] merge_leaves (level 2): 9 free cells remain
+    [AugmentedGCSPlanner] [interval 1: t=[1.00,2.00]] leaves_to_gcs: 9 vertices, 14 edges
+    [AugmentedGCSPlanner] [boundary t=1.00] stitched 15 adjacent free-cell pair(s) across intervals 0|1
+    [AugmentedGCSPlanner] [interval 2: t=[2.00,3.00]] enumerate_cells: 7 obstacle slabs, 42 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 2: t=[2.00,3.00]] enumerate_cells finished in 0.0s, 56 cells found
+    [AugmentedGCSPlanner] [interval 2: t=[2.00,3.00]] merge_leaves (level 2): 8 free cells remain
+    [AugmentedGCSPlanner] [interval 2: t=[2.00,3.00]] leaves_to_gcs: 8 vertices, 12 edges
+    [AugmentedGCSPlanner] [boundary t=2.00] stitched 15 adjacent free-cell pair(s) across intervals 1|2
+    [AugmentedGCSPlanner] [interval 3: t=[3.00,4.00]] enumerate_cells: 8 obstacle slabs, 48 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 3: t=[3.00,4.00]] enumerate_cells finished in 0.0s, 90 cells found
+    [AugmentedGCSPlanner] [interval 3: t=[3.00,4.00]] merge_leaves (level 2): 10 free cells remain
+    [AugmentedGCSPlanner] [interval 3: t=[3.00,4.00]] leaves_to_gcs: 10 vertices, 14 edges
+    [AugmentedGCSPlanner] [boundary t=3.00] stitched 17 adjacent free-cell pair(s) across intervals 2|3
+    [AugmentedGCSPlanner] [interval 4: t=[4.00,5.00]] enumerate_cells: 8 obstacle slabs, 48 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 4: t=[4.00,5.00]] enumerate_cells finished in 0.1s, 70 cells found
+    [AugmentedGCSPlanner] [interval 4: t=[4.00,5.00]] merge_leaves (level 2): 9 free cells remain
+    [AugmentedGCSPlanner] [interval 4: t=[4.00,5.00]] leaves_to_gcs: 9 vertices, 14 edges
+    [AugmentedGCSPlanner] [boundary t=4.00] stitched 17 adjacent free-cell pair(s) across intervals 3|4
+    [AugmentedGCSPlanner] [interval 5: t=[5.00,6.00]] enumerate_cells: 8 obstacle slabs, 48 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 5: t=[5.00,6.00]] enumerate_cells finished in 0.0s, 90 cells found
+    [AugmentedGCSPlanner] [interval 5: t=[5.00,6.00]] merge_leaves (level 2): 11 free cells remain
+    [AugmentedGCSPlanner] [interval 5: t=[5.00,6.00]] leaves_to_gcs: 11 vertices, 20 edges
+    [AugmentedGCSPlanner] [boundary t=5.00] stitched 14 adjacent free-cell pair(s) across intervals 4|5
+    [AugmentedGCSPlanner] [interval 6: t=[6.00,7.00]] enumerate_cells: 8 obstacle slabs, 48 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 6: t=[6.00,7.00]] enumerate_cells finished in 0.0s, 80 cells found
+    [AugmentedGCSPlanner] [interval 6: t=[6.00,7.00]] merge_leaves (level 2): 13 free cells remain
+    [AugmentedGCSPlanner] [interval 6: t=[6.00,7.00]] leaves_to_gcs: 13 vertices, 22 edges
+    [AugmentedGCSPlanner] [boundary t=6.00] stitched 19 adjacent free-cell pair(s) across intervals 5|6
+    [AugmentedGCSPlanner] [interval 7: t=[7.00,8.00]] enumerate_cells: 8 obstacle slabs, 48 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 7: t=[7.00,8.00]] enumerate_cells finished in 0.0s, 81 cells found
+    [AugmentedGCSPlanner] [interval 7: t=[7.00,8.00]] merge_leaves (level 2): 14 free cells remain
+    [AugmentedGCSPlanner] [interval 7: t=[7.00,8.00]] leaves_to_gcs: 14 vertices, 30 edges
+    [AugmentedGCSPlanner] [boundary t=7.00] stitched 20 adjacent free-cell pair(s) across intervals 6|7
+    [AugmentedGCSPlanner] [interval 8: t=[8.00,9.00]] enumerate_cells: 8 obstacle slabs, 48 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 8: t=[8.00,9.00]] enumerate_cells finished in 0.0s, 72 cells found
+    [AugmentedGCSPlanner] [interval 8: t=[8.00,9.00]] merge_leaves (level 2): 12 free cells remain
+    [AugmentedGCSPlanner] [interval 8: t=[8.00,9.00]] leaves_to_gcs: 12 vertices, 20 edges
+    [AugmentedGCSPlanner] [boundary t=8.00] stitched 21 adjacent free-cell pair(s) across intervals 7|8
+    [AugmentedGCSPlanner] [interval 9: t=[9.00,10.00]] enumerate_cells: 8 obstacle slabs, 48 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 9: t=[9.00,10.00]] enumerate_cells finished in 0.0s, 72 cells found
+    [AugmentedGCSPlanner] [interval 9: t=[9.00,10.00]] merge_leaves (level 2): 12 free cells remain
+    [AugmentedGCSPlanner] [interval 9: t=[9.00,10.00]] leaves_to_gcs: 12 vertices, 18 edges
+    [AugmentedGCSPlanner] [boundary t=9.00] stitched 16 adjacent free-cell pair(s) across intervals 8|9
+    [AugmentedGCSPlanner] [interval 10: t=[10.00,11.00]] enumerate_cells: 8 obstacle slabs, 48 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 10: t=[10.00,11.00]] enumerate_cells finished in 0.0s, 72 cells found
+    [AugmentedGCSPlanner] [interval 10: t=[10.00,11.00]] merge_leaves (level 2): 12 free cells remain
+    [AugmentedGCSPlanner] [interval 10: t=[10.00,11.00]] leaves_to_gcs: 12 vertices, 30 edges
+    [AugmentedGCSPlanner] [boundary t=10.00] stitched 19 adjacent free-cell pair(s) across intervals 9|10
+    [AugmentedGCSPlanner] [interval 11: t=[11.00,12.00]] enumerate_cells: 8 obstacle slabs, 48 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 11: t=[11.00,12.00]] enumerate_cells finished in 0.0s, 72 cells found
+    [AugmentedGCSPlanner] [interval 11: t=[11.00,12.00]] merge_leaves (level 2): 12 free cells remain
+    [AugmentedGCSPlanner] [interval 11: t=[11.00,12.00]] leaves_to_gcs: 12 vertices, 28 edges
+    [AugmentedGCSPlanner] [boundary t=11.00] stitched 19 adjacent free-cell pair(s) across intervals 10|11
+    [AugmentedGCSPlanner] [interval 12: t=[12.00,13.00]] enumerate_cells: 8 obstacle slabs, 48 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 12: t=[12.00,13.00]] enumerate_cells finished in 0.0s, 64 cells found
+    [AugmentedGCSPlanner] [interval 12: t=[12.00,13.00]] merge_leaves (level 2): 11 free cells remain
+    [AugmentedGCSPlanner] [interval 12: t=[12.00,13.00]] leaves_to_gcs: 11 vertices, 28 edges
+    [AugmentedGCSPlanner] [boundary t=12.00] stitched 15 adjacent free-cell pair(s) across intervals 11|12
+    [AugmentedGCSPlanner] [interval 13: t=[13.00,22.00]] enumerate_cells: 8 obstacle slabs, 48 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 13: t=[13.00,22.00]] enumerate_cells finished in 0.0s, 64 cells found
+    [AugmentedGCSPlanner] [interval 13: t=[13.00,22.00]] merge_leaves (level 2): 11 free cells remain
+    [AugmentedGCSPlanner] [interval 13: t=[13.00,22.00]] leaves_to_gcs: 11 vertices, 28 edges
+    [AugmentedGCSPlanner] [boundary t=13.00] stitched 14 adjacent free-cell pair(s) across intervals 12|13
+    [AugmentedGCSPlanner] partition_by_interval: 14 interval(s), 154 total free cells, 742 total edges (incl. stitching)
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,1.00]] enumerate_cells: 6 obstacle slabs, 36 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,1.00]] enumerate_cells finished in 0.0s, 48 cells found
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,1.00]] merge_leaves (level 2): 9 free cells remain
+    [AugmentedGCSPlanner] [interval 0: t=[0.00,1.00]] leaves_to_gcs: 9 vertices, 20 edges
+    [AugmentedGCSPlanner] [interval 1: t=[1.00,2.00]] enumerate_cells: 6 obstacle slabs, 36 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 1: t=[1.00,2.00]] enumerate_cells finished in 0.0s, 56 cells found
+    [AugmentedGCSPlanner] [interval 1: t=[1.00,2.00]] merge_leaves (level 2): 10 free cells remain
+    [AugmentedGCSPlanner] [interval 1: t=[1.00,2.00]] leaves_to_gcs: 10 vertices, 20 edges
+    [AugmentedGCSPlanner] [boundary t=1.00] stitched 14 adjacent free-cell pair(s) across intervals 0|1
+    [AugmentedGCSPlanner] [interval 2: t=[2.00,3.00]] enumerate_cells: 6 obstacle slabs, 36 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 2: t=[2.00,3.00]] enumerate_cells finished in 0.0s, 56 cells found
+    [AugmentedGCSPlanner] [interval 2: t=[2.00,3.00]] merge_leaves (level 2): 10 free cells remain
+    [AugmentedGCSPlanner] [interval 2: t=[2.00,3.00]] leaves_to_gcs: 10 vertices, 18 edges
+    [AugmentedGCSPlanner] [boundary t=2.00] stitched 15 adjacent free-cell pair(s) across intervals 1|2
+    [AugmentedGCSPlanner] [interval 3: t=[3.00,4.00]] enumerate_cells: 7 obstacle slabs, 42 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 3: t=[3.00,4.00]] enumerate_cells finished in 0.0s, 90 cells found
+    [AugmentedGCSPlanner] [interval 3: t=[3.00,4.00]] merge_leaves (level 2): 12 free cells remain
+    [AugmentedGCSPlanner] [interval 3: t=[3.00,4.00]] leaves_to_gcs: 12 vertices, 20 edges
+    [AugmentedGCSPlanner] [boundary t=3.00] stitched 19 adjacent free-cell pair(s) across intervals 2|3
+    [AugmentedGCSPlanner] [interval 4: t=[4.00,5.00]] enumerate_cells: 7 obstacle slabs, 42 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 4: t=[4.00,5.00]] enumerate_cells finished in 0.0s, 70 cells found
+    [AugmentedGCSPlanner] [interval 4: t=[4.00,5.00]] merge_leaves (level 2): 10 free cells remain
+    [AugmentedGCSPlanner] [interval 4: t=[4.00,5.00]] leaves_to_gcs: 10 vertices, 18 edges
+    [AugmentedGCSPlanner] [boundary t=4.00] stitched 20 adjacent free-cell pair(s) across intervals 3|4
+    [AugmentedGCSPlanner] [interval 5: t=[5.00,6.00]] enumerate_cells: 7 obstacle slabs, 42 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 5: t=[5.00,6.00]] enumerate_cells finished in 0.0s, 90 cells found
+    [AugmentedGCSPlanner] [interval 5: t=[5.00,6.00]] merge_leaves (level 2): 15 free cells remain
+    [AugmentedGCSPlanner] [interval 5: t=[5.00,6.00]] leaves_to_gcs: 15 vertices, 34 edges
+    [AugmentedGCSPlanner] [boundary t=5.00] stitched 20 adjacent free-cell pair(s) across intervals 4|5
+    [AugmentedGCSPlanner] [interval 6: t=[6.00,7.00]] enumerate_cells: 7 obstacle slabs, 42 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 6: t=[6.00,7.00]] enumerate_cells finished in 0.0s, 80 cells found
+    [AugmentedGCSPlanner] [interval 6: t=[6.00,7.00]] merge_leaves (level 2): 13 free cells remain
+    [AugmentedGCSPlanner] [interval 6: t=[6.00,7.00]] leaves_to_gcs: 13 vertices, 22 edges
+    [AugmentedGCSPlanner] [boundary t=6.00] stitched 21 adjacent free-cell pair(s) across intervals 5|6
+    [AugmentedGCSPlanner] [interval 7: t=[7.00,8.00]] enumerate_cells: 7 obstacle slabs, 42 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 7: t=[7.00,8.00]] enumerate_cells finished in 0.0s, 81 cells found
+    [AugmentedGCSPlanner] [interval 7: t=[7.00,8.00]] merge_leaves (level 2): 14 free cells remain
+    [AugmentedGCSPlanner] [interval 7: t=[7.00,8.00]] leaves_to_gcs: 14 vertices, 30 edges
+    [AugmentedGCSPlanner] [boundary t=7.00] stitched 20 adjacent free-cell pair(s) across intervals 6|7
+    [AugmentedGCSPlanner] [interval 8: t=[8.00,9.00]] enumerate_cells: 7 obstacle slabs, 42 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 8: t=[8.00,9.00]] enumerate_cells finished in 0.0s, 72 cells found
+    [AugmentedGCSPlanner] [interval 8: t=[8.00,9.00]] merge_leaves (level 2): 12 free cells remain
+    [AugmentedGCSPlanner] [interval 8: t=[8.00,9.00]] leaves_to_gcs: 12 vertices, 20 edges
+    [AugmentedGCSPlanner] [boundary t=8.00] stitched 21 adjacent free-cell pair(s) across intervals 7|8
+    [AugmentedGCSPlanner] [interval 9: t=[9.00,10.00]] enumerate_cells: 7 obstacle slabs, 42 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 9: t=[9.00,10.00]] enumerate_cells finished in 0.0s, 72 cells found
+    [AugmentedGCSPlanner] [interval 9: t=[9.00,10.00]] merge_leaves (level 2): 12 free cells remain
+    [AugmentedGCSPlanner] [interval 9: t=[9.00,10.00]] leaves_to_gcs: 12 vertices, 18 edges
+    [AugmentedGCSPlanner] [boundary t=9.00] stitched 16 adjacent free-cell pair(s) across intervals 8|9
+    [AugmentedGCSPlanner] [interval 10: t=[10.00,11.00]] enumerate_cells: 7 obstacle slabs, 42 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 10: t=[10.00,11.00]] enumerate_cells finished in 0.0s, 72 cells found
+    [AugmentedGCSPlanner] [interval 10: t=[10.00,11.00]] merge_leaves (level 2): 12 free cells remain
+    [AugmentedGCSPlanner] [interval 10: t=[10.00,11.00]] leaves_to_gcs: 12 vertices, 28 edges
+    [AugmentedGCSPlanner] [boundary t=10.00] stitched 17 adjacent free-cell pair(s) across intervals 9|10
+    [AugmentedGCSPlanner] [interval 11: t=[11.00,12.00]] enumerate_cells: 7 obstacle slabs, 42 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 11: t=[11.00,12.00]] enumerate_cells finished in 0.0s, 72 cells found
+    [AugmentedGCSPlanner] [interval 11: t=[11.00,12.00]] merge_leaves (level 2): 13 free cells remain
+    [AugmentedGCSPlanner] [interval 11: t=[11.00,12.00]] leaves_to_gcs: 13 vertices, 32 edges
+    [AugmentedGCSPlanner] [boundary t=11.00] stitched 21 adjacent free-cell pair(s) across intervals 10|11
+    [AugmentedGCSPlanner] [interval 12: t=[12.00,13.00]] enumerate_cells: 7 obstacle slabs, 42 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 12: t=[12.00,13.00]] enumerate_cells finished in 0.0s, 64 cells found
+    [AugmentedGCSPlanner] [interval 12: t=[12.00,13.00]] merge_leaves (level 2): 12 free cells remain
+    [AugmentedGCSPlanner] [interval 12: t=[12.00,13.00]] leaves_to_gcs: 12 vertices, 32 edges
+    [AugmentedGCSPlanner] [boundary t=12.00] stitched 16 adjacent free-cell pair(s) across intervals 11|12
+    [AugmentedGCSPlanner] [interval 13: t=[13.00,22.00]] enumerate_cells: 7 obstacle slabs, 42 hyperplanes, method='gurobi', max_solutions=4000
+    [AugmentedGCSPlanner] [interval 13: t=[13.00,22.00]] enumerate_cells finished in 0.0s, 64 cells found
+    [AugmentedGCSPlanner] [interval 13: t=[13.00,22.00]] merge_leaves (level 2): 12 free cells remain
+    [AugmentedGCSPlanner] [interval 13: t=[13.00,22.00]] leaves_to_gcs: 12 vertices, 32 edges
+    [AugmentedGCSPlanner] [boundary t=13.00] stitched 15 adjacent free-cell pair(s) across intervals 12|13
+    [AugmentedGCSPlanner] partition_by_interval: 14 interval(s), 166 total free cells, 814 total edges (incl. stitching)
+    [AugmentedGCSPlanner] injected region vertex 154: 1 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 155: 2 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 156: 2 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 157: 2 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 158: 3 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 159: 3 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 160: 2 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 161: 1 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 162: 1 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 163: 1 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 164: 2 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 165: 2 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 166: 2 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 167: 4 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 168: 5 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 169: 5 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 170: 3 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 171: 3 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 172: 2 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 173: 3 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 174: 1 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 175: 1 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 176: 1 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 177: 1 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 178: 1 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 166: 1 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 167: 2 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 168: 2 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 169: 2 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 170: 3 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 171: 3 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 172: 2 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 173: 1 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 174: 1 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 175: 1 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 176: 2 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 177: 2 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 178: 2 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 179: 4 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 180: 5 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 181: 5 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 182: 3 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 183: 3 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 184: 2 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 185: 3 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 186: 1 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 187: 1 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 188: 1 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 189: 1 adjacency edges
+    [AugmentedGCSPlanner] injected region vertex 190: 1 adjacency edges
+    [AugmentedGCSPlanner] key-door graph: 179 locked cells + 191 unlocked cells + 25 key region(s) per layer, 1797 edges total (incl. 25 key transition(s))
+    [AugmentedGCSPlanner] injected free cell for point (4.0, 1.5, 0.0) (interval t=[0.00,1.00]): vertex 370, 1 adjacency edges
+    [AugmentedGCSPlanner] (key-door) start pinned as point-vertex 371 (locked layer)
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 2.0, 22.0) (interval t=[13.00,22.00]): vertex 372, 1 adjacency edges
+    [AugmentedGCSPlanner] injected free cell for point (18.0, 2.0, 22.0) (interval t=[13.00,22.00]): vertex 373, 1 adjacency edges
+    [AugmentedGCSPlanner] target chain: 14 target cell(s) over 14 interval(s), 13 chain edge(s), terminal point (goal, t=22) as vertex 388
+    [AugmentedGCSPlanner] (key-door) terminal vertex 388 (389 total vertices after injection)
+    [AugmentedGCSPlanner] (key-door) building STBezierGCS (Drake GraphOfConvexSets)...
+    [AugmentedGCSPlanner] (key-door) STBezierGCS built in 0.8s
+    [AugmentedGCSPlanner] (key-door) solving once: source 371 -> terminal 388 (goal at t=22, arrival time free)...
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+    [STBezierGCS] rounding search: 0/200 candidates feasible (none feasible)
+    [AugmentedGCSPlanner] (key-door) solve finished in 407.4s: success=False
+      [recursive] P_s unsolved at tau=1.00: RuntimeError: No feasible key-door spacetime path found from (4.0, 1.5) to (18.0, 2.0) over [0, 22.0] ending on the goal at t = 22.
+[replay] RESULT variant=rover_box: no path, 432 s

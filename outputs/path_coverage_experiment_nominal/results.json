@@ -1,0 +1,4060 @@
+{
+  "config": {
+    "K_VALUES": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "N_TRIALS": 50,
+    "N_REALIZATIONS": 2000,
+    "DELTA": 0.1,
+    "DCAL1_SIZE": 30,
+    "DCAL2_SIZE": 200,
+    "N_FUTURE_COARSE": 3,
+    "DT_COARSE": 1.6,
+    "START_POSE": "nominal (test realizations start at the pose the tube is anchored at)"
+  },
+  "results": {
+    "1": {
+      "naive": [
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        }
+      ],
+      "joint": [
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        }
+      ],
+      "bonferroni": [
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        }
+      ],
+      "bonferroni_kt": [
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        }
+      ]
+    },
+    "2": {
+      "naive": [
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        }
+      ],
+      "joint": [
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        }
+      ],
+      "bonferroni": [
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        }
+      ],
+      "bonferroni_kt": [
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        }
+      ]
+    },
+    "4": {
+      "naive": [
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        }
+      ],
+      "joint": [
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        }
+      ],
+      "bonferroni": [
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        }
+      ],
+      "bonferroni_kt": [
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        }
+      ]
+    },
+    "8": {
+      "naive": [
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        }
+      ],
+      "joint": [
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        }
+      ],
+      "bonferroni": [
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        }
+      ],
+      "bonferroni_kt": [
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": true,
+          "path_coverage": 1.0,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        },
+        {
+          "feasible": false,
+          "path_coverage": null,
+          "bonferroni_saturated": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+Many modules are hidden in this stack. Use "module --show_hidden spider SOFTWARE" if you are not able to find the required software
+=== Option 1 (mismatched modes) ===
+Generating training data for the mean predictor h (disjoint from calibration)...
+Generating calibration data (Dcal,1 / Dcal,2)...
+Fitting multi-modal shape templates (ConformalRegionTimeSeries.fit)...
+Total Weight Sum: 0.004781501866337149
+Total Weight Sum: 0.14422287458606056
+Total Weight Sum: 0.5721833205908643
+Total Weight Sum: 0.9418250166902319
+Total Weight Sum: 0.9800499077074528
+Pooling non-conformity scores per timestep (Eqs. 4.11-4.13, mismatched modes allowed)...
+    target_score C = -0.0105
+Finalizing per-timestep calibrated offsets (Eq. 4.11-analog of Eq. 4.33)...
+Estimating bidirectional regularity constants (Eqs. 4.14-4.16)...
+Assembling mismatched-modes spacetime obstacle slabs (cross product union, Eqs. 4.18-4.20, 4.34)...
+    built 40 spacetime slabs (mismatched-modes cross product)
+    empirical coverage on 600 fresh trajectories: 0.900 (target 1-delta = 0.900)
+    [option1] wrote 6 pre-planning obstacle-prediction snapshots to ~/conformal-gcs/outputs/compare_guarantee_options/option1/free_space_debug/
+    wrote ~/conformal-gcs/outputs/compare_guarantee_options/option1/obstacle_prediction_3d.png
+    wrote ~/conformal-gcs/outputs/compare_guarantee_options/option1/obstacle_prediction_3d.pdf
+    [option1] wrote ~/conformal-gcs/outputs/compare_guarantee_options/option1/obstacle_prediction_3d.html
+    [option1] tube: 40 slabs, 400 hyperplane rows
+    [option1] empirical coverage: 0.900
+=== Option 3 (forward-only propagation) ===
+Pooling non-conformity scores per timestep (Eqs. 4.11-4.13, mismatched modes allowed)...
+Generating training data for the mean predictor h (disjoint from calibration)...
+Generating calibration data (Dcal,1 / Dcal,2)...
+Fitting multi-modal shape templates (ConformalRegionTimeSeries.fit)...
+Total Weight Sum: 0.004781501866337149
+Total Weight Sum: 0.14422287458606056
+Total Weight Sum: 0.5721833205908643
+Total Weight Sum: 0.9418250166902319
+Total Weight Sum: 0.9800499077074528
+    target_score C = -0.0105
+Finalizing per-timestep calibrated offsets (Eq. 4.11-analog of Eq. 4.33)...
+Estimating forward-only regularity constant (Eq. 4.14-4.15)...
+Assembling forward-only spacetime obstacle slabs (Eq. 4.15, 4.34)...
+    built 14 spacetime slabs across 12 (timestep, cluster) sources
+    empirical coverage on 600 fresh trajectories: 0.900 (target 1-delta = 0.900)
+    [option3] wrote 6 pre-planning obstacle-prediction snapshots to ~/conformal-gcs/outputs/compare_guarantee_options/option3/free_space_debug/
+    wrote ~/conformal-gcs/outputs/compare_guarantee_options/option3/obstacle_prediction_3d.png
+    wrote ~/conformal-gcs/outputs/compare_guarantee_options/option3/obstacle_prediction_3d.pdf
+    [option3] wrote ~/conformal-gcs/outputs/compare_guarantee_options/option3/obstacle_prediction_3d.html
+    [option3] tube: 14 slabs, 84 hyperplane rows
+    [option3] empirical coverage: 0.900
+planner_kwargs ready for later use: {'partition_by_interval': True, 'debug_free_space_snapshots': False, 'max_rounded_paths': 2000, 'preprocessing': True, 'rounding_strategy': 'dijkstra-flow', 'rounding_kwargs': {'k': 500}, 'speed_limit': 6.5}
+re-run with --plan to actually solve each option (expect tens of minutes to hours PER option -- cluster only)

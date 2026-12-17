@@ -1,0 +1,18 @@
+{
+ "example": "frozen_robot_branch",
+ "scene": 1,
+ "step": 1,
+ "variant": "static_split",
+ "overrides": "{}",
+ "simplified": [
+  "door open",
+  "no rover",
+  "1 s time split"
+ ],
+ "goal": [
+  18.0,
+  2.0
+ ],
+ "found": false,
+ "seconds": 93.9
+}

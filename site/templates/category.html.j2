@@ -1,0 +1,58 @@
+{% extends "base.html.j2" %}
+{% block title %}{{ cat.title }} - {{ site.title }}{% endblock %}
+{% block subnav %}
+<nav class="subnav" aria-label="Examples">
+  <div class="header-inner sub">
+  {% for it in nav %}{% if it.kind == "group" %}<span class="subnav-group">{{ it.label }}</span>{% else %}<a href="#{{ it.anchor }}">{{ it.label }}</a>{% endif %}{% endfor %}
+  </div>
+</nav>
+{% endblock %}
+{% macro params_table(params) %}<table class="params">
+    <caption class="visually-hidden">Parameters</caption>
+    {% for p in params %}<tr><th scope="row">{{ p.label }}</th><td>{{ p.value }}</td></tr>{% endfor %}
+  </table>{% endmacro %}
+{% macro sliders(ex) %}{% for kind, cap in [("slider", ex.slider_caption), ("slider2", ex.slider2_caption)] if ex["_" + kind] %}
+  {% set src = "assets/" ~ ex.id ~ "/" ~ kind ~ ".html?v=" ~ ex._hash[kind] %}
+  <figure class="slider">
+    <iframe loading="lazy" src="{{ src }}" title="Time slider: {{ ex.title }}{{ ', ' ~ cap if cap else '' }}"></iframe>
+    <figcaption>{% if cap %}{{ cap }} · {% endif %}<a href="{{ src }}" target="_blank" rel="noopener" aria-label="Open time slider of {{ ex.title }}{{ ', ' ~ cap if cap else '' }} in a new tab">Open slider (new tab)</a></figcaption>
+  </figure>
+  {% endfor %}{% endmacro %}
+{% macro view3d(ex) %}<figure class="view3d">
+      <iframe loading="lazy" src="assets/{{ ex.id }}/view3d.html?v={{ ex._hash.view3d }}" title="3D view: {{ ex.title }}"></iframe>
+      <figcaption><a href="assets/{{ ex.id }}/view3d.html?v={{ ex._hash.view3d }}" target="_blank" rel="noopener" aria-label="Open 3D view of {{ ex.title }} in a new tab">Open 3D view (new tab)</a></figcaption>
+    </figure>{% endmacro %}
+{% block content %}
+<h1>{{ cat.title }}</h1>
+<p class="lead">{{ cat.intro }}</p>
+{% for ex in cat.examples %}
+{% if ex.group %}<h2 class="group" id="{{ ex._group_id }}">{{ ex.group }}</h2>{% if ex.group_intro %}<p class="lead">{{ ex.group_intro }}</p>{% endif %}
+{% endif %}<section id="{{ ex.id }}"{% if ex.center_details %} class="centered"{% endif %}>
+  <h{{ 3 if has_groups else 2 }}>{{ ex.title }}</h{{ 3 if has_groups else 2 }}>
+  {% if ex._view3d and ex.layout == "row" %}
+  <div class="row3">{{ sliders(ex) }}<div class="stack">{{ view3d(ex) }}{% if ex.params %}{{ params_table(ex.params) }}{% endif %}</div></div>
+  {% elif ex._view3d %}
+  <div class="fit-box">
+    {{ sliders(ex) }}
+    <div class="detail">{{ view3d(ex) }}{% if ex.params %}{{ params_table(ex.params) }}{% endif %}</div>
+  </div>
+  {% elif ex.layout == "pair" %}
+  <div class="pair">{{ sliders(ex) }}</div>
+  {% if ex.params %}{{ params_table(ex.params) }}{% endif %}
+  {% elif ex.layout == "side" %}
+  <div class="side">{{ sliders(ex) }}{% if ex.params %}{{ params_table(ex.params) }}{% endif %}</div>
+  {% else %}
+  {{ sliders(ex) }}
+  {% if ex.params %}{{ params_table(ex.params) }}{% endif %}
+  {% endif %}
+  {% for para in ex.paragraphs %}<p>{{ para }}</p>{% endfor %}
+  {% if ex.legend %}
+  <ul class="legend">
+    {% for lg in ex.legend %}<li><span class="swatch{{ ' gradient' if 'gradient' in lg else '' }}" aria-hidden="true" style="background:{{ lg.color if 'color' in lg else 'linear-gradient(to right, ' ~ lg.gradient|join(', ') ~ ')' }}"></span>{{ lg.label }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  <hr>
+</section>
+{% endfor %}
+{% endblock %}
+{% block scripts %}<script src="assets/nav.js?v={{ v.js }}" defer></script>{% endblock %}
